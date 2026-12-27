@@ -13,11 +13,11 @@ function queryCore(query){
    if(candidate)value=candidate;
   }
  }
- value=value.replace(/^(?:what does\s+|what is\s+|meaning of\s+)/i,"").replace(/\s+(?:meaning(?: in text(?:ing)?| in chat| in slang)?|mean(?: in text(?:ing)?| in chat| in slang)?|full form|stands for)$/i,"").trim();
+ value=value.replace(/^(?:synonyms? (?:for|of)\s+|antonyms? (?:for|of)\s+|what does\s+|what is\s+|meaning of\s+)/i,"").replace(/\s+(?:meaning(?: in text(?:ing)?| in chat| in slang)?|mean(?: in text(?:ing)?| in chat| in slang)?|full form|stands for|synonyms?|antonyms?)$/i,"").trim();
  return value;
 }
 function rank(x,query){
- const raw=tidy(query),core=queryCore(query),term=tidy(x.term),full=tidy(x.full),body=tidy(x.meaning||"");
+ const raw=tidy(query),core=queryCore(query),term=tidy(x.term),full=tidy(x.full),body=tidy((x.meaning||"")+" "+(x.search||""));
  if(!raw)return 1;
  if(term===raw||term===core)return 100;
  if(full===raw||full===core)return 85;
@@ -60,4 +60,67 @@ const render=()=>{answered=false;if(idx>=round.length){round=shuffle(list);idx=0
 q("#quiz-term").textContent=item.term;q("#quiz-status").textContent=(idx+1)+"/"+round.length+" · "+score+" ✓";q("#quiz-choices").innerHTML=opts.map((x,i)=>'<button class="choice" type="button" data-choice="'+i+'">'+esc(x.full)+'</button>').join("");q("#quiz-feedback").textContent="";q("#quiz-next").disabled=true;
 qa(".choice").forEach(b=>b.addEventListener("click",()=>{if(answered)return;answered=true;const selected=opts[Number(b.dataset.choice)];const correct=selected===item;if(correct)score++;b.classList.add(correct?"correct":"wrong");qa(".choice").forEach((btn,i)=>{if(opts[i]===item)btn.classList.add("correct");btn.disabled=true;});q("#quiz-feedback").textContent=(correct?ui.correct:ui.retry)+" "+item.meaning;q("#quiz-next").disabled=false;}));};
 q("#quiz-next").addEventListener("click",()=>{idx++;render();});render();}
+}
+
+// Small curated thesaurus: filter across English words, their alternatives and local descriptions.
+if(q("#word-filter")){
+ const input=q("#word-filter"),items=qa("[data-word]"),empty=q("#word-empty");
+ const render=()=>{const v=queryCore(input.value);let count=0;for(const el of items){el.hidden=!!v&&!tidy(el.dataset.word).includes(v);if(!el.hidden)count++;}empty.hidden=count!==0;};
+ input.addEventListener("input",render);render();
+}
+// Review patterns rather than asserting grammatical correctness.
+function punctuationPatterns(value,english){
+ const found=[],push=(kind,index,length=1)=>found.push({kind,index,length});
+ for(const m of value.matchAll(/\S([ \t]{2,})(?=\S)/gu))push("spaces",m.index+1,m[1].length);
+ const open={"(":")","[":"]","{":"}","（":"）","［":"］","【":"】","「":"」","『":"』","《":"》","〈":"〉"};
+ const closing=new Set(Object.values(open)),stack=[];
+ for(let i=0;i<value.length;i++){
+  const ch=value[i];
+  if(open[ch])stack.push({ch,i});
+  else if(closing.has(ch)){
+   if(stack.length&&open[stack[stack.length-1].ch]===ch)stack.pop();
+   else push("brackets",i);
+  }
+ }
+ for(const x of stack)push("brackets",x.i);
+ if(english){
+  for(const m of value.matchAll(/[^\s]([ \t]+)(?=[,;:!?\.])/gu))push("before",m.index+1,m[1].length);
+  // Conservative: no missing-space rule for dots, colons, URLs, numbers or acronyms.
+  for(const m of value.matchAll(/[a-zA-Z]([,;!?])(?=[a-zA-Z])/g))push("after",m.index+1);
+ }
+ return found.sort((a,b)=>a.index-b.index);
+}
+if(data.tool==="punctuation-checker"){
+ const input=q("#tool-input"),english=q("#english-spacing"),out=q("#punct-results"),c=data.learning;
+ const render=()=>{
+  const value=input.value;
+  if(!value.trim()){out.innerHTML="";return;}
+  const issues=punctuationPatterns(value,english.checked);
+  out.innerHTML=issues.length?issues.slice(0,100).map(o=>{
+    const a=Math.max(0,o.index-16),b=Math.min(value.length,o.index+o.length+16);
+    const excerpt=value.slice(a,b).replace(/[\n\r]/g,"↵").replace(/ /g,"·").replace(/\t/g,"→");
+    return '<li><strong>'+esc(c[o.kind])+'</strong> <small>· '+(o.index+1)+'</small><p dir="auto">'+esc(excerpt)+'</p></li>';
+  }).join("")+(issues.length>100?'<li>100 / '+issues.length+'</li>':""):'<li>'+esc(c.clean)+'</li>';
+ };
+ input.addEventListener("input",render);english.addEventListener("change",render);
+ q("#punct-check").addEventListener("click",render);
+ q("#clear").addEventListener("click",()=>{input.value="";render();input.focus();});render();
+}
+if(data.tool==="grammar-practice"){
+ const questions=data.questions||[],c=data.learning,status=q("#grammar-status"),sentence=q("#grammar-sentence"),choices=q("#grammar-choices"),feedback=q("#grammar-feedback"),next=q("#grammar-next");
+ let idx=0,score=0,answered=false;
+ const render=()=>{
+  answered=false;
+  if(idx>=questions.length){status.textContent=score+" / "+questions.length+" ✓";sentence.textContent="";choices.innerHTML="";feedback.textContent="";next.textContent=c.retry;next.disabled=false;return;}
+  const item=questions[idx];
+  status.textContent=(idx+1)+" / "+questions.length+" · "+score+" ✓";sentence.textContent=item.sentence;feedback.textContent="";
+  choices.innerHTML=item.options.map((x,i)=>'<button class="choice" type="button" data-choice="'+i+'">'+esc(x)+'</button>').join("");
+  next.disabled=true;next.textContent=ui.next;
+  qa("#grammar-choices .choice").forEach(b=>b.addEventListener("click",()=>{
+   if(answered)return;answered=true;const correct=Number(b.dataset.choice)===item.correct;if(correct)score++;
+   qa("#grammar-choices .choice").forEach(btn=>{btn.disabled=true;if(Number(btn.dataset.choice)===item.correct)btn.classList.add("correct");else if(btn.dataset.choice===b.dataset.choice)btn.classList.add("wrong");});
+   feedback.textContent=(correct?ui.correct:ui.retry)+" "+item.note;next.disabled=false;
+  }));
+ };
+ next.addEventListener("click",()=>{if(idx>=questions.length){idx=0;score=0;}else if(answered)idx++;render();});render();
 }

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import path from 'node:path';
 import {entries} from '../content/entries.mjs';
+import {learningCopy,grammarQuestions,learningTools} from '../content/learning-copy.mjs';
+import {words,localizedWords} from '../content/thesaurus.mjs';
 import {reviewTerms} from '../content/contextual-entries.mjs';
 import {locales,toolsCopy,categoryNames} from '../content/locales.mjs';
 import {translations} from '../content/translations.mjs';
@@ -13,13 +15,19 @@ for (const l of Object.keys(locales)) {
  assert.equal(toolsCopy[l].length,21);
  assert.equal(toolDescriptions[l].length,7);
  assert.equal(categoryNames[l].length,6);
+ assert(Object.values(learningCopy[l]).every(Boolean));
+ assert.equal(grammarQuestions[l].length,6);
+ assert(grammarQuestions[l].every(q=>q.note&&q.options[q.correct]));
+ const vocabulary=l==='en'?words:words.filter(w=>localizedWords[l]?.[w.word]);
+ assert.equal(vocabulary.length,l==='en'?20:8);
+ for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,34);
+  assert.equal(Object.keys(translations[l]).length,38);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
- for(const s of toolSlugs)assert(existsSync(path.join(root,l==='en'?'':l,'tools',s,'index.html')),'localized tool '+l+'/'+s);
+ for(const s of [...toolSlugs,...learningTools])assert(existsSync(path.join(root,l==='en'?'':l,'tools',s,'index.html')),'localized tool '+l+'/'+s);
 }
 function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(d=>d.isDirectory()?files(path.join(dir,d.name)):[path.join(dir,d.name)]);}
 let pages=0,links=0;const failures=[];

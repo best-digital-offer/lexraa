@@ -4,12 +4,12 @@ function run(slug,lang='en'){
  const html=fs.readFileSync('dist/'+(lang==='en'?'':lang+'/')+'tools/'+slug+'/index.html','utf8');
  const data=JSON.parse(html.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
  const el=()=>({value:'',textContent:'',innerHTML:'',hidden:false,dataset:{},disabled:false,handlers:{},addEventListener(k,fn){this.handlers[k]=fn;},focus(){},setAttribute(){},classList:{add(){},toggle(){},contains(){return false}}});
- const map={};for(const k of ['tool-input','tool-output','tool-results','clear','copy','count-words','count-chars','count-lines','count-time','quiz-term','quiz-status','quiz-choices','quiz-feedback','quiz-next','emoji-empty','page-data'])map['#'+k]=el();
+ const map={};for(const k of ['tool-input','tool-output','tool-results','clear','copy','count-words','count-chars','count-lines','count-time','quiz-term','quiz-status','quiz-choices','quiz-feedback','quiz-next','emoji-empty','page-data','english-spacing','punct-check','punct-results','grammar-status','grammar-sentence','grammar-choices','grammar-feedback','grammar-next'])map['#'+k]=el();
  map['#page-data'].textContent=JSON.stringify(data);
  const mode=['upper','lower','title','sentence','clean'].map(k=>({...el(),dataset:{mode:k}}));
  const emojis=[{...el(),dataset:{emoji:'🤔 Thinking'}},{...el(),dataset:{emoji:'❤️ Love'}}];
  let choices=[];
- const ctx={Intl, URLSearchParams,console,location:{search:''},document:{documentElement:{lang},querySelector(s){return map[s]||null;},querySelectorAll(s){if(s==='[data-mode]')return mode;if(s==='.emoji-cell')return emojis;if(s==='.emoji-cell:not([hidden])')return emojis.filter(x=>!x.hidden);if(s==='.choice'){choices=Array.from(map['#quiz-choices'].innerHTML.matchAll(/data-choice="(\d+)"/g),m=>({...el(),dataset:{choice:m[1]}}));return choices}return [];}}};
+ const ctx={Intl, URLSearchParams,console,location:{search:''},document:{documentElement:{lang},querySelector(s){return map[s]||null;},querySelectorAll(s){if(s==='[data-mode]')return mode;if(s==='.emoji-cell')return emojis;if(s==='.emoji-cell:not([hidden])')return emojis.filter(x=>!x.hidden);if(s==='.choice'||s==='#grammar-choices .choice'){choices=Array.from(map[s==='.choice'?'#quiz-choices':'#grammar-choices'].innerHTML.matchAll(/data-choice="(\d+)"/g),m=>({...el(),dataset:{choice:m[1]}}));return choices}return [];}}};
  vm.runInNewContext(js,ctx);
  const input=v=>{map['#tool-input'].value=v;map['#tool-input'].handlers.input?.({target:map['#tool-input']});};
  return {map,mode,emojis,input,get choices(){return choices}};
@@ -42,3 +42,42 @@ for(const [l,v,term] of searches){
 }
 console.log('PASS: ranked full-phrase search across nine languages.');
 console.log('PASS: client logic for all seven tools and word counter + quiz in all 17 languages (mock DOM, not a real browser).');
+
+for(const l of ['en','fr','de','es','pt','nl','it','hi','id','tr','ar','ja','zh','ru','ko','fi','fil']){
+ let client=run('punctuation-checker',l);
+ client.map['#english-spacing'].checked=true;
+ client.input('Hello  there (world');
+ assert(client.map['#punct-results'].innerHTML.includes('·'));
+ assert.equal((client.map['#punct-results'].innerHTML.match(/<li>/g)||[]).length,2,l+' whitespace + bracket');
+ client.input('Hi,there');assert.equal((client.map['#punct-results'].innerHTML.match(/<li>/g)||[]).length,1);
+ client.map['#english-spacing'].checked=false;client.input('Hi,there');assert(!client.map['#punct-results'].innerHTML.includes('<strong>'));
+ client.input('【例】');assert(!client.map['#punct-results'].innerHTML.includes('<strong>'));
+ client=run('grammar-practice',l);
+ assert(client.map['#grammar-sentence'].textContent.includes('weather'));
+ client.choices[0].handlers.click();assert.equal(client.map['#grammar-next'].disabled,false);
+ assert(client.map['#grammar-feedback'].textContent.length>10);
+ client.map['#grammar-next'].handlers.click();assert(client.map['#grammar-sentence'].textContent.includes('report'));
+ const answers=[2,1,0,0,1];
+ for(const i of answers){client.choices[i].handlers.click();client.map['#grammar-next'].handlers.click();}
+ assert.equal(client.map['#grammar-status'].textContent,'6 / 6 ✓');
+ client.map['#grammar-next'].handlers.click();assert(client.map['#grammar-sentence'].textContent.includes('weather'));
+}
+console.log('PASS: punctuation review and complete grammar practice with score/reset across 17 languages (mock DOM).');
+function runReference(lang,query,kind){
+ const prefix='dist/'+(lang==='en'?'':lang+'/');
+ const html=fs.readFileSync(prefix+(kind==='search'?'search':'thesaurus')+'/index.html','utf8');
+ const data=JSON.parse(html.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ const element=()=>({value:"",innerHTML:"",textContent:"",hidden:false,dataset:{},handlers:{},addEventListener(k,fn){this.handlers[k]=fn}});
+ const nodes={"#page-data":{textContent:JSON.stringify(data)}};
+ if(kind==='search'){nodes["#dictionary-query"]=element();nodes["#query-results"]=element();}
+ else{nodes["#word-filter"]=element();nodes["#word-empty"]=element();}
+ const cards=kind==='search'?[]:[...html.matchAll(/data-word="([^"]+)"/g)].map(m=>({...element(),dataset:{word:m[1]}}));
+ vm.runInNewContext(js,{Intl,URLSearchParams,console,location:{search:kind==='search'?'?q='+encodeURIComponent(query):''},document:{documentElement:{lang},querySelector(s){return nodes[s]||null},querySelectorAll(s){return s==='[data-word]'?cards:[]}}});
+ if(kind==='search')return nodes["#query-results"].innerHTML;
+ nodes["#word-filter"].value=query;nodes["#word-filter"].handlers.input();return cards.filter(c=>!c.hidden);
+}
+assert(runReference('en','synonym for happy','search').startsWith('<li><a href="/thesaurus/happy/">'));
+assert(runReference('hi','happy','search').startsWith('<li><a href="/hi/thesaurus/happy/">'));
+assert(runReference('ja','満足','thesaurus').length>=1);
+assert.equal(runReference('en','brave','thesaurus').length,1);
+console.log('PASS: global thesaurus search and localized thesaurus filtering.');

@@ -18,9 +18,13 @@ The source is organized into original dictionary content, localization files, gu
 
 ## Content scope
 
-The third release covers 140 English terms, 34 core translations in each of the other 16 supported languages, seven localized tools, and 13 English reading guides (plus the initial localized guides). Language alternates are included only for genuinely existing translated entries, not unresolved or English-only placeholders. Language switching on an untranslated entry goes to that edition's home. Add more translations to the existing source data after linguistic review.
+The fourth release covers 152 English dictionary terms, 38 core translations in each of the other 16 supported languages, nine localized tools, a curated thesaurus (20 English entries, eight meaning-and-usage translations per other language), and 15 English reading guides (plus the initial localized guides). Language alternates are included only for genuinely existing translated entries, not unresolved or English-only placeholders. Language switching on an untranslated entry goes to that edition's home. Add more translations to the existing source data after linguistic review.
 
 Old URLs are restored when an original and relevant educational entry exists. Specific regional-language guides use the relevant historical root routes. Related entries are chosen by topic clusters and linked to relevant guides; sources are linked where available. Only clearly equivalent URL variants are redirected; removed URLs remain 404. The old website's articles and assets are not copied. Sensitive or ambiguous abbreviations are handled conservatively, with visible localized usage notices on terms marked for review. Mature language is explained as vocabulary; no graphic examples or adult media are included. Flagged terms are excluded from quizzes and unrelated recommendations. No analytics or ads have been added. The build creates ad-review.json and a lexraa-ad-policy meta tag (review-required or unreviewed). Before adding ads, use the manifest and metadata to exclude review-required inventory from automatic ad placements, and separately review all other pages. No status implies Google approval. The manifest covers dictionary categories, relevant guides and tools that can surface flagged terms.
+
+## Learning tools
+
+The new thesaurus teaches English vocabulary; synonyms, antonyms and example sentences remain English while the meanings and usage distinctions are localized on the eight translated entries. Grammar practice teaches English with six original questions and localized feedback. The punctuation checker flags repeated horizontal spaces, unmatched supported brackets, and optional English punctuation spacing patterns. It does not offer comprehensive grammar correction, and intentional formatting may be flagged. Both tools run locally without network requests.
 
 ## Editorial notes
 

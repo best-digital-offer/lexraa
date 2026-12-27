@@ -1,3 +1,4 @@
+import {batch4} from "./translations-batch4.mjs";
 import {batch3} from "./translations-batch3.mjs";
 import {batch2} from "./translations-batch2.mjs";
 // Translated definitions, example interpretations, and usage notes authored for Lexraa.
@@ -198,4 +199,4 @@ AFK|Ang AFK ay away from keyboard, o pansamantalang wala sa device.|Aalis muna a
 };
 const launchTranslations=Object.fromEntries(Object.entries(raw).map(([locale,lines])=>[locale,Object.fromEntries(lines.split("\n").map(line=>{const [term,meaning,interpretation,note]=line.split("|");return [term,{meaning,interpretation,note}]}))]));
 
-export const translations=Object.fromEntries(Object.entries(launchTranslations).map(([locale,initial])=>[locale,{...initial,...batch2[locale],...batch3[locale]}]));
+export const translations=Object.fromEntries(Object.entries(launchTranslations).map(([locale,initial])=>[locale,{...initial,...batch2[locale],...batch3[locale],...batch4[locale]}]));
