@@ -1,6 +1,7 @@
 import {mkdirSync,writeFileSync,readFileSync,rmSync,cpSync,existsSync} from 'node:fs';
 import path from 'node:path';
 import {entries,categories,preferred} from '../content/entries.mjs';
+import {entryReferences} from '../content/historical-expansion.mjs';
 import {locales,categoryNames,toolsCopy} from '../content/locales.mjs';
 import {translations} from '../content/translations.mjs';
 import {toolSlugs,toolDescriptions,emojis} from '../content/tool-data.mjs';
@@ -15,6 +16,7 @@ const href=(locale,slug)=>esc(p(locale,slug));
 const catName=(l,c)=>categoryNames[l][categories.indexOf(c)];
 const toolName=(l,i)=>toolsCopy[l][i];
 const qTitle=(l,t)=>locales[l].title.replace('{term}',t);
+const guideSlug=g=>g.root?g.slug:'guides/'+g.slug;
 const icons=['Aa','✦','@','↔','123','“ ”'];
 const toolIcons=['Aa→','A–Z','☺','123','aA','?','≡'];
 const available=(l,slug)=>routes.has(p(l,slug));
@@ -29,7 +31,7 @@ for(const l of langs){
  for(const c of categories)if(entriesByLang[l].some(x=>x.category===c))add('dictionary/'+c,'category',c);
  for(const e of entriesByLang[l])add(e.slug,'entry',e.term);
  toolSlugs.forEach((s,i)=>add('tools/'+s,'tool',i));
- for(const g of guideByLang[l]||[])add('guides/'+g.slug,'guide',g.slug);
+ for(const g of guideByLang[l]||[])add(guideSlug(g),'guide',g.slug);
  if(l==='en') ['about','privacy','contact','editorial-policy'].forEach(s=>add(s,'info',s));
 }
 const alternate=(l,slug)=>langs.filter(x=>available(x,slug));
@@ -40,9 +42,9 @@ const link=(url,label,cls='')=>'<a '+(cls?'class="'+cls+'" ':'')+'href="'+esc(ur
 const brand=(l)=>'<a class="brand" href="'+p(l)+'" aria-label="Lexraa"><span class="brand-mark" aria-hidden="true">L<span>.</span></span>Lexraa</a>';
 const searchForm=(l)=>'<form class="search-form" method="get" action="'+p(l,'search')+'"><input type="search" name="q" aria-label="'+esc(locales[l].search)+'" placeholder="'+esc(locales[l].placeholder)+'" required><button type="submit">'+esc(locales[l].search)+'</button></form>';
 const sectionHead=(title,url,label)=>'<div class="section-head"><h2>'+esc(title)+'</h2>'+(url?link(url,label+' →','view-all'):'')+'</div>';
-const entryList=(l,items)=>'<ul class="term-list">'+items.map(e=>'<li data-search="'+esc([e.term,e.full,e.meaning].join(' '))+'"><a href="'+esc(e.path)+'"><span class="term-chip" aria-hidden="true">'+esc(e.term.length>8?e.term.slice(0,4)+'…':e.term)+'</span><span><span class="term-name">'+esc(e.term)+'</span><span class="term-sub">'+esc(l==='en'?e.full:plain(e.meaning))+'</span></span><span class="term-arrow" aria-hidden="true">›</span></a></li>').join('')+'</ul>';
+const entryList=(l,items)=>'<ul class="term-list">'+items.map(e=>'<li data-term="'+esc(e.term)+'" data-full="'+esc(e.full)+'" data-search="'+esc([e.term,e.full,e.meaning].join(' '))+'"><a href="'+esc(e.path)+'"><span class="term-chip" aria-hidden="true">'+esc(e.term.length>8?e.term.slice(0,4)+'…':e.term)+'</span><span><span class="term-name">'+esc(e.term)+'</span><span class="term-sub">'+esc(l==='en'?e.full:plain(e.meaning))+'</span></span><span class="term-arrow" aria-hidden="true">›</span></a></li>').join('')+'</ul>';
 const toolCards=l=>'<div class="tool-grid">'+toolSlugs.map((s,i)=>'<a class="tool-card" href="'+p(l,'tools/'+s)+'"><span class="tool-icon" aria-hidden="true">'+esc(toolIcons[i])+'</span><h3>'+esc(toolName(l,i))+'</h3><p>'+esc(toolDescriptions[l][i])+'</p></a>').join('')+'</div>';
-const guideCards=(l,gs)=>'<div class="guide-grid">'+gs.map(g=>'<a class="guide-card" href="'+p(l,'guides/'+g.slug)+'"><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p><small>'+esc(locales[l].more)+' →</small></a>').join('')+'</div>';
+const guideCards=(l,gs)=>'<div class="guide-grid">'+gs.map(g=>'<a class="guide-card" href="'+p(l,guideSlug(g))+'"><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p><small>'+esc(locales[l].more)+' →</small></a>').join('')+'</div>';
 const crumbs=(l,items)=>'<nav class="breadcrumb" aria-label="'+esc(locales[l].dictionary)+'">'+link(p(l),'Lexraa')+items.map(([label,url])=>'<span aria-hidden="true">›</span>'+(url?link(url,label):'<span aria-current="page">'+esc(label)+'</span>')).join('')+'</nav>';
 const localeLinks=(l,slug)=>'<div class="language-links">'+alternate(l,slug).map(x=>x===l?'<span aria-current="true">'+esc(locales[x].name)+'</span>':link(p(x,slug),locales[x].name)).join('')+'</div>';
 function shell(r,title,desc,body,structured=[],data={}){
@@ -62,7 +64,7 @@ function categoryCards(l,list){return '<div class="category-grid">'+categories.f
 const pageData=(l)=>({entries:entriesByLang[l].map(({term,full,meaning,path})=>({term,full,meaning,path}))});
 function home(r){
 const {l}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term==='TLDR')||list[0],popular=preferred.flatMap(term=>list.filter(x=>x.term===term)).slice(0,9);
-const hero='<section class="hero"><div class="wrap"><div><h1>'+esc(t.tagline)+'</h1><p>'+esc(t.intro)+'</p>'+searchForm(l)+'<div class="quick"><span>'+esc(t.popular)+'</span>'+['JS','BW','TTYL','WBU','OP'].map(x=>list.find(e=>e.term===x)).filter(Boolean).map(x=>link(x.path,x.term)).join('')+'</div></div><div class="entry-preview"><div class="overline">'+esc(t.dictionary)+'</div><div class="preview-term">'+esc(e.term)+'</div><div class="preview-full">'+esc(e.full)+'</div><p>'+esc(e.meaning)+'</p><div class="preview-chat"><span class="bubble" lang="en" dir="ltr">“'+esc(e.example)+'”</span></div>'+link(e.path,qTitle(l,e.term)+' →','preview-link')+'</div></div></section>';
+const hero='<section class="hero"><div class="wrap"><div><h1>'+esc(t.tagline)+'</h1><p>'+esc(t.intro)+'</p>'+searchForm(l)+'<div class="quick"><span>'+esc(t.popular)+'</span>'+['JS','BW','TTYL','ISTG','WBU','TYT'].map(x=>list.find(e=>e.term===x)).filter(Boolean).map(x=>link(x.path,x.term)).join('')+'</div></div><div class="entry-preview"><div class="overline">'+esc(t.dictionary)+'</div><div class="preview-term">'+esc(e.term)+'</div><div class="preview-full">'+esc(e.full)+'</div><p>'+esc(e.meaning)+'</p><div class="preview-chat"><span class="bubble" lang="en" dir="ltr">“'+esc(e.example)+'”</span></div>'+link(e.path,qTitle(l,e.term)+' →','preview-link')+'</div></div></section>';
 const body=hero+'<section class="section"><div class="wrap">'+sectionHead(t.popular,p(l,'dictionary'),t.more)+entryList(l,popular)+'</div></section><section class="section"><div class="wrap">'+sectionHead(t.categories,p(l,'dictionary'),t.more)+categoryCards(l,list)+'</div></section><section class="section"><div class="wrap">'+sectionHead(t.tools,p(l,'tools'),t.more)+toolCards(l)+'</div></section><section class="section"><div class="wrap">'+sectionHead(t.guides,p(l,'guides'),t.more)+guideCards(l,(guideByLang[l]||[]).slice(0,3))+'</div></section>';
 return shell(r,t.tagline,t.intro,body);
 }
@@ -73,11 +75,38 @@ function directory(r){
  const listHtml=Object.entries(groups).map(([letter,items])=>'<section class="letter-section" id="letter-'+esc(letter)+'"><h2>'+esc(letter)+'</h2>'+entryList(l,items)+'</section>').join('');
  return shell(r,title,t.intro,headerPage(l,title,t.intro,[[t.dictionary,key?p(l,'dictionary'):null],...(key?[[title,null]]:[])])+'<section class="section"><div class="wrap"><div class="directory-tools">'+link(p(l,'dictionary'),t.all)+categories.filter(c=>entriesByLang[l].some(x=>x.category===c)).map(c=>link(p(l,'dictionary/'+c),catName(l,c))).join('')+'</div><div class="directory-search"><label class="skip" for="directory-filter">'+esc(t.search)+'</label><input type="search" id="directory-filter" placeholder="'+esc(t.placeholder)+'"></div>'+alphabet+'<p id="empty-directory" class="empty" hidden>'+esc(t.empty)+'</p>'+listHtml+'</div></section>');
 }
+const clusters=[
+['JS','TBH','IMHO','ISTG','STG','No cap','Based','LOL'],
+['YH','MK','Bet','IGHT','FS','OFC','NTY','NVM','IDC'],
+['WBU','WYD','WYA','WYT','HBY','WBY','HYD','HY','NM','NTM','NTN'],
+['BRB','TTYL','AFK','GTG','TYT','LMK','HMB','HMU','DTTM'],
+['OP','Moots','POV','TBT','TBR','DM','AMA','DNI','IG','OWO','OTP','WYLL'],
+['QTY','ETA','FYI','TBD','TOC','COI','DLT','CM','MMS','Thank you for the update','Sorry for the inconvenience','Thank you for your concern'],
+['Rizz','FOMO','GOAT','JIT','Nepo baby','Yellow flag','Low-key','My Roman Empire','Looksmaxxing','Sigma meme','Feening'],
+['OP','Noob','AFK','YTP','GOAT'],
+['TLDR','PPL','IDK','FYI','TBH','JK','IMHO'],
+['SFW','NSFW','DNI','WYLL','ASL','WYA','OTP','DM']
+];
+function relatedTerms(list,e) {
+ const explicit=clusters.filter(c=>c.includes(e.term)).flat().filter(x=>x!==e.term);
+ const named=[...new Set(explicit)].map(term=>list.find(x=>x.term===term)).filter(Boolean);
+ const remainder=[...list.filter(x=>x.category===e.category),...list].filter(x=>x.term!==e.term&&!named.some(y=>y.term===x.term));
+ return [...named,...new Map(remainder.map(x=>[x.term,x])).values()].slice(0,7);
+}
+function sourceBlock(sources,locale='en'){
+ if(!sources?.length)return '';
+ return '<div class="sources"><p><strong>'+esc(locale==='en'?'References':'References (EN)')+'</strong></p><ul>'+sources.map(([name,url])=>'<li>'+link(url,name)+'</li>').join('')+'</ul></div>';
+}
 function entry(r){
- const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),title=qTitle(l,e.term),links=[...list.filter(x=>x.category===e.category&&x.term!==e.term),...list.filter(x=>x.category!==e.category)].slice(0,7);
- const sources=l==='en'?'<div class="sources"><p>Lexraa’s examples are original illustrations. Meanings can vary across communities. '+link('/editorial-policy/','How we write entries')+'.</p><p>Further reference: '+link('https://www.webopedia.com/reference/text-abbreviations/','Webopedia’s texting abbreviation reference')+'.</p></div>':'';
- const body='<div class="wrap layout"><article class="article">'+crumbs(l,[[t.dictionary,p(l,'dictionary')],[catName(l,e.category),p(l,'dictionary/'+e.category)],[e.term,null]])+'<h1>'+esc(title)+'</h1><div class="metadata">'+link(p(l,'dictionary/'+e.category),catName(l,e.category))+'<span>•</span><span>Lexraa</span></div><div class="definition"><strong lang="en" dir="ltr">'+esc(e.full)+'</strong><p>'+esc(e.meaning)+'</p></div><h2>'+esc(t.example)+'</h2><div class="context-box"><blockquote lang="en" dir="ltr">“'+esc(e.example)+'”</blockquote><p>'+esc(e.interpretation)+'</p></div><h2>'+esc(t.usage)+'</h2><p>'+esc(e.note)+'</p><h2>'+esc(t.language)+'</h2>'+localeLinks(l,e.slug)+sources+'</article>'+relatedSide(l,links)+'</div>';
- return shell(r,title,e.meaning,body,[{"@context":"https://schema.org","@type":"DefinedTerm",name:e.term,description:e.meaning,inDefinedTermSet:base+p(l,'dictionary'),url:canonical(l,e.slug),inLanguage:l}]);
+ const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),title=qTitle(l,e.term),links=relatedTerms(list,e);
+ const generalTerms=new Set(['BW','FTF','TTYL','TLDR','WBU','BRB','LOL','AFK','FYI','TBT','TBH','WYD','LMK','IDK','OP','AMA','ILY','NVM','OFC','HMU','PPL','ETA','IRL','DM']);
+ const refs=entryReferences[e.term] || (generalTerms.has(e.term)?[['Webopedia — texting abbreviation reference','https://www.webopedia.com/reference/text-abbreviations/']]:[]);
+ const sources=(l==='en'?'<div class="sources"><p>Lexraa’s examples are original illustrations. Meanings can vary across communities. '+link('/editorial-policy/','How we write entries')+'.</p></div>':'')+sourceBlock(refs,l);
+ const usefulGuides=(guideByLang[l]||[]).filter(g=>g.terms.includes(e.term)).slice(0,2);
+ const moreReading=usefulGuides.length?'<section class="entry-reading"><h2>'+esc(t.guides)+'</h2><ul>'+usefulGuides.map(g=>'<li>'+link(p(l,guideSlug(g)),g.title)+'</li>').join('')+'</ul></section>':'';
+ const seoTitle=l==='en' && e.category==='text'?e.term+' meaning in text — '+e.full : l==='en' && (e.category==='slang'||e.category==='social'||e.category==='gaming')?e.term+' meaning — '+e.full:title;
+ const body='<div class="wrap layout"><article class="article">'+crumbs(l,[[t.dictionary,p(l,'dictionary')],[catName(l,e.category),p(l,'dictionary/'+e.category)],[e.term,null]])+'<h1>'+esc(title)+'</h1><div class="metadata">'+link(p(l,'dictionary/'+e.category),catName(l,e.category))+'<span>•</span><span>Lexraa</span></div><div class="definition"><strong lang="en" dir="ltr">'+esc(e.full)+'</strong><p>'+esc(e.meaning)+'</p></div><h2>'+esc(t.example)+'</h2><div class="context-box"><blockquote lang="en" dir="ltr">“'+esc(e.example)+'”</blockquote><p>'+esc(e.interpretation)+'</p></div><h2>'+esc(t.usage)+'</h2><p>'+esc(e.note)+'</p><h2>'+esc(t.language)+'</h2>'+localeLinks(l,e.slug)+moreReading+sources+'</article>'+relatedSide(l,links)+'</div>';
+ return shell(r,seoTitle,e.meaning,body,[{"@context":"https://schema.org","@type":"DefinedTerm",name:e.term,description:e.meaning,inDefinedTermSet:base+p(l,'dictionary'),url:canonical(l,e.slug),inLanguage:l}]);
 }
 function search(r){const {l}=r,t=locales[l];return shell(r,t.search,t.intro,headerPage(l,t.search,t.intro,[[t.dictionary,p(l,'dictionary')],[t.search,null]])+'<section class="section"><div class="wrap narrow"><div class="tool-panel"><label for="dictionary-query">'+esc(t.search)+'</label><input id="dictionary-query" type="search" placeholder="'+esc(t.placeholder)+'"><ul id="query-results" class="search-results" aria-live="polite"></ul><noscript>'+link(p(l,'dictionary'),t.browse)+'</noscript></div></div></section>',[],pageData(l))}
 const button=(id,cls,label,more='')=>'<button type="button" id="'+id+'" class="btn '+cls+'" '+more+'>'+esc(label)+'</button>';
@@ -98,8 +127,8 @@ const others='<aside class="side"><h2>'+esc(t.tools)+'</h2>'+toolSlugs.map((s,i)
 return shell(r,name,desc,headerPage(l,name,desc,[[t.tools,p(l,'tools')],[name,null]])+'<section class="section"><div class="wrap tool-layout"><div class="tool-panel">'+panel+'<p class="local-note">'+esc(t.local)+'</p><noscript><p>JavaScript is required for interactive tools.</p></noscript></div>'+others+'</div></section>',[],{...pageData(l),tool:slug});
 }
 function toolsPage(r){const {l}=r,t=locales[l];return shell(r,t.tools,t.local,headerPage(l,t.tools,t.local,[[t.tools,null]])+'<section class="section"><div class="wrap">'+toolCards(l)+'</div></section>')}
-function guidesPage(r){const {l}=r,t=locales[l];return shell(r,t.guides,t.intro,headerPage(l,t.guides,t.intro,[[t.guides,null]])+'<section class="section"><div class="wrap">'+guideCards(l,guideByLang[l])+'</div></section>')}
-function guidePage(r){const {l,key}=r,t=locales[l],g=guideByLang[l].find(x=>x.slug===key),terms=g.terms.flatMap(x=>entriesByLang[l].filter(e=>e.term===x));return shell(r,g.title,g.desc,'<div class="wrap layout"><article class="article">'+crumbs(l,[[t.guides,p(l,'guides')],[g.title,null]])+'<h1>'+esc(g.title)+'</h1><div class="metadata">Lexraa</div><p>'+esc(g.desc)+'</p>'+g.sections.map(([h,b],i)=>(h&&!(i===0&&h===g.title)?'<h2>'+esc(h)+'</h2>':'')+'<p>'+esc(b)+'</p>').join('')+'<div class="language-links">'+localeLinks(l,r.slug)+'</div></article>'+relatedSide(l,terms)+'</div>',[{"@context":"https://schema.org","@type":"Article",headline:g.title,description:g.desc,inLanguage:l,mainEntityOfPage:canonical(l,r.slug),publisher:{"@type":"Organization",name:"Lexraa"}}])}
+function guidesPage(r){const {l}=r,t=locales[l],gs=guideByLang[l],regional=gs.filter(g=>g.root),other=gs.filter(g=>!g.root);return shell(r,t.guides,t.intro,headerPage(l,t.guides,t.intro,[[t.guides,null]])+'<section class="section"><div class="wrap">'+guideCards(l,other)+'</div></section>'+(regional.length?'<section class="section"><div class="wrap">'+sectionHead('Regional slang')+guideCards(l,regional)+'</div></section>':''))}
+function guidePage(r){const {l,key}=r,t=locales[l],g=guideByLang[l].find(x=>x.slug===key),terms=g.terms.flatMap(x=>entriesByLang[l].filter(e=>e.term===x));return shell(r,g.title,g.desc,'<div class="wrap layout"><article class="article">'+crumbs(l,[[t.guides,p(l,'guides')],[g.title,null]])+'<h1>'+esc(g.title)+'</h1><div class="metadata">Lexraa</div><p>'+esc(g.desc)+'</p>'+g.sections.map(([h,b],i)=>(h&&!(i===0&&h===g.title)?'<h2>'+esc(h)+'</h2>':'')+'<p>'+esc(b)+'</p>').join('')+'<div class="language-links">'+localeLinks(l,r.slug)+'</div>'+sourceBlock(g.sources,l)+'</article>'+relatedSide(l,terms)+'</div>',[{"@context":"https://schema.org","@type":"Article",headline:g.title,description:g.desc,inLanguage:l,mainEntityOfPage:canonical(l,r.slug),publisher:{"@type":"Organization",name:"Lexraa"}}])}
 const infos={
 about:{title:"About Lexraa",desc:"An independent dictionary and language toolkit for readers navigating online conversation.",sections:[["Why Lexraa exists","We want to make online language easier to understand, whether you are learning English, reading a discussion thread, or figuring out an abbreviation in a message. Lexraa describes everyday usage, uncertainty and context instead of assuming a single meaning for every set of letters."],["What you will find","Our dictionary explains common terms through original sample sentences and practical notes. Tools help you explore abbreviations, emoji meanings, word counts and text formatting. Our multilingual editions are built with localized definitions, not merely translated navigation."],["An independent project","Lexraa is a new NN Digitals project. It is not affiliated with social-media platforms or represented as a continuation of the previous domain owner’s publication."],["How to use it","Search the dictionary and evaluate the meaning against the context of your own message. If it remains unclear, ask the sender. See our editorial policy for our approach to definitions and corrections."]]},
 privacy:{title:"Privacy",desc:"How the current Lexraa website handles text and browsing data.",sections:[["Text and interactive tools","Our current text utilities process your text directly in your browser. We do not provide an account, database for submitted text, or server endpoint that receives pasted tool input. Search using the website's search form includes the search query in the address bar, so avoid entering private information."],["Hosting and logs","The hosting provider may process information needed to deliver and secure the site, such as IP addresses, request URLs, and browser information. See Vercel’s privacy policy for its practices."],["Analytics and advertising","The current release does not include advertising or analytics scripts. If we add those services in the future, we will revise these disclosures and implement appropriate consent controls before activation."],["Questions and corrections","Use the contact page to find the current feedback channel. Avoid posting personal or sensitive information in a public feedback request."]]},
@@ -115,5 +144,5 @@ const xmlHeader='<?xml version="1.0" encoding="UTF-8"?>';
 for(const l of langs){const urls=[...routes.entries()].filter(([_,r])=>r.l===l&&r.type!=='search');writeFileSync(path.join(root,'sitemap-'+l+'.xml'),xmlHeader+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+urls.map(([url,r])=>'<url><loc>'+base+url+'</loc>'+alternate(l,r.slug).map(x=>'<xhtml:link rel="alternate" hreflang="'+x+'" href="'+canonical(x,r.slug)+'"/>').join('')+(available('en',r.slug)?'<xhtml:link rel="alternate" hreflang="x-default" href="'+canonical('en',r.slug)+'"/>':'')+'</url>').join('')+'</urlset>');}
 writeFileSync(path.join(root,'sitemap.xml'),xmlHeader+'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+langs.map(l=>'<sitemap><loc>'+base+'/sitemap-'+l+'.xml</loc></sitemap>').join('')+'</sitemapindex>');
 writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n'+(live?'Sitemap: '+base+'/sitemap.xml\n':''));
-writeFileSync(path.join(root,'build-report.json'),JSON.stringify({routes:routes.size,terms:entries.length,locales:langs,localizedEntries:Object.fromEntries(langs.map(l=>[l,entriesByLang[l].length])),tools:toolSlugs.length,live},null,2));
+writeFileSync(path.join(root,'build-report.json'),JSON.stringify({routes:routes.size,terms:entries.length,locales:langs,localizedEntries:Object.fromEntries(langs.map(l=>[l,entriesByLang[l].length])),tools:toolSlugs.length,guides:guides.length,live},null,2));
 console.log('Built',routes.size,'routes;',entries.length,'English entries; languages:',langs.length,'; indexable:',live);

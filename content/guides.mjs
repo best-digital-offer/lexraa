@@ -1,4 +1,5 @@
-export const guides=[
+import {regionalGuides} from "./regional-guides.mjs";
+const launchGuides=[
 {slug:"how-to-read-texting-abbreviations",title:"How to read texting abbreviations without guessing",desc:"A practical way to understand shortened messages, tone and unclear initials.",sections:[
 ["Start with the sentence, not the letters","If you receive “BW, Priya” at the end of a note, a friendly sign-off is plausible. If the same letters appear beside two values, they could be a shorthand for between. The sentence tells you what role the abbreviation is playing."],
 ["Separate a reply from a question","WBU usually returns a question to you. BRB tells you someone will briefly step away. A reply containing just NM could mean not much or never mind depending on what you asked. Read the preceding message before responding."],
@@ -25,6 +26,7 @@ export const guides=[
 ["Learn where not to use slang","An interview, school assignment or a customer support message often needs plain English. Keep slang for situations where the reader will recognize it and where it won't obscure the information."],
 ["Practise with a quick quiz","Try a few questions, then read the explanations for any missed answers. Revisit difficult terms another day instead of cramming a list."]],terms:["BRB","AFK","WBU","FYI","LMK"]}
 ];
+export const guides=[...launchGuides,...regionalGuides];
 // One distinct local primer per locale; it uses localized examples, not copied English prose.
 const localRows={
 fr:"Comprendre les abréviations des messages|Une méthode simple pour lire les messages courts.|Lisez d’abord la phrase complète : un sigle peut avoir plusieurs sens. Dans « BRB, je reviens », BRB annonce une absence temporaire. WBU renvoie une question à l’autre personne.|Utilisez une question claire si vous hésitez. Les abréviations sont utiles entre amis, mais écrivez les mots entiers pour fixer une heure ou une consigne importante.",

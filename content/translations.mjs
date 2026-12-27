@@ -1,3 +1,4 @@
+import {batch2} from "./translations-batch2.mjs";
 // Translated definitions, example interpretations, and usage notes authored for Lexraa.
 // Historical English example stays visible as an actual English usage example, with explanation in the reader's language.
 const raw={
@@ -194,4 +195,6 @@ LOL|Ang LOL ay laughing out loud at nagpapakita ng pagkaaliw o pagtawa.|Ginawang
 Rizz|Ang rizz ay slang para sa charisma o kumpiyansa sa pakikisalamuha.|Maayos at may kumpiyansang hinarap ng tao ang awkward na pagpapakilala.|Hindi nito ginagarantiya na magkakagusto ang ibang tao.
 AFK|Ang AFK ay away from keyboard, o pansamantalang wala sa device.|Aalis muna ang player nang dalawang minuto.|Ginagamit din ito sa mobile games.`
 };
-export const translations=Object.fromEntries(Object.entries(raw).map(([locale,lines])=>[locale,Object.fromEntries(lines.split("\n").map(line=>{const [term,meaning,interpretation,note]=line.split("|");return [term,{meaning,interpretation,note}]}))]));
+const launchTranslations=Object.fromEntries(Object.entries(raw).map(([locale,lines])=>[locale,Object.fromEntries(lines.split("\n").map(line=>{const [term,meaning,interpretation,note]=line.split("|");return [term,{meaning,interpretation,note}]}))]));
+
+export const translations=Object.fromEntries(Object.entries(launchTranslations).map(([locale,initial])=>[locale,{...initial,...batch2[locale]}]));

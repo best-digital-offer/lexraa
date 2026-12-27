@@ -18,9 +18,9 @@ The source is organized into original dictionary content, localization files, gu
 
 ## Content scope
 
-The first release covers 79 English terms, 12 core translations in each of the other 16 supported languages, seven localized tools, and original reading guides. Language alternates are included only for genuinely existing translated entries, not unresolved or English-only placeholders. Language switching on an untranslated entry goes to that edition's home. Add more translations to the existing source data after linguistic review.
+The second release covers 119 English terms, 24 core translations in each of the other 16 supported languages, seven localized tools, and 11 English reading guides (plus the initial localized guides). Language alternates are included only for genuinely existing translated entries, not unresolved or English-only placeholders. Language switching on an untranslated entry goes to that edition's home. Add more translations to the existing source data after linguistic review.
 
-Old URLs are restored when an original and relevant educational entry exists. Only clearly equivalent URL variants are redirected; removed URLs remain 404. The old website's articles and assets are not copied. Sensitive or ambiguous abbreviations are handled conservatively. No analytics or ads have been added.
+Old URLs are restored when an original and relevant educational entry exists. Specific regional-language guides use the relevant historical root routes. Related entries are chosen by topic clusters and linked to relevant guides; sources are linked where available. Only clearly equivalent URL variants are redirected; removed URLs remain 404. The old website's articles and assets are not copied. Sensitive or ambiguous abbreviations are handled conservatively. No analytics or ads have been added.
 
 ## Editorial notes
 

@@ -41,6 +41,31 @@
       "source": "/wyd-meaning-in-text/",
       "destination": "/what-does-wyd-mean-in-text/",
       "permanent": true
+    },
+    {
+      "source": "/moots-meaning/",
+      "destination": "/moots-mean-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/tbh-meaning/",
+      "destination": "/meaning-of-tbh-in-instagram/",
+      "permanent": true
+    },
+    {
+      "source": "/emoji-meanings/",
+      "destination": "/tools/emoji-dictionary/",
+      "permanent": true
+    },
+    {
+      "source": "/slang-words-meanings/",
+      "destination": "/dictionary/slang/",
+      "permanent": true
+    },
+    {
+      "source": "/bil-meaning-slang-explained/",
+      "destination": "/bil-meaning/",
+      "permanent": true
     }
   ]
 }
