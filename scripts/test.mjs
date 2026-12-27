@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import path from 'node:path';
 import {entries} from '../content/entries.mjs';
+import {reviewTerms} from '../content/contextual-entries.mjs';
 import {locales,toolsCopy,categoryNames} from '../content/locales.mjs';
 import {translations} from '../content/translations.mjs';
 import {toolSlugs,toolDescriptions,emojis} from '../content/tool-data.mjs';
@@ -14,7 +15,7 @@ for (const l of Object.keys(locales)) {
  assert.equal(categoryNames[l].length,6);
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,24);
+  assert.equal(Object.keys(translations[l]).length,34);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -45,5 +46,19 @@ for(const f of files(root).filter(x=>x.endsWith('/index.html'))){
   const target=path.join(root,m[2],'index.html');assert(existsSync(target),f+' hreflang destination');
   const reciprocal=readFileSync(target,'utf8');assert(reciprocal.includes('href="'+canonical+'"'),f+' reciprocal alternate');
  }
+}
+const manifest=JSON.parse(readFileSync(path.join(root,'ad-review.json'),'utf8'));
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ for(const [term,slug] of entries.filter(e=>reviewTerms.has(e[0])&&(l==='en'||translations[l][e[0]]))){
+  const rel=prefix+slug+'/';
+  assert(manifest.paths.includes(rel),'review inventory '+rel);
+  const html=readFileSync(path.join(root,rel,'index.html'),'utf8');
+  assert(html.includes('content="review-required"'),'review metadata '+rel);
+  assert(html.includes('class="usage-notice"'),'visible usage notice '+rel);
+ }
+ const quiz=readFileSync(path.join(root,prefix,'tools/vocabulary-quiz/index.html'),'utf8');
+ const data=JSON.parse(quiz.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ assert(data.entries.every(e=>!reviewTerms.has(e.term)),l+' quiz excludes review terms');
 }
 console.log('PASS', pages,'HTML pages; checked',links,'internal href/src/action links; all locale and tool data valid.');

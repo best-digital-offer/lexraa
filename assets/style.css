@@ -6,3 +6,5 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}.head{display
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 [dir=rtl] .search-form input{border-radius:0 9px 9px 0}[dir=rtl] .search-form button{border-radius:9px 0 0 9px}[dir=rtl] .hero h1,[dir=rtl] .article h1{letter-spacing:0}[dir=rtl] .definition{border-radius:12px 0 0 12px}[dir=rtl] .term-chip,[dir=rtl] .preview-term{direction:ltr}
 .entry-reading ul{display:grid;gap:9px;margin:10px 0 20px;padding-inline-start:22px}.entry-reading li a{color:var(--green);font-weight:650}.sources ul{padding-inline-start:20px}.sources li{margin:5px 0}
+
+.usage-notice{font-size:.88rem;color:#684d18;background:#fbf5e7;border:1px solid #e8d8ad;border-radius:8px;padding:10px 14px;margin:12px 0 16px;line-height:1.45}
