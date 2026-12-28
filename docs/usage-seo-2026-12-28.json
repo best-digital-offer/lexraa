@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-28",
+  "provider": "SE Ranking exact keyword metrics",
+  "countryDatabases": 17,
+  "queries": 61,
+  "metricsReturned": 24,
+  "note": "No data means provider returned no estimate; not zero demand. Query strings are the requested and returned wording; provider may normalize spelling. No ranking or traffic guarantee.",
+  "results": [
+    {
+      "source": "us",
+      "queries": [
+        "english collocations",
+        "collocations examples",
+        "make vs do",
+        "formal and informal words",
+        "formal and informal english"
+      ],
+      "rows": [
+        {
+          "keyword": "make vs do",
+          "volume": 210,
+          "difficulty": 15,
+          "dataFound": true
+        },
+        {
+          "keyword": "formal and informal words",
+          "volume": 50,
+          "difficulty": 18,
+          "dataFound": true
+        },
+        {
+          "keyword": "formal and informal english",
+          "volume": 50,
+          "difficulty": 19,
+          "dataFound": true
+        },
+        {
+          "keyword": "english collocations",
+          "volume": 260,
+          "difficulty": 20,
+          "dataFound": true
+        },
+        {
+          "keyword": "collocations examples",
+          "volume": 320,
+          "difficulty": 18,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "fr",
+      "queries": [
+        "collocations anglais",
+        "collocations en anglais",
+        "make ou do",
+        "anglais formel et informel"
+      ],
+      "rows": [
+        {
+          "keyword": "make ou do",
+          "volume": 30,
+          "difficulty": 7,
+          "dataFound": true
+        },
+        {
+          "keyword": "collocations en anglais",
+          "volume": 10,
+          "difficulty": 9,
+          "dataFound": true
+        },
+        {
+          "keyword": "collocations anglais",
+          "volume": 210,
+          "difficulty": 9,
+          "dataFound": true
+        },
+        {
+          "keyword": "anglais formel et informel",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "de",
+      "queries": [
+        "englisch kollokationen",
+        "make oder do",
+        "formelle und informelle sprache englisch"
+      ],
+      "rows": [
+        {
+          "keyword": "make oder do",
+          "volume": 70,
+          "difficulty": 9,
+          "dataFound": true
+        },
+        {
+          "keyword": "formelle und informelle sprache englisch",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "englisch kollokationen",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "es",
+      "queries": [
+        "colocaciones en inglés",
+        "collocations en inglés",
+        "make y do diferencia",
+        "inglés formal e informal"
+      ],
+      "rows": [
+        {
+          "keyword": "make y do diferencia",
+          "volume": 40,
+          "difficulty": 8,
+          "dataFound": true
+        },
+        {
+          "keyword": "inglés formal e informal",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "colocaciones en inglés",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "collocations en inglés",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "br",
+      "queries": [
+        "colocações em inglês",
+        "collocations em inglês",
+        "diferença entre do e make",
+        "inglês formal e informal"
+      ],
+      "rows": [
+        {
+          "keyword": "diferença entre do e make",
+          "volume": 320,
+          "difficulty": 11,
+          "dataFound": true
+        },
+        {
+          "keyword": "inglês formal e informal",
+          "volume": 40,
+          "difficulty": 7,
+          "dataFound": true
+        },
+        {
+          "keyword": "colocações em inglês",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "collocations em inglês",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "nl",
+      "queries": [
+        "engelse collocaties",
+        "make of do engels",
+        "formeel en informeel engels"
+      ],
+      "rows": [
+        {
+          "keyword": "make of do engels",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "formeel en informeel engels",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "engelse collocaties",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "it",
+      "queries": [
+        "collocazioni inglese",
+        "collocations inglese",
+        "differenza tra do e make",
+        "inglese formale e informale"
+      ],
+      "rows": [
+        {
+          "keyword": "differenza tra do e make",
+          "volume": 260,
+          "difficulty": 7,
+          "dataFound": true
+        },
+        {
+          "keyword": "inglese formale e informale",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "collocazioni inglese",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "collocations inglese",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "in",
+      "queries": [
+        "english collocations",
+        "collocation meaning in hindi",
+        "difference between make and do",
+        "formal and informal english",
+        "अंग्रेजी में औपचारिक और अनौपचारिक शब्द"
+      ],
+      "rows": [
+        {
+          "keyword": "english collocations",
+          "volume": 10,
+          "difficulty": 26,
+          "dataFound": true
+        },
+        {
+          "keyword": "अंग्रेजी में औपचारिक और अनौपचारिक शब्द",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "formal and informal english",
+          "volume": 110,
+          "difficulty": 40,
+          "dataFound": true
+        },
+        {
+          "keyword": "difference between make and do",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "collocation meaning in hindi",
+          "volume": 10,
+          "difficulty": 10,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "id",
+      "queries": [
+        "collocation bahasa inggris",
+        "contoh collocation",
+        "perbedaan do dan make",
+        "bahasa inggris formal dan informal"
+      ],
+      "rows": [
+        {
+          "keyword": "perbedaan do dan make",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "contoh collocation",
+          "volume": 90,
+          "difficulty": 7,
+          "dataFound": true
+        },
+        {
+          "keyword": "collocation bahasa inggris",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "bahasa inggris formal dan informal",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "tr",
+      "queries": [
+        "ingilizce collocations",
+        "do ve make farkı",
+        "resmi ve günlük ingilizce"
+      ],
+      "rows": [
+        {
+          "keyword": "resmi ve günlük ingilizce",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "ingilizce collocations",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "do ve make farki",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "sa",
+      "queries": [
+        "المتلازمات اللفظية في اللغة الإنجليزية",
+        "الفرق بين make و do",
+        "اللغة الإنجليزية الرسمية وغير الرسمية"
+      ],
+      "rows": [
+        {
+          "keyword": "المتلازمات اللفظية في اللغة الإنجليزية",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "اللغة الإنجليزية الرسمية وغير الرسمية",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "الفرق بين make و do",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "jp",
+      "queries": [
+        "英語 コロケーション",
+        "make do 違い",
+        "英語 フォーマル カジュアル 表現"
+      ],
+      "rows": [
+        {
+          "keyword": "英語 コロケーション",
+          "volume": 10,
+          "difficulty": 8,
+          "dataFound": true
+        },
+        {
+          "keyword": "英語 フォーマル カジュアル 表現",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "make do 違い",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "cn",
+      "queries": [
+        "英语搭配",
+        "make和do的区别",
+        "正式与非正式英语"
+      ],
+      "rows": [
+        {
+          "keyword": "英语搭配",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "正式与非正式英语",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "make和do的区别",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "ru",
+      "queries": [
+        "коллокации в английском языке",
+        "разница между make и do",
+        "формальный и неформальный английский"
+      ],
+      "rows": [
+        {
+          "keyword": "формальный и неформальный английский",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "разница между make и do",
+          "volume": 70,
+          "difficulty": 8,
+          "dataFound": true
+        },
+        {
+          "keyword": "коллокации в английском языке",
+          "volume": 30,
+          "difficulty": 6,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "kr",
+      "queries": [
+        "영어 연어",
+        "make do 차이",
+        "격식체 비격식체 영어"
+      ],
+      "rows": [
+        {
+          "keyword": "영어 연어",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "격식체 비격식체 영어",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "make do 차이",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "fi",
+      "queries": [
+        "englannin kollokaatiot",
+        "make ja do ero",
+        "muodollinen ja epämuodollinen englanti"
+      ],
+      "rows": [
+        {
+          "keyword": "muodollinen ja epämuodollinen englanti",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "make ja do ero",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "englannin kollokaatiot",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "ph",
+      "queries": [
+        "english collocations",
+        "collocations examples",
+        "make vs do",
+        "formal informal english"
+      ],
+      "rows": [
+        {
+          "keyword": "make vs do",
+          "volume": 40,
+          "difficulty": 37,
+          "dataFound": true
+        },
+        {
+          "keyword": "formal informal english",
+          "volume": 40,
+          "difficulty": 39,
+          "dataFound": true
+        },
+        {
+          "keyword": "english collocations",
+          "volume": 70,
+          "difficulty": 35,
+          "dataFound": true
+        },
+        {
+          "keyword": "collocations examples",
+          "volume": 10,
+          "difficulty": 27,
+          "dataFound": true
+        }
+      ]
+    }
+  ]
+}

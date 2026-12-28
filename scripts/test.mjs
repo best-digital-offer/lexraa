@@ -366,3 +366,42 @@ for(const file of ['style.css','site.js']){
  assert(!page.includes('"/assets/'+file+'"'));
 }
 console.log('PASS: content-versioned CSS and JS match the exact tested source bytes.');
+
+// Word usage lessons: full localized content, example cards, answer disclosures and reciprocal links.
+import {usageGuides,usageLocalGuides,usageLabels,usageAliases} from '../content/usage-guides.mjs';
+let usagePages=0,usageExamples=0,usageExercises=0;
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/',c=usageLabels[l],gs=l==='en'?usageGuides:usageLocalGuides[l];
+ const library=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8'),home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
+ const sitemap=readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8');
+ const searchData=JSON.parse(readFileSync(path.join(root,prefix,'search/index.html'),'utf8').match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ assert(library.includes('id="word-usage"'));assert(home.includes('href="'+prefix+'guides/#word-usage"'));
+ assert.equal(gs.length,3);
+ for(const g of gs){
+  const url=prefix+'guides/'+g.slug+'/',html=readFileSync(path.join(root,url,'index.html'),'utf8'),q=g.usageLesson;
+  assert(library.includes('href="'+url+'"')&&home.includes('href="'+url+'"'));
+  assert.equal((html.match(/class="usage-example"/g)||[]).length,6);
+  for(const ex of q.examples){
+   for(const v of [ex.sentence,ex.meaning,ex.formal||ex.label])assert(html.includes(htmlEsc(v)),l+' '+g.slug+' missing '+v);
+   usageExamples++;
+  }
+  if(g.slug==='formal-vs-informal-english')assert.equal((html.match(/class="usage-register-pair"/g)||[]).length,6);
+  for(const v of [q.usage,q.prompt,...q.questions,...q.answers])assert(html.includes(htmlEsc(v)),l+' '+g.slug+' missing '+v);
+  assert(html.includes('<details class="comparison-answer"><summary>'+htmlEsc(c.reveal)));
+  assert.equal(q.questions.length,2);usageExercises+=q.questions.length;
+  for(const [_,source] of g.sources)assert(html.includes(htmlEsc(source)));
+  assert(sitemap.includes('<loc>https://lexraa.com'+url+'</loc>'));
+  assert(searchData.entries.some(x=>x.path===url&&usageAliases[l][g.slug].every(a=>x.aliases.includes(a))));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
+  const relatedPaths=[...q.related.map(x=>'guides/'+x),...q.tools.map(x=>'tools/'+x),...q.words.map(w=>'thesaurus/'+w)];
+  for(const slug of relatedPaths){
+   const other=prefix+slug+'/',file=path.join(root,other,'index.html');
+   assert(existsSync(file),l+' missing '+slug);
+   assert(html.includes('href="'+other+'"'),l+' outgoing '+slug);
+   assert(readFileSync(file,'utf8').includes('href="'+url+'"'),l+' reciprocal '+slug+' to '+url);
+  }
+  usagePages++;
+ }
+}
+assert.equal(usagePages,51);assert.equal(usageExamples,306);assert.equal(usageExercises,102);
+console.log('PASS: '+usagePages+' usage lessons, '+usageExamples+' localized example blocks, '+usageExercises+' practice prompts, answer disclosures, locale alternates and reciprocal links.');

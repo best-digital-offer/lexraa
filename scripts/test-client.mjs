@@ -177,3 +177,11 @@ for(const [l,c] of Object.entries(practiceCopy)){
  }
 }
 console.log('PASS: '+quizzes+' topic quizzes with wrong answer, score, missed-only retry and restart; '+practiceSearchQueries+' localized practice search forms.');
+
+import {usageAliases} from '../content/usage-guides.mjs';
+let usageQueryCount=0;
+for(const [l,topics] of Object.entries(usageAliases))for(const [slug,queries] of Object.entries(topics))for(const a of queries){
+ const href=(l==='en'?'/':'/'+l+'/')+'guides/'+slug+'/';
+ const hits=runReference(l,a,'search');assert(hits.startsWith('<li><a href="'+href+'">'),l+' usage '+a+' first '+hits.slice(0,160));usageQueryCount++;
+}
+console.log('PASS: '+usageQueryCount+' native and English word-usage query forms lead to the intended internal search result.');

@@ -71,3 +71,15 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}.head{display
 .practice-review summary{cursor:pointer;font-weight:700;color:var(--green);padding:6px 0}
 .practice-review ol{padding-inline-start:21px}.practice-review li{padding-bottom:9px}.practice-review li p{margin:5px 0}
 @media(max-width:650px){.practice-grid{grid-template-columns:1fr}.practice-card{min-height:0}.practice-panel .actions{flex-wrap:wrap}}
+
+/* Word combinations and register comparisons: generous spacing, localized glosses and English direction. */
+.usage-lesson-list{list-style:none!important;display:grid;gap:12px;padding:0!important;margin:16px 0 24px}
+.usage-example{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--paper);min-width:0}
+.usage-example h3{font-size:18px;color:var(--green);margin:0 0 7px;text-align:left}
+.usage-example .usage-english{font-size:17px;font-weight:650;line-height:1.5;text-align:left;overflow-wrap:anywhere;margin:0 0 8px}
+.usage-example .usage-local-meaning{margin:0;line-height:1.58;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.usage-register-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.usage-register-pair>div{background:#f0f3ec;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.usage-register-pair .usage-register-label{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.usage-register-pair .usage-english{margin:0}
+@media(max-width:650px){.usage-example{padding:13px}.usage-register-pair{grid-template-columns:1fr}.usage-example .usage-english{font-size:16px}}
