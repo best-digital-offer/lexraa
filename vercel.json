@@ -121,6 +121,61 @@
       "source": "/what-does-mk-mean/",
       "destination": "/mk-meaning-in-text/",
       "permanent": true
+    },
+    {
+      "source": "/dws-meaning-in-slang/",
+      "destination": "/dws-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/fmi-mean-in-slang/",
+      "destination": "/what-does-fmi-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/fomo-meaning-in-text/",
+      "destination": "/fomo-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/wish-you-the-best-meaning/",
+      "destination": "/i-wish-you-the-best-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/ntn-meaning-slang/",
+      "destination": "/what-does-ntn-mean-in-text-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/mk-mean-in-text-from-a-girl/",
+      "destination": "/mk-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/mk-mean-on-snapchat/",
+      "destination": "/mk-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/dsl-meaning-slang/",
+      "destination": "/dsl-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/dttm-mean-in-text-slang/",
+      "destination": "/dttm-mean-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-ama-mean/",
+      "destination": "/ama-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-tbt-mean-in-text/",
+      "destination": "/tbt-mean-in-text/",
+      "permanent": true
     }
   ]
 }

@@ -1,3 +1,4 @@
+import {idResearchRows} from "./seo-research-expansion.mjs";
 // Locale-only entries. These are original editorial explanations of local expressions.
 // Native terms use unique locale-relative slugs; they are not claimed to translate an English entry.
 const nativeRows={
@@ -66,4 +67,5 @@ fil:[
 ["opo","opo-kahulugan","Magalang na oo","Ang opo ay magalang na paraan ng pagsagot ng oo, kadalasang ginagamit kapag ang kausap ay nakatatanda o sa sitwasyong nangangailangan ng paggalang. Hindi ito daglat para sa English.","Natanggap mo na ba ang dokumento? — Opo, salamat po.","Kinukumpirma ng kausap na natanggap niya ang dokumento.","Kung mahalaga ang susunod na hakbang, idagdag ang malinaw na detalye sa halip na huminto sa opo."]
 ]
 };
+nativeRows.id.push(...idResearchRows);
 export const nativeEntries=Object.fromEntries(Object.entries(nativeRows).map(([l,rows])=>[l,rows.map(([term,slug,full,meaning,example,interpretation,note])=>({term,slug,full,meaning,example,interpretation,note,category:'text',native:true,reviewRequired:false}))]));

@@ -18,7 +18,7 @@ The source is organized into original dictionary content, localization files, gu
 
 ## Content scope
 
-The sixth release covers 184 English dictionary terms, 51 shared translated definitions plus two original native-language entries in each of the other 16 supported languages, ten localized tools, a curated thesaurus (20 English entries, eight meaning-and-usage translations per other language), and 25 English reading guides (including ten new figurative-language, workplace-writing and grammar guides; two new guides translated into each other language). Each non-English edition now contains four guides, including a locally focused chat-language guide linked to native vocabulary and searchable in the site. Local-language titles include relevant context, not duplicate keyword variants. Language alternates are included only for genuinely existing translated entries, not unresolved or English-only placeholders. Language switching on an untranslated entry goes to that edition's home. Add more translations to the existing source data after linguistic review.
+The 28 December SEO research release covers 209 English dictionary terms, at least 51 shared translated definitions and two original native-language entries in each of the other 16 supported languages (including 12 new translations and eight additional Indonesian entries), ten localized tools, a curated thesaurus (20 English entries, eight meaning-and-usage translations per other language), and 25 English reading guides (including ten new figurative-language, workplace-writing and grammar guides; two new guides translated into each other language). Each non-English edition now contains four guides, including a locally focused chat-language guide linked to native vocabulary and searchable in the site. Local-language titles include relevant context, not duplicate keyword variants. Language alternates are included only for genuinely existing translated entries, not unresolved or English-only placeholders. Language switching on an untranslated entry goes to that edition's home. Add more translations to the existing source data after linguistic review.
 
 The reverse dictionary searches curated definitions and synonyms using local lexical matching, not a generative AI model. Competitor research informs topic selection, rather than reproducing competitor text or datasets. See docs/seo-market-research-2026-12-28.md for the research evidence, implementation and follow-up plan.
 
@@ -31,3 +31,7 @@ The new thesaurus teaches English vocabulary; synonyms, antonyms and example sen
 ## Editorial notes
 
 Before a public launch, review the new content for regional meanings, translations, and unclear expansions, and confirm the contact channel. The site does not claim prior ownership, reader counts, expert credentials or historical traffic.
+
+## SEO research and historical recovery
+
+See [research findings and decisions](docs/seo-research-2026-12-28.md) and [returned competitor and keyword data](docs/seo-research-2026-12-28.json). These estimates are retained for editorial planning; they do not represent verified website traffic.

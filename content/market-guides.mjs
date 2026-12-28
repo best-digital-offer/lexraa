@@ -82,8 +82,13 @@ fil:{slug:"kahulugan-ng-chat-abbreviations",title:"Kahulugan ng chat abbreviatio
 ["Iba't ibang kahulugan ng initials","OTP sa account verification ay one-time password, ngunit sa fandom maaari itong mangahulugang one true pairing. POV ay point of view; OOTD ang outfit of the day. Huwag ipagpalagay na pareho ang ibig sabihin ng initials sa lahat ng paksa."],
 ["Kapag mahalaga ang detalye","Kung may hinihinging lokasyon, oras o sensitibong impormasyon, gumamit ng malinaw na buong pangungusap. Huwag magbahagi ng verification OTP sa ibang tao. Mas madaling magtanong kaysa hulaan ang isang maikling reply."]],sources:[["University of the Philippines — Filipino expressions and context","https://www.surp.upd.edu.ph/spring.html"]]}
 };
+import {researchTranslations} from "./seo-research-expansion.mjs";
 export const marketGuides=Object.fromEntries(Object.entries(rows).map(([l,g])=>[l,[{...g,market:true,terms:["POV","DM","GOAT","NPC","FYP","TBH","OOTD","GRWM","TMI","LOL","BRB","OTP","FYI"].filter(term=>[g.title,g.desc,...g.sections.flat()].join(" ").includes(term))}]]));
 // Market-specific query language. Text, social and gaming titles give the user context instead of generic keyword stuffing.
+for(const [locale,terms] of Object.entries(researchTranslations)){
+  marketGuides[locale][0].terms=[...new Set([...marketGuides[locale][0].terms,...Object.keys(terms)])];
+}
+marketGuides.id[0].sections.push(["Gabut, YTTA, NT dan CMIIW","Gabut menggambarkan keadaan saat tidak ada kegiatan. YTTA menandai referensi yang dipahami kelompok tertentu. NT dapat memberi semangat setelah sebuah usaha, sementara CMIIW mengundang orang lain untuk mengoreksi informasi."],["Kata Inggris yang sering dipakai","Worth it membandingkan manfaat dengan waktu, biaya atau usaha; effort menunjukkan upaya; chill mengajak orang bersantai. Random dapat menggambarkan perubahan topik yang tidak terduga. Lihat arti tiap kata dan contoh penggunaan di kamus."]);
 const labelRows={
 en:"Local chat language|{term} in text: meaning and examples|{term} on social media: meaning|{term} in gaming and online slang|References",
 fr:"Langage des messages|Que signifie {term} dans un SMS ?|Que signifie {term} sur les réseaux sociaux ?|Que signifie {term} dans les jeux et sur Internet ?|Sources",
