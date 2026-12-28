@@ -354,3 +354,15 @@ for(const [l,c] of Object.entries(practiceCopy)){
 }
 assert.equal(practicePages,68);assert.equal(practiceQuestions,340);
 console.log('PASS: '+practicePages+' topic pages, '+practiceQuestions+' localized explanations, static answer review, hreflang, sitemap, search and reciprocal links.');
+
+// Every page loads content-versioned assets rather than a stale shared browser cache.
+import {createHash} from 'node:crypto';
+for(const file of ['style.css','site.js']){
+ const bytes=readFileSync(path.join('assets',file));
+ const expected=path.basename(file,path.extname(file))+'.'+createHash('sha256').update(bytes).digest('hex').slice(0,16)+path.extname(file);
+ assert(readFileSync(path.join(root,'assets',expected)).equals(bytes));
+ const page=readFileSync(path.join(root,'de/tools/english-prepositions-quiz/index.html'),'utf8');
+ assert(page.includes('/assets/'+expected));
+ assert(!page.includes('"/assets/'+file+'"'));
+}
+console.log('PASS: content-versioned CSS and JS match the exact tested source bytes.');
