@@ -21,3 +21,19 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}.head{display
 @media(max-width:1000px){.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.word-grid{grid-template-columns:1fr}}
 @media(max-width:1080px){.head{flex-wrap:wrap;gap:14px;min-height:68px;padding-top:10px;padding-bottom:10px}.topnav{display:none;flex:0 0 100%;order:3;flex-wrap:wrap;gap:12px 24px;padding-bottom:6px}.topnav.open{display:flex}.menu-toggle{display:block}.topnav a{padding:8px 0}}
+
+/* Side-by-side word comparisons keep the examples readable, including RTL editions. */
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 28px}
+.comparison-word{min-width:0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:12px;border-block-start:3px solid var(--green)}
+.comparison-word h2{margin:0 0 10px;font-family:inherit;font-size:26px;font-weight:750;color:var(--green);letter-spacing:0;text-align:start}
+.comparison-word p{font-size:16px;margin:0 0 16px}
+.comparison-examples{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.comparison-examples li{padding:12px 14px;background:#f0f2ea;border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.comparison-practice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:24px 0}
+.comparison-practice h2{margin:0 0 12px}
+.comparison-practice ol{padding-inline-start:24px;margin:12px 0;display:grid;gap:10px;line-height:1.6}
+.comparison-answer{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.comparison-answer summary{cursor:pointer;font-weight:700;color:var(--green);padding:8px 0}
+.comparison-answer summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.comparison-answer p{margin:12px 0 0}
+@media(max-width:640px){.comparison-grid{grid-template-columns:1fr;gap:12px}.comparison-word,.comparison-practice{padding:16px}}

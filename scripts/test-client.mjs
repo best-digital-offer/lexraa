@@ -102,3 +102,14 @@ for(const [l,aliases] of Object.entries(languageLearningAliases))for(const [id,q
  assert(hits.startsWith('<li><a href="'+href+'">'),l+' query '+query+' expected '+href+' first, got '+hits.slice(0,160));
 }
 console.log('PASS: 136 researched learning-query forms resolve to the intended first result across all 17 languages.');
+
+// Both researched local wording and a simple English pair navigate to the intended comparison lesson.
+import {comparisonAliases} from '../content/comparison-guides.mjs';
+let comparisonQueries=0;
+for(const [l,topics] of Object.entries(comparisonAliases))for(const [slug,queries] of Object.entries(topics))for(const query of queries){
+ const href=(l==='en'?'/':'/'+l+'/')+'guides/'+slug+'/';
+ const hits=runReference(l,query,'search');
+ assert(hits.startsWith('<li><a href="'+href+'">'),l+' query '+query+' expected '+href+' first, got '+hits.slice(0,160));
+ comparisonQueries++;
+}
+console.log('PASS: '+comparisonQueries+' researched and English comparison-query forms return the intended first site-search result.');

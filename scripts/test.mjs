@@ -181,3 +181,43 @@ for(const l of Object.keys(locales)){
  assert(guide.includes('href="'+prefix+'thesaurus/choose/"'),'guide-to-word link '+l);
 }
 console.log('PASS: new multilingual definitions, exact canonicals, and reciprocal contextual thesaurus links.');
+
+// Dedicated comparison cluster: every topic is localized, linked, and has an accessible two-question self-check.
+import {comparisonGuides,comparisonLocalGuides,comparisonLabels,comparisonAliases} from '../content/comparison-guides.mjs';
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const gs=l==='en'?comparisonGuides:comparisonLocalGuides[l];
+ assert.equal(gs.length,8);
+ assert.equal(new Set(gs.map(g=>g.slug)).size,8);
+ const directory=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8');
+ const home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
+ assert(directory.includes('id="confused-words"'));
+ assert(directory.includes(comparisonLabels[l].category));
+ assert(home.includes('href="'+prefix+'guides/#confused-words"'));
+ const searchHtml=readFileSync(path.join(root,prefix,'search/index.html'),'utf8');
+ const d=JSON.parse(searchHtml.match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const g of gs){
+  const route=prefix+'guides/'+g.slug+'/';
+  const html=readFileSync(path.join(root,route,'index.html'),'utf8');
+  assert(directory.includes('href="'+route+'"'));
+  assert(html.includes('<div class="comparison-grid">'));
+  assert.equal((html.match(/class="comparison-word"/g)||[]).length,2);
+  assert.equal((html.match(/class="comparison-examples"/g)||[]).length,2);
+  assert(html.includes('<details class="comparison-answer"><summary>'));
+  assert(html.includes(comparisonLabels[l].reveal));
+  assert(html.includes('href="'+prefix+'tools/grammar-practice/"'));
+  assert(g.comparison.questions.length===2&&g.comparison.answers.length===2);
+  assert(g.comparison.examples.every(a=>a.length===2));
+  assert(g.sources.every(([name,url])=>html.includes(url)&&name));
+  for(const example of g.comparison.examples.flat()){
+   assert(html.includes(example.replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/"/g,'&quot;')),g.slug+' original example rendered');
+  }
+  assert(d.entries.some(e=>e.path===route&&comparisonAliases[l][g.slug].every(a=>e.aliases.includes(a))));
+  for(const other of gs.filter(x=>x.slug!==g.slug))assert(html.includes('href="'+prefix+'guides/'+other.slug+'/"'),l+' comparison cross-link '+other.slug);
+ }
+ const quantity=readFileSync(path.join(root,prefix,'guides/too-many-or-to-many/index.html'),'utf8');
+ const comparison=readFileSync(path.join(root,prefix,'guides/much-vs-many/index.html'),'utf8');
+ assert(quantity.includes('href="'+prefix+'guides/much-vs-many/"'));
+ assert(comparison.includes('href="'+prefix+'guides/too-many-or-to-many/"'));
+}
+console.log('PASS: 136 localized comparison pages, two-question disclosures, native navigation, references and reciprocal quantity links.');

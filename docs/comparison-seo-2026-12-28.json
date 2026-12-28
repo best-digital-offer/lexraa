@@ -1,0 +1,1112 @@
+{
+  "retrieved": "2026-12-28",
+  "provider": "SE Ranking",
+  "scope": "Eight exact comparison query forms per regional database. Missing metrics are null, not zero.",
+  "markets": [
+    {
+      "locale": "en",
+      "source": "us",
+      "requested": [
+        "advice vs advise",
+        "accept vs except",
+        "lose vs loose",
+        "say vs tell",
+        "since vs for",
+        "bring vs take",
+        "much vs many",
+        "further vs farther"
+      ],
+      "rows": [
+        {
+          "keyword": "lose vs loose",
+          "volume": 49500,
+          "difficulty": 95,
+          "found": true
+        },
+        {
+          "keyword": "further vs farther",
+          "volume": 27100,
+          "difficulty": 73,
+          "found": true
+        },
+        {
+          "keyword": "advice vs advise",
+          "volume": 27100,
+          "difficulty": 81,
+          "found": true
+        },
+        {
+          "keyword": "accept vs except",
+          "volume": 330,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "since vs for",
+          "volume": 90,
+          "difficulty": 23,
+          "found": true
+        },
+        {
+          "keyword": "say vs tell",
+          "volume": 320,
+          "difficulty": 6,
+          "found": true
+        },
+        {
+          "keyword": "much vs many",
+          "volume": 30,
+          "difficulty": 6,
+          "found": true
+        },
+        {
+          "keyword": "bring vs take",
+          "volume": 10,
+          "difficulty": 16,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fr",
+      "source": "fr",
+      "requested": [
+        "différence advice advise",
+        "différence accept except",
+        "différence lose loose",
+        "différence say tell",
+        "différence since for",
+        "différence bring take",
+        "différence much many",
+        "différence further farther"
+      ],
+      "rows": [
+        {
+          "keyword": "différence since for",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "différence say tell",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "différence much many",
+          "volume": 30,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "différence lose loose",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "différence further farther",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "différence bring take",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "différence advice advise",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "différence accept except",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "de",
+      "source": "de",
+      "requested": [
+        "advice advise unterschied",
+        "accept except unterschied",
+        "lose loose unterschied",
+        "say tell unterschied",
+        "since for unterschied",
+        "bring take unterschied",
+        "much many unterschied",
+        "further farther unterschied"
+      ],
+      "rows": [
+        {
+          "keyword": "since for unterschied",
+          "volume": 90,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "say tell unterschied",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much many unterschied",
+          "volume": 210,
+          "difficulty": 13,
+          "found": true
+        },
+        {
+          "keyword": "lose loose unterschied",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further farther unterschied",
+          "volume": 10,
+          "difficulty": 26,
+          "found": true
+        },
+        {
+          "keyword": "bring take unterschied",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice advise unterschied",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "accept except unterschied",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "es",
+      "source": "es",
+      "requested": [
+        "diferencia entre advice y advise",
+        "diferencia entre accept y except",
+        "diferencia entre lose y loose",
+        "diferencia entre say y tell",
+        "diferencia entre since y for",
+        "diferencia entre bring y take",
+        "diferencia entre much y many",
+        "diferencia entre further y farther"
+      ],
+      "rows": [
+        {
+          "keyword": "diferencia entre since y for",
+          "volume": 140,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "diferencia entre say y tell",
+          "volume": 170,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "diferencia entre much y many",
+          "volume": 390,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "diferencia entre lose y loose",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diferencia entre further y farther",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diferencia entre bring y take",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diferencia entre advice y advise",
+          "volume": 20,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "diferencia entre accept y except",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "pt",
+      "source": "br",
+      "requested": [
+        "diferença entre advice e advise",
+        "diferença entre accept e except",
+        "diferença entre lose e loose",
+        "diferença entre say e tell",
+        "diferença entre since e for",
+        "diferença entre bring e take",
+        "diferença entre much e many",
+        "diferença entre further e farther"
+      ],
+      "rows": [
+        {
+          "keyword": "diferença entre say e tell",
+          "volume": 320,
+          "difficulty": 12,
+          "found": true
+        },
+        {
+          "keyword": "diferença entre since e for",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diferença entre much e many",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diferença entre lose e loose",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diferença entre further e farther",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diferença entre bring e take",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diferença entre advice e advise",
+          "volume": 20,
+          "difficulty": 12,
+          "found": true
+        },
+        {
+          "keyword": "diferença entre accept e except",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "it",
+      "source": "it",
+      "requested": [
+        "differenza tra advice e advise",
+        "differenza tra accept e except",
+        "differenza tra lose e loose",
+        "differenza tra say e tell",
+        "differenza tra since e for",
+        "differenza tra bring e take",
+        "differenza tra much e many",
+        "differenza tra further e farther"
+      ],
+      "rows": [
+        {
+          "keyword": "differenza tra much e many",
+          "volume": 390,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "differenza tra since e for",
+          "volume": 590,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "differenza tra say e tell",
+          "volume": 10,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "differenza tra lose e loose",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "differenza tra further e farther",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "differenza tra bring e take",
+          "volume": 140,
+          "difficulty": 12,
+          "found": true
+        },
+        {
+          "keyword": "differenza tra advice e advise",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "differenza tra accept e except",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "nl",
+      "source": "nl",
+      "requested": [
+        "advice advise verschil",
+        "accept except verschil",
+        "lose loose verschil",
+        "say tell verschil",
+        "since for verschil",
+        "bring take verschil",
+        "much many verschil",
+        "further farther verschil"
+      ],
+      "rows": [
+        {
+          "keyword": "since for verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "say tell verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much many verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "lose loose verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further farther verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bring take verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice advise verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "accept except verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "tr",
+      "source": "tr",
+      "requested": [
+        "advice advise farkı",
+        "accept except farkı",
+        "lose loose farkı",
+        "say tell farkı",
+        "since for farkı",
+        "bring take farkı",
+        "much many farkı",
+        "further farther farkı"
+      ],
+      "rows": [
+        {
+          "keyword": "since for farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "say tell farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much many farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "lose loose farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further farther farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bring take farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice advise farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "accept except farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "hi",
+      "source": "in",
+      "requested": [
+        "advice and advise difference in hindi",
+        "accept and except difference in hindi",
+        "lose and loose difference in hindi",
+        "say and tell difference in hindi",
+        "since and for use in hindi",
+        "bring and take difference in hindi",
+        "much and many use in hindi",
+        "further and farther difference in hindi"
+      ],
+      "rows": [
+        {
+          "keyword": "since and for use in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "say and tell difference in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much and many use in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "lose and loose difference in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further and farther difference in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bring and take difference in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice and advise difference in hindi",
+          "volume": 90,
+          "difficulty": 11,
+          "found": true
+        },
+        {
+          "keyword": "accept and except difference in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "id",
+      "source": "id",
+      "requested": [
+        "perbedaan advice dan advise",
+        "perbedaan accept dan except",
+        "perbedaan lose dan loose",
+        "perbedaan say dan tell",
+        "perbedaan since dan for",
+        "perbedaan bring dan take",
+        "perbedaan much dan many",
+        "perbedaan further dan farther"
+      ],
+      "rows": [
+        {
+          "keyword": "perbedaan since dan for",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "perbedaan say dan tell",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "perbedaan much dan many",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "perbedaan lose dan loose",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "perbedaan further dan farther",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "perbedaan bring dan take",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "perbedaan advice dan advise",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "perbedaan accept dan except",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ar",
+      "source": "sa",
+      "requested": [
+        "الفرق بين advice و advise",
+        "الفرق بين accept و except",
+        "الفرق بين lose و loose",
+        "الفرق بين say و tell",
+        "الفرق بين since و for",
+        "الفرق بين bring و take",
+        "الفرق بين much و many",
+        "الفرق بين further و farther"
+      ],
+      "rows": [
+        {
+          "keyword": "الفرق بين since و for",
+          "volume": 30,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "الفرق بين say و tell",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "الفرق بين much و many",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "الفرق بين lose و loose",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "الفرق بين further و farther",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "الفرق بين bring و take",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "الفرق بين advice و advise",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "الفرق بين accept و except",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ja",
+      "source": "jp",
+      "requested": [
+        "advice advise 違い",
+        "accept except 違い",
+        "lose loose 違い",
+        "say tell 違い",
+        "since for 違い",
+        "bring take 違い",
+        "much many 違い",
+        "further farther 違い"
+      ],
+      "rows": [
+        {
+          "keyword": "since for 違い",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "say tell 違い",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much many 違い",
+          "volume": 10,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "lose loose 違い",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further farther 違い",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bring take 違い",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice advise 違い",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "accept except 違い",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "zh",
+      "source": "tw",
+      "requested": [
+        "advice advise 差別",
+        "accept except 差別",
+        "lose loose 差別",
+        "say tell 差別",
+        "since for 差別",
+        "bring take 差別",
+        "much many 差別",
+        "further farther 差別"
+      ],
+      "rows": [
+        {
+          "keyword": "since for 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "say tell 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much many 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "lose loose 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further farther 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bring take 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice advise 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "accept except 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ru",
+      "source": "ru",
+      "requested": [
+        "advice advise разница",
+        "accept except разница",
+        "lose loose разница",
+        "say tell разница",
+        "since for разница",
+        "bring take разница",
+        "much many разница",
+        "further farther разница"
+      ],
+      "rows": [
+        {
+          "keyword": "since for разница",
+          "volume": 50,
+          "difficulty": 5,
+          "found": true
+        },
+        {
+          "keyword": "say tell разница",
+          "volume": 30,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "much many разница",
+          "volume": 20,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "lose loose разница",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further farther разница",
+          "volume": 30,
+          "difficulty": 5,
+          "found": true
+        },
+        {
+          "keyword": "bring take разница",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice advise разница",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "accept except разница",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ko",
+      "source": "kr",
+      "requested": [
+        "advice advise 차이",
+        "accept except 차이",
+        "lose loose 차이",
+        "say tell 차이",
+        "since for 차이",
+        "bring take 차이",
+        "much many 차이",
+        "further farther 차이"
+      ],
+      "rows": [
+        {
+          "keyword": "since for 차이",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "say tell 차이",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much many 차이",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "lose loose 차이",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further farther 차이",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bring take 차이",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice advise 차이",
+          "volume": 140,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "accept except 차이",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fi",
+      "source": "fi",
+      "requested": [
+        "advice advise ero",
+        "accept except ero",
+        "lose loose ero",
+        "say tell ero",
+        "since for ero",
+        "bring take ero",
+        "much many ero",
+        "further farther ero"
+      ],
+      "rows": [
+        {
+          "keyword": "since for ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "say tell ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much many ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "lose loose ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "further farther ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bring take ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "advice advise ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "accept except ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fil",
+      "source": "ph",
+      "requested": [
+        "advice vs advise",
+        "accept vs except",
+        "lose vs loose",
+        "say vs tell",
+        "since vs for",
+        "bring vs take",
+        "much vs many",
+        "further vs farther"
+      ],
+      "rows": [
+        {
+          "keyword": "lose vs loose",
+          "volume": 40,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "advice vs advise",
+          "volume": 60500,
+          "difficulty": 94,
+          "found": true
+        },
+        {
+          "keyword": "since vs for",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "say vs tell",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "much vs many",
+          "volume": 260,
+          "difficulty": 11,
+          "found": true
+        },
+        {
+          "keyword": "further vs farther",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bring vs take",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "accept vs except",
+          "volume": 40,
+          "difficulty": 11,
+          "found": true
+        }
+      ],
+      "error": null
+    }
+  ]
+}
