@@ -1,3 +1,5 @@
+import {priorityEntries,priorityTranslations} from "../content/priority-entries.mjs";
+import {priorityGuides,priorityLocalGuides} from "../content/priority-guides.mjs";
 import {aiEntries,aiTranslations} from "../content/ai-citation-expansion.mjs";
 import {aiGuides,aiLocalGuides} from "../content/ai-comparison-guides.mjs";
 import {researchEntries,researchTranslations,localeEntryEnhancements} from "../content/seo-research-expansion.mjs";
@@ -17,8 +19,9 @@ import {locales,toolsCopy,categoryNames} from '../content/locales.mjs';
 import {translations} from '../content/translations.mjs';
 import {toolSlugs,toolDescriptions,emojis} from '../content/tool-data.mjs';
 const root=path.resolve('dist');
-for(const [_,slug] of [...recoveryEntries,...recoveredEntries3,...socialSearchEntries,...researchEntries,...aiEntries])assert(existsSync(path.join(root,slug,'index.html')));
-for(const g of [...competitorGuides,...aiGuides])assert(existsSync(path.join(root,'guides',g.slug,'index.html')));
+for(const [_,slug] of [...recoveryEntries,...recoveredEntries3,...socialSearchEntries,...researchEntries,...aiEntries,...priorityEntries])assert(existsSync(path.join(root,slug,'index.html')));
+for(const g of [...competitorGuides,...aiGuides,...priorityGuides])assert(existsSync(path.join(root,'guides',g.slug,'index.html')));
+for(const [l,gs] of Object.entries(priorityLocalGuides))for(const g of gs){assert(existsSync(path.join(root,l,"guides",g.slug,"index.html")));assert(g.sections.length>=4);}
 for(const [l,gs] of Object.entries(aiLocalGuides))for(const g of gs){assert(existsSync(path.join(root,l,"guides",g.slug,"index.html")));assert(g.sections.length>=4);}
 for(const [l,gs] of Object.entries(localizedCompetitorGuides))for(const g of gs)assert(existsSync(path.join(root,l,'guides',g.slug,'index.html')));
 for(const [l,es] of Object.entries(nativeEntries))for(const e of es){const f=path.join(root,l,e.slug,'index.html');assert(existsSync(f));const html=readFileSync(f,'utf8');assert(html.includes('lang="'+l+'" dir='));assert(!existsSync(path.join(root,e.slug,'index.html')));assert(html.includes('/'+l+'/guides/'+marketGuides[l][0].slug+'/'));}
@@ -40,11 +43,11 @@ for (const l of Object.keys(locales)) {
  assert.equal(grammarQuestions[l].length,6);
  assert(grammarQuestions[l].every(q=>q.note&&q.options[q.correct]));
  const vocabulary=l==='en'?words:words.filter(w=>localizedWords[l]?.[w.word]);
- assert.equal(vocabulary.length,l==='en'?20:8);
+ assert.equal(vocabulary.length,l==='en'?26:10);
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -111,3 +114,18 @@ if(existsSync(llms)) for(const m of readFileSync(llms,'utf8').matchAll(/https:\/
  const f=path.join(root,m[1]);assert(existsSync(f),m[1]+' llms.txt path');
 }
 console.log('PASS: all 66 AI-cited paths reconciled; canonical sitemap and live-only editorial directory verified.');
+
+// Search and topic links must lead to the real translated release pages.
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ for(const term of ['SNM','FR','CYA']){
+  const e=priorityEntries.find(x=>x[0]===term);
+  const html=readFileSync(path.join(root,prefix,e[1],'index.html'),'utf8');
+  assert(html.includes('https://lexraa.com'+prefix+e[1]+'/'));
+ }
+ const word=readFileSync(path.join(root,prefix,'thesaurus/choose/index.html'),'utf8');
+ const guide=readFileSync(path.join(root,prefix,'guides/too-many-or-to-many/index.html'),'utf8');
+ assert(word.includes('href="'+prefix+'guides/too-many-or-to-many/"'),'word-to-guide link '+l);
+ assert(guide.includes('href="'+prefix+'thesaurus/choose/"'),'guide-to-word link '+l);
+}
+console.log('PASS: new multilingual definitions, exact canonicals, and reciprocal contextual thesaurus links.');

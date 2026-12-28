@@ -1,3 +1,4 @@
+import {priorityReviewTerms} from "./priority-entries.mjs";
 import {aiReviewTerms} from "./ai-citation-expansion.mjs";
 import {recoveryReviewTerms} from "./historical-recovery-2.mjs";
 // Educational language references, not recommendations or adult entertainment.
@@ -35,7 +36,7 @@ Smexy:[["Dictionary.com — smexy","https://www.dictionary.com/culture/slang/sme
 Galosh:[["Cambridge Dictionary — galosh","https://dictionary.cambridge.org/dictionary/english/galosh"]]
 };
 // Conservative ad-review classification; not a claim that any publisher has approved or rejected a page.
-export const reviewTerms=new Set([...recoveryReviewTerms,...aiReviewTerms,"KM","NTR","Foid","JFC","MILF","FYM","DP","FUPA","DSL","Thot","STFU","Body count","Smexy","Tweaking","NSFW","ASL","OPP","Green tea slang","Looksmaxxing"]);
+export const reviewTerms=new Set([...recoveryReviewTerms,...aiReviewTerms,...priorityReviewTerms,"KM","NTR","Foid","JFC","MILF","FYM","DP","FUPA","DSL","Thot","STFU","Body count","Smexy","Tweaking","NSFW","ASL","OPP","Green tea slang","Looksmaxxing"]);
 export const reviewLabels={
 en:"Usage notice: mature, offensive or sensitive meanings",fr:"Note d’usage : sens adultes, offensants ou sensibles",de:"Gebrauchshinweis: anstößige oder sensible Bedeutungen",es:"Nota de uso: significados adultos, ofensivos o delicados",pt:"Nota de uso: sentidos adultos, ofensivos ou sensíveis",nl:"Gebruiksopmerking: volwassen, beledigende of gevoelige betekenissen",it:"Nota d’uso: significati adulti, offensivi o delicati",hi:"प्रयोग संबंधी सूचना: वयस्क, आपत्तिजनक या संवेदनशील अर्थ",id:"Catatan penggunaan: makna dewasa, ofensif, atau sensitif",tr:"Kullanım notu: yetişkinlere yönelik, incitici veya hassas anlamlar",ar:"تنبيه لغوي: معانٍ للبالغين أو مسيئة أو حساسة",ja:"使用上の注意：成人向け・侮辱的・センシティブな意味",zh:"用语提示：成人、冒犯性或敏感含义",ru:"Примечание: взрослые, оскорбительные или деликатные значения",ko:"사용 안내: 성인용, 모욕적 또는 민감한 의미",fi:"Käyttöhuomautus: aikuisille suunnatut, loukkaavat tai arkaluonteiset merkitykset",fil:"Paalala sa paggamit: sensitibo, nakasasakit o pang-adultong kahulugan"
 };
