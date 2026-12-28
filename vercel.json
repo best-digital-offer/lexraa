@@ -106,6 +106,21 @@
       "source": "/coi-meaning-in-slang/",
       "destination": "/coi-meaning-slang/",
       "permanent": true
+    },
+    {
+      "source": "/tht-mean-in-slang/",
+      "destination": "/tht-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-stg-mean-in-text/",
+      "destination": "/stg-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-mk-mean/",
+      "destination": "/mk-meaning-in-text/",
+      "permanent": true
     }
   ]
 }

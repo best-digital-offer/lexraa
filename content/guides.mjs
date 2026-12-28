@@ -1,3 +1,4 @@
+import {marketGuides} from "./market-guides.mjs";
 import {competitorGuides,localizedCompetitorGuides} from "./competitor-guides.mjs";
 import {learningGuides} from "./learning-guides.mjs";
 import {contextGuides} from "./context-guides.mjs";
@@ -49,4 +50,4 @@ ko:"채팅 줄임말 이해하는 방법|짧은 메시지를 읽는 실용적인
 fi:"Kuinka ymmärtää chat-lyhenteitä|Käytännöllinen tapa lukea lyhyitä viestejä.|Lue koko lause ensin. BRB kertoo lyhyestä poissaolosta ja WBU palauttaa kysymyksen toiselle. Lyhenteellä voi olla useita merkityksiä.|Kysy, jos olet epävarma. Kirjoita kellonajat, ohjeet ja tärkeät tiedot kokonaisin sanoin.",
 fil:"Paano unawain ang mga chat abbreviation|Praktikal na paraan ng pagbasa ng maiikling mensahe.|Basahin muna ang buong sentence. Ang BRB ay maikling pag-alis; ibinabalik ng WBU ang tanong sa kausap. Maaaring mag-iba ang kahulugan ng abbreviation depende sa usapan.|Magtanong kung hindi sigurado. Sa oras, instruction at mahalagang usapan, isulat ang buong salita."
 };
-export const localGuides=Object.fromEntries(Object.entries(localRows).map(([l,r])=>{const [title,desc,p1,p2]=r.split("|");return [l,[{slug:"how-to-read-texting-abbreviations",title,desc,sections:[[title,p1],["",p2]],terms:["BRB","WBU","BW","JS"]},...(localizedCompetitorGuides[l]||[])]]}));
+export const localGuides=Object.fromEntries(Object.entries(localRows).map(([l,r])=>{const [title,desc,p1,p2]=r.split("|");return [l,[{slug:"how-to-read-texting-abbreviations",title,desc,sections:[[title,p1],["",p2]],terms:["BRB","WBU","BW","JS"]},...(localizedCompetitorGuides[l]||[]),...(marketGuides[l]||[])]]}));

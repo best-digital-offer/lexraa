@@ -5,12 +5,14 @@ const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/\u0307/g,"
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tidy=s=>normalize(s).replace(/[?¿!¡？。！؟"“”‘’]+/gu," ").trim().replace(/\s+/gu," ");
 function queryCore(query){
- let value=tidy(query),pattern=String(ui.title||"").split("{term}");
- if(pattern.length===2){
+ let value=tidy(query);
+ for(const template of [...(ui.queryTitles||[]),ui.title||""]){
+  const pattern=String(template).split("{term}");
+  if(pattern.length!==2)continue;
   const prefix=tidy(pattern[0]),suffix=tidy(pattern[1]);
   if((!prefix||value.startsWith(prefix))&&(!suffix||value.endsWith(suffix))){
    const candidate=value.slice(prefix.length,suffix?value.length-suffix.length:undefined).trim();
-   if(candidate)value=candidate;
+   if(candidate){value=candidate;break;}
   }
  }
  value=value.replace(/^(?:synonyms? (?:for|of)\s+|antonyms? (?:for|of)\s+|what does\s+|what is\s+|meaning of\s+)/i,"").replace(/\s+(?:meaning(?: in text(?:ing)?| in chat| in slang)?|mean(?: in text(?:ing)?| in chat| in slang)?|full form|stands for|synonyms?|antonyms?)$/i,"").trim();
