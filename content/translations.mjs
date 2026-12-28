@@ -1,3 +1,4 @@
+import {regionalTranslations} from "./regional-translations.mjs";
 import {priorityTranslations} from "./priority-entries.mjs";
 import {aiTranslations} from "./ai-citation-expansion.mjs";
 import {researchTranslations} from "./seo-research-expansion.mjs";
@@ -204,4 +205,4 @@ AFK|Ang AFK ay away from keyboard, o pansamantalang wala sa device.|Aalis muna a
 };
 const launchTranslations=Object.fromEntries(Object.entries(raw).map(([locale,lines])=>[locale,Object.fromEntries(lines.split("\n").map(line=>{const [term,meaning,interpretation,note]=line.split("|");return [term,{meaning,interpretation,note}]}))]));
 
-export const translations=Object.fromEntries(Object.entries(launchTranslations).map(([locale,initial])=>[locale,{...initial,...batch2[locale],...batch3[locale],...batch4[locale],...batch5[locale],...batch6[locale],...researchTranslations[locale],...aiTranslations[locale],...priorityTranslations[locale]}]));
+export const translations=Object.fromEntries(Object.entries(launchTranslations).map(([locale,initial])=>[locale,{...initial,...batch2[locale],...batch3[locale],...batch4[locale],...batch5[locale],...batch6[locale],...researchTranslations[locale],...aiTranslations[locale],...priorityTranslations[locale],...regionalTranslations[locale]}]));

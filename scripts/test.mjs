@@ -1,3 +1,7 @@
+import {regionalTranslations} from "../content/regional-translations.mjs";
+import {regionalNativeRows} from "../content/regional-native-expansion.mjs";
+import {planningGuide,localizedPlanningGuides} from "../content/regional-planning-guides.mjs";
+import {regionalTitles} from "../content/regional-titles.mjs";
 import {priorityEntries,priorityTranslations} from "../content/priority-entries.mjs";
 import {priorityGuides,priorityLocalGuides} from "../content/priority-guides.mjs";
 import {aiEntries,aiTranslations} from "../content/ai-citation-expansion.mjs";
@@ -47,9 +51,27 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
+ }
+ const prefix=l==='en'?'':l+'/';
+ const guidePath=prefix+'guides/'+planningGuide.slug+'/';
+ const guideHtml=readFileSync(path.join(root,guidePath,'index.html'),'utf8');
+ const guide=l==='en'?planningGuide:localizedPlanningGuides[l][0];
+ assert(guide.sections.length>=5);
+ const searchHtml=readFileSync(path.join(root,prefix,'search','index.html'),'utf8');
+ const searchData=JSON.parse(searchHtml.match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ assert(searchData.entries.some(e=>e.path==='/'+guidePath));
+ for(const term of ['OTP','WTV','IMY','FOMO']){
+  const slug=entries.find(e=>e[0]===term)[1];
+  const entryHtml=readFileSync(path.join(root,prefix,slug,'index.html'),'utf8');
+  assert(searchData.entries.some(e=>e.path==='/'+prefix+slug+'/'));
+  if(guide.terms.includes(term))assert(guideHtml.includes('/'+prefix+slug+'/'));
+ }
+ if(l!=='en')for(const [term,slug] of regionalNativeRows[l]){
+  assert(searchData.entries.some(e=>e.path==='/'+prefix+slug+'/'));
+  assert(readFileSync(path.join(root,prefix,slug,'index.html'),'utf8').includes(regionalTitles[l][term]));
  }
  for(const s of [...toolSlugs,...learningTools,"reverse-dictionary"])assert(existsSync(path.join(root,l==='en'?'':l,'tools',s,'index.html')),'localized tool '+l+'/'+s);
 }

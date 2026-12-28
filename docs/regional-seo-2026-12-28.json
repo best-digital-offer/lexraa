@@ -1,0 +1,823 @@
+{
+  "retrieved": "2026-12-28",
+  "provider": "SE Ranking",
+  "scope": "Exact keyword metrics, six queries per market; absent data represented by null.",
+  "markets": [
+    {
+      "locale": "fr",
+      "source": "fr",
+      "requested": [
+        "stp signification",
+        "svp signification",
+        "fomo signification",
+        "que veut dire otp",
+        "que veut dire wtv",
+        "imy signification"
+      ],
+      "rows": [
+        {
+          "keyword": "svp signification",
+          "volume": 320,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "stp signification",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "que veut dire wtv",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "que veut dire otp",
+          "volume": 110,
+          "difficulty": 14,
+          "found": true
+        },
+        {
+          "keyword": "imy signification",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo signification",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "es",
+      "source": "es",
+      "requested": [
+        "xfa significado",
+        "tb significado chat",
+        "qué significa fomo",
+        "qué significa otp",
+        "qué significa wtv",
+        "qué significa imy"
+      ],
+      "rows": [
+        {
+          "keyword": "qué significa fomo",
+          "volume": 20,
+          "difficulty": 23,
+          "found": true
+        },
+        {
+          "keyword": "xfa significado",
+          "volume": 10,
+          "difficulty": 14,
+          "found": true
+        },
+        {
+          "keyword": "tb significado chat",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "qué significa wtv",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "qué significa otp",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "qué significa imy",
+          "volume": 90,
+          "difficulty": 9,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "de",
+      "source": "de",
+      "requested": [
+        "ka abkürzung chat",
+        "vllt abkürzung",
+        "fomo bedeutung",
+        "otp bedeutung chat",
+        "wtv bedeutung",
+        "imy bedeutung"
+      ],
+      "rows": [
+        {
+          "keyword": "fomo bedeutung",
+          "volume": 6600,
+          "difficulty": 94,
+          "found": true
+        },
+        {
+          "keyword": "wtv bedeutung",
+          "volume": 170,
+          "difficulty": 18,
+          "found": true
+        },
+        {
+          "keyword": "vllt abkürzung",
+          "volume": 390,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "otp bedeutung chat",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "ka abkürzung chat",
+          "volume": 10,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "imy bedeutung",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "pt",
+      "source": "br",
+      "requested": [
+        "pfv significado",
+        "obg significado",
+        "o que significa fomo",
+        "o que significa otp",
+        "o que significa wtv",
+        "o que significa imy"
+      ],
+      "rows": [
+        {
+          "keyword": "pfv significado",
+          "volume": 390,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "obg significado",
+          "volume": 10,
+          "difficulty": 13,
+          "found": true
+        },
+        {
+          "keyword": "o que significa wtv",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "o que significa otp",
+          "volume": 480,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "o que significa imy",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "o que significa fomo",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "it",
+      "source": "it",
+      "requested": [
+        "nn significato",
+        "xk significato",
+        "fomo significato",
+        "otp significato",
+        "wtv significato",
+        "imy significato"
+      ],
+      "rows": [
+        {
+          "keyword": "otp significato",
+          "volume": 290,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "fomo significato",
+          "volume": 6600,
+          "difficulty": 76,
+          "found": true
+        },
+        {
+          "keyword": "xk significato",
+          "volume": 10,
+          "difficulty": 19,
+          "found": true
+        },
+        {
+          "keyword": "wtv significato",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "nn significato",
+          "volume": 260,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "imy significato",
+          "volume": 50,
+          "difficulty": 14,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "nl",
+      "source": "nl",
+      "requested": [
+        "wss betekenis",
+        "mvg betekenis",
+        "fomo betekenis",
+        "otp betekenis",
+        "wtv betekenis",
+        "imy betekenis"
+      ],
+      "rows": [
+        {
+          "keyword": "fomo betekenis",
+          "volume": 880,
+          "difficulty": 28,
+          "found": true
+        },
+        {
+          "keyword": "wtv betekenis",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "wss betekenis",
+          "volume": 590,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "otp betekenis",
+          "volume": 140,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "mvg betekenis",
+          "volume": 320,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "imy betekenis",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "tr",
+      "source": "tr",
+      "requested": [
+        "slm ne demek",
+        "mrb ne demek",
+        "fomo ne demek",
+        "otp ne demek",
+        "wtv ne demek",
+        "imy ne demek"
+      ],
+      "rows": [
+        {
+          "keyword": "otp ne demek",
+          "volume": 120,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "slm ne demek",
+          "volume": 20,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "wtv ne demek",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "mrb ne demek",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "imy ne demek",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo ne demek",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "id",
+      "source": "id",
+      "requested": [
+        "arti wkwk",
+        "mager artinya",
+        "fomo artinya",
+        "otp artinya",
+        "wtv artinya",
+        "imy artinya"
+      ],
+      "rows": [
+        {
+          "keyword": "wtv artinya",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "otp artinya",
+          "volume": 60,
+          "difficulty": 14,
+          "found": true
+        },
+        {
+          "keyword": "mager artinya",
+          "volume": 20,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "imy artinya",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo artinya",
+          "volume": 20100,
+          "difficulty": 96,
+          "found": true
+        },
+        {
+          "keyword": "arti wkwk",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "hi",
+      "source": "in",
+      "requested": [
+        "kya meaning in hindi",
+        "thik hai meaning",
+        "fomo meaning in hindi",
+        "otp meaning in hindi",
+        "wtv meaning in hindi",
+        "imy meaning in hindi"
+      ],
+      "rows": [
+        {
+          "keyword": "wtv meaning in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "thik hai meaning",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "otp meaning in hindi",
+          "volume": 590,
+          "difficulty": 45,
+          "found": true
+        },
+        {
+          "keyword": "kya meaning in hindi",
+          "volume": 3200,
+          "difficulty": 93,
+          "found": true
+        },
+        {
+          "keyword": "imy meaning in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo meaning in hindi",
+          "volume": 740,
+          "difficulty": 38,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ar",
+      "source": "sa",
+      "requested": [
+        "معنى shukran",
+        "معنى 5alas",
+        "معنى fomo",
+        "معنى otp",
+        "معنى wtv",
+        "معنى imy"
+      ],
+      "rows": [
+        {
+          "keyword": "معنى wtv",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "معنى shukran",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "معنى otp",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "معنى imy",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "معنى fomo",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "معنى 5alas",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ja",
+      "source": "jp",
+      "requested": [
+        "草 意味 ネット",
+        "w 意味 チャット",
+        "fomo 意味",
+        "otp 意味",
+        "wtv 意味",
+        "imy 意味"
+      ],
+      "rows": [
+        {
+          "keyword": "草 意味 ネット",
+          "volume": 320,
+          "difficulty": 14,
+          "found": true
+        },
+        {
+          "keyword": "wtv 意味",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "w 意味 チャット",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "otp 意味",
+          "volume": 20,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "imy 意味",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo 意味",
+          "volume": 30,
+          "difficulty": 26,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "zh",
+      "source": "tw",
+      "requested": [
+        "666 意思",
+        "2333 意思",
+        "fomo 意思",
+        "otp 意思",
+        "wtv 意思",
+        "imy 意思"
+      ],
+      "rows": [
+        {
+          "keyword": "wtv 意思",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "otp 意思",
+          "volume": 480,
+          "difficulty": 18,
+          "found": true
+        },
+        {
+          "keyword": "imy 意思",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo 意思",
+          "volume": 8100,
+          "difficulty": 85,
+          "found": true
+        },
+        {
+          "keyword": "666 意思",
+          "volume": 20,
+          "difficulty": 11,
+          "found": true
+        },
+        {
+          "keyword": "2333 意思",
+          "volume": 480,
+          "difficulty": 10,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fi",
+      "source": "fi",
+      "requested": [
+        "joo tarkoittaa",
+        "mä tarkoittaa",
+        "fomo tarkoittaa",
+        "otp tarkoittaa",
+        "wtv tarkoittaa",
+        "imy tarkoittaa"
+      ],
+      "rows": [
+        {
+          "keyword": "wtv tarkoittaa",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "otp tarkoittaa",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "mä tarkoittaa",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "joo tarkoittaa",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "imy tarkoittaa",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo tarkoittaa",
+          "volume": 20,
+          "difficulty": 10,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ko",
+      "source": "kr",
+      "requested": [
+        "ㅎㅎ 뜻",
+        "ㅇㅇ 뜻",
+        "fomo 뜻",
+        "otp 뜻",
+        "wtv 뜻",
+        "imy 뜻"
+      ],
+      "rows": [
+        {
+          "keyword": "ㅎㅎ 뜻",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "ㅇㅇ 뜻",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "wtv 뜻",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "otp 뜻",
+          "volume": 10,
+          "difficulty": 27,
+          "found": true
+        },
+        {
+          "keyword": "imy 뜻",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo 뜻",
+          "volume": 2900,
+          "difficulty": 92,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ru",
+      "source": "ru",
+      "requested": [
+        "мб что значит",
+        "ок значение",
+        "fomo что это",
+        "otp что значит",
+        "wtv что значит",
+        "imy что значит"
+      ],
+      "rows": [
+        {
+          "keyword": "ок значение",
+          "volume": 50,
+          "difficulty": 17,
+          "found": true
+        },
+        {
+          "keyword": "мб что значит",
+          "volume": 90,
+          "difficulty": 17,
+          "found": true
+        },
+        {
+          "keyword": "wtv что значит",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "otp что значит",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "imy что значит",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo что это",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fil",
+      "source": "ph",
+      "requested": [
+        "charot meaning",
+        "jowa meaning",
+        "fomo meaning in tagalog",
+        "otp meaning in tagalog",
+        "wtv meaning in tagalog",
+        "imy meaning in tagalog"
+      ],
+      "rows": [
+        {
+          "keyword": "wtv meaning in tagalog",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "otp meaning in tagalog",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "jowa meaning",
+          "volume": 20,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "imy meaning in tagalog",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "fomo meaning in tagalog",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "charot meaning",
+          "volume": 590,
+          "difficulty": 10,
+          "found": true
+        }
+      ],
+      "error": null
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import {regionalNativeRows,regionalNativeRefs} from "../content/regional-native-expansion.mjs";
+import {regionalTitles,regionalGlobalRefs} from "../content/regional-titles.mjs";
 import {priorityRefs} from "../content/priority-entries.mjs";
 import {aiReferences,aiExtraEnglish} from "../content/ai-citation-expansion.mjs";
 import {localeEntryEnhancements, researchReferences, localeResearchReferences} from "../content/seo-research-expansion.mjs";
@@ -87,7 +89,7 @@ function headerPage(l,title,desc,items){return '<section class="page-head"><div 
 function relatedSide(l,items){const t=locales[l];return '<aside class="side"><h2>'+esc(t.related)+'</h2>'+items.map(x=>'<a href="'+x.path+'">'+esc(x.term)+' <small>'+esc(x.full)+'</small></a>').join('')+'<a class="side-cta" href="'+p(l,'tools/slang-decoder')+'">'+esc(toolName(l,0))+' →</a></aside>'}
 function categoryCards(l,list){return '<div class="category-grid">'+categories.filter(c=>list.some(e=>e.category===c)).map(c=>'<a href="'+p(l,'dictionary/'+c)+'" class="category-card"><span class="cat-icon" aria-hidden="true">'+esc(icons[categories.indexOf(c)])+'</span><span>'+esc(catName(l,c))+'<small>'+list.filter(e=>e.category===c).length+' '+esc(locales[l].all)+'</small></span><span class="term-arrow" aria-hidden="true">›</span></a>').join('')+'</div>'}
 const wordSearch=l=>wordsByLang[l].map(w=>({term:w.word,full:learningCopy[l].synonyms+': '+w.synonyms.join(', '),meaning:w.meaning,path:p(l,'thesaurus/'+w.word),search:w.antonyms.join(' ')+' '+w.note+' '+learningCopy[l].title}));
-const guideSearch=l=>guideByLang[l].filter(g=>g.market).map(g=>({term:g.title,full:marketCopy[l].heading,meaning:g.desc,path:p(l,guideSlug(g)),search:g.sections.map(x=>x.join(' ')).join(' ')}));
+const guideSearch=l=>guideByLang[l].map(g=>({term:g.title,full:g.market?marketCopy[l].heading:locales[l].guides,meaning:g.desc,path:p(l,guideSlug(g)),search:g.market?g.sections.map(x=>x.join(' ')).join(' '):[...g.sections.map(([h])=>h),...g.terms].join(' ')}));
 const pageData=(l,safe=false)=>({entries:entriesByLang[l].filter(e=>!safe||!e.reviewRequired).map(({term,full,meaning,path})=>({term,full,meaning,path}))});
 function home(r){
 const {l}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term==='TLDR')||list[0],popular=(l==='en'?preferred:['POV','GOAT','NPC','DM','FYP','TBH','ASAP','OOTD','GRWM',...preferred]).flatMap(term=>list.filter(x=>x.term===term)).slice(0,9);
@@ -146,9 +148,10 @@ function sourceBlock(sources,locale='en'){
  return '<div class="sources"><p><strong>'+esc(marketCopy[locale].refs)+'</strong></p><ul>'+sources.map(([name,url])=>'<li>'+link(url,name)+'</li>').join('')+'</ul></div>';
 }
 function entry(r){
- const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),enh=localeEntryEnhancements[l]?.[e.term]||(l==='en'?aiExtraEnglish[e.term]:null)||{},title=enh.title||qTitle(l,e.term,e.category),links=relatedTerms(list,e);
+ const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),enh=localeEntryEnhancements[l]?.[e.term]||(l==='en'?aiExtraEnglish[e.term]:null)||{},title=enh.title||regionalTitles[l]?.[e.term]||qTitle(l,e.term,e.category),links=relatedTerms(list,e);
  const generalTerms=new Set(['BW','FTF','TTYL','TLDR','WBU','BRB','LOL','AFK','FYI','TBT','TBH','WYD','LMK','IDK','OP','AMA','ILY','NVM','OFC','HMU','PPL','ETA','IRL','DM']);
- const refs=localeResearchReferences[l]?.[e.term] || researchReferences[e.term] || aiReferences[e.term] || priorityRefs[e.term] || (e.native?guideByLang[l].find(g=>g.market)?.sources:null) || recoveryReferences3[e.term] || contextualReferences[e.term] || entryReferences[e.term] || (generalTerms.has(e.term)?[['Webopedia — texting abbreviation reference','https://www.webopedia.com/reference/text-abbreviations/']]:[]);
+ const nativeSource=e.native&&regionalNativeRows[l]?.some(x=>x[0]===e.term)?regionalNativeRefs[l]?.[e.term]||[]:null;
+ const refs=nativeSource || localeResearchReferences[l]?.[e.term] || researchReferences[e.term] || aiReferences[e.term] || priorityRefs[e.term] || regionalGlobalRefs[e.term] || (e.native?guideByLang[l].find(g=>g.market)?.sources:null) || recoveryReferences3[e.term] || contextualReferences[e.term] || entryReferences[e.term] || (generalTerms.has(e.term)?[['Webopedia — texting abbreviation reference','https://www.webopedia.com/reference/text-abbreviations/']]:[]);
  const sources=(l==='en'?'<div class="sources"><p>Lexraa’s examples are original illustrations. Meanings can vary across communities. '+link('/editorial-policy/','How we write entries')+'.</p></div>':'')+sourceBlock(refs,l);
  const usefulGuides=(guideByLang[l]||[]).filter(g=>g.terms.includes(e.term)||(e.native&&g.market)).sort((a,b)=>Number(!!b.market)-Number(!!a.market)).slice(0,2);
  const moreReading=usefulGuides.length?'<section class="entry-reading"><h2>'+esc(t.guides)+'</h2><ul>'+usefulGuides.map(g=>'<li>'+link(p(l,guideSlug(g)),g.title)+'</li>').join('')+'</ul></section>':'';
