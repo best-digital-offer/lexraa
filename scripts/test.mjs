@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import path from 'node:path';
+import {recoveryEntries} from '../content/historical-recovery-2.mjs';
+import {competitorGuides,localizedCompetitorGuides} from '../content/competitor-guides.mjs';
 import {entries} from '../content/entries.mjs';
 import {learningCopy,grammarQuestions,learningTools} from '../content/learning-copy.mjs';
 import {words,localizedWords} from '../content/thesaurus.mjs';
@@ -9,6 +11,9 @@ import {locales,toolsCopy,categoryNames} from '../content/locales.mjs';
 import {translations} from '../content/translations.mjs';
 import {toolSlugs,toolDescriptions,emojis} from '../content/tool-data.mjs';
 const root=path.resolve('dist');
+for(const [_,slug] of recoveryEntries)assert(existsSync(path.join(root,slug,'index.html')));
+for(const g of competitorGuides)assert(existsSync(path.join(root,'guides',g.slug,'index.html')));
+for(const [l,gs] of Object.entries(localizedCompetitorGuides))for(const g of gs)assert(existsSync(path.join(root,l,'guides',g.slug,'index.html')));
 assert.equal(new Set(entries.map(x=>x[1])).size,entries.length,'No duplicate slugs');
 for (const l of Object.keys(locales)) {
  assert(Object.values(locales[l]).every(Boolean),l+' locale dictionary complete');
@@ -23,11 +28,11 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,38);
+  assert.equal(Object.keys(translations[l]).length,42);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
- for(const s of [...toolSlugs,...learningTools])assert(existsSync(path.join(root,l==='en'?'':l,'tools',s,'index.html')),'localized tool '+l+'/'+s);
+ for(const s of [...toolSlugs,...learningTools,"reverse-dictionary"])assert(existsSync(path.join(root,l==='en'?'':l,'tools',s,'index.html')),'localized tool '+l+'/'+s);
 }
 function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(d=>d.isDirectory()?files(path.join(dir,d.name)):[path.join(dir,d.name)]);}
 let pages=0,links=0;const failures=[];
@@ -68,5 +73,8 @@ for(const l of Object.keys(locales)){
  const quiz=readFileSync(path.join(root,prefix,'tools/vocabulary-quiz/index.html'),'utf8');
  const data=JSON.parse(quiz.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
  assert(data.entries.every(e=>!reviewTerms.has(e.term)),l+' quiz excludes review terms');
+ const reverse=readFileSync(path.join(root,prefix,'tools/reverse-dictionary/index.html'),'utf8');
+ const revData=JSON.parse(reverse.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ assert(revData.entries.every(e=>!reviewTerms.has(e.term)),l+' reverse excludes review terms');
 }
 console.log('PASS', pages,'HTML pages; checked',links,'internal href/src/action links; all locale and tool data valid.');

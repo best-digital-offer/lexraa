@@ -81,3 +81,10 @@ assert(runReference('hi','happy','search').startsWith('<li><a href="/hi/thesauru
 assert(runReference('ja','満足','thesaurus').length>=1);
 assert.equal(runReference('en','brave','thesaurus').length,1);
 console.log('PASS: global thesaurus search and localized thesaurus filtering.');
+
+for(const l of ['en','fr','de','es','pt','nl','it','hi','id','tr','ar','ja','zh','ru','ko','fi','fil']){
+ const client=run('reverse-dictionary',l);client.input('be right back');assert(client.map['#tool-results'].innerHTML.includes('>BRB<'),l+' reverse BRB');
+ client.input('zzzxqvzznonword');assert(!client.map['#tool-results'].innerHTML.includes('<a href='));client.map['#clear'].handlers.click();assert.equal(client.map['#tool-results'].innerHTML,'');
+}
+const reverse=run('reverse-dictionary','en');reverse.input('feeling pleased');assert(reverse.map['#tool-results'].innerHTML.includes('>happy<'));
+console.log('PASS: reverse dictionary phrase lookup, no match and clear across all 17 locales.');

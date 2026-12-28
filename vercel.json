@@ -71,6 +71,41 @@
       "source": "/fupa-meaning/",
       "destination": "/fupa-meaning-slang/",
       "permanent": true
+    },
+    {
+      "source": "/ttyl-meaning-in-slang/",
+      "destination": "/ttyl-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/mk-meaning-in-text-2/",
+      "destination": "/mk-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/stfu-meaning-in-text/",
+      "destination": "/what-does-stfu-mean-in-texting/",
+      "permanent": true
+    },
+    {
+      "source": "/ntn-mean-in-slang/",
+      "destination": "/what-does-ntn-mean-in-text-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/ikr-mean-in-text/",
+      "destination": "/ikr-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-wyff-meaning/",
+      "destination": "/wyff-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/coi-meaning-in-slang/",
+      "destination": "/coi-meaning-slang/",
+      "permanent": true
     }
   ]
 }

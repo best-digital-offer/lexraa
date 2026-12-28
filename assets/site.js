@@ -124,3 +124,23 @@ if(data.tool==="grammar-practice"){
  };
  next.addEventListener("click",()=>{if(idx>=questions.length){idx=0;score=0;}else if(answered)idx++;render();});render();
 }
+if(data.tool==="reverse-dictionary"){
+ const input=q("#tool-input"),out=q("#tool-results"),c=data.reverseCopy;
+ const stop=new Set("a an the is are to of in for or what which that it be and with as on from by this i you".split(" "));
+ const segmenter=typeof Intl.Segmenter==="function"?new Intl.Segmenter(locale,{granularity:"word"}):null;
+ const tokens=s=>[...new Set((segmenter?[...segmenter.segment(normalize(s))].filter(x=>x.isWordLike).map(x=>x.segment):normalize(s).match(/[\p{L}\p{N}\p{M}]+/gu)||[]).filter(x=>!stop.has(x)))];
+ const indexed=(data.entries||[]).map(e=>({e,meaning:normalize(e.meaning),full:normalize(e.full),words:new Set(tokens(e.meaning+" "+e.full+" "+e.term))}));
+ const render=()=>{
+  const phrase=normalize(input.value).replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu,""),query=tokens(phrase);
+  if(!phrase){out.innerHTML="";return;}
+  const hits=indexed.map(({e,meaning,full,words})=>{
+   const count=query.filter(x=>words.has(x)).length;
+   const exact=full===phrase||meaning===phrase?100:0;
+   const contains=phrase.length>1&&(full.includes(phrase)||meaning.includes(phrase))?40:0;
+   const score=exact+contains+(query.length&&count>=Math.ceil(query.length*.6)?count*5+count/query.length*15:0);
+   return {e,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.e.term.localeCompare(b.e.term)).slice(0,12);
+  out.innerHTML=hits.length?hits.map(({e})=>'<li><a href="'+esc(e.path)+'">'+esc(e.term)+'</a><p>'+esc(e.meaning)+'</p></li>').join(""):'<li>'+esc(c.empty)+'</li>';
+ };
+ input.addEventListener("input",render);q("#clear").addEventListener("click",()=>{input.value="";render();input.focus();});render();
+}
