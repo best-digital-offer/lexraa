@@ -88,3 +88,8 @@ for(const l of ['en','fr','de','es','pt','nl','it','hi','id','tr','ar','ja','zh'
 }
 const reverse=run('reverse-dictionary','en');reverse.input('feeling pleased');assert(reverse.map['#tool-results'].innerHTML.includes('>happy<'));
 console.log('PASS: reverse dictionary phrase lookup, no match and clear across all 17 locales.');
+
+for(const [l,query,route] of [['es','¿Qué significa TQM en chat?','tqm-significado'],['id','Apa arti GPP dalam chat?','arti-gpp'],['ja','チャットで りょ とは？意味と使い方','ryo-imi'],['zh','yyds','yyds-shenme-yisi'],['de','Was bedeutet POV auf Social Media?','pov-meaning'],['hi','DM का सोशल मीडिया पर क्या मतलब है?','dm-meaning']]){
+ const hits=runReference(l,query,'search');assert(hits.startsWith('<li><a href="/'+l+'/'+route+'/">'),l+' first search result: '+hits.slice(0,140));
+}
+console.log('PASS: localized search queries resolve to native-language entries and localized social definitions.');

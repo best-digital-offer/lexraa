@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import path from 'node:path';
+import {recoveredEntries3,socialSearchEntries} from '../content/historical-recovery-3.mjs';
+import {nativeEntries} from '../content/native-entries.mjs';
+import {marketGuides,marketCopy} from '../content/market-guides.mjs';
 import {recoveryEntries} from '../content/historical-recovery-2.mjs';
 import {competitorGuides,localizedCompetitorGuides} from '../content/competitor-guides.mjs';
 import {entries} from '../content/entries.mjs';
@@ -11,9 +14,11 @@ import {locales,toolsCopy,categoryNames} from '../content/locales.mjs';
 import {translations} from '../content/translations.mjs';
 import {toolSlugs,toolDescriptions,emojis} from '../content/tool-data.mjs';
 const root=path.resolve('dist');
-for(const [_,slug] of recoveryEntries)assert(existsSync(path.join(root,slug,'index.html')));
+for(const [_,slug] of [...recoveryEntries,...recoveredEntries3,...socialSearchEntries])assert(existsSync(path.join(root,slug,'index.html')));
 for(const g of competitorGuides)assert(existsSync(path.join(root,'guides',g.slug,'index.html')));
 for(const [l,gs] of Object.entries(localizedCompetitorGuides))for(const g of gs)assert(existsSync(path.join(root,l,'guides',g.slug,'index.html')));
+for(const [l,es] of Object.entries(nativeEntries))for(const e of es){const f=path.join(root,l,e.slug,'index.html');assert(existsSync(f));const html=readFileSync(f,'utf8');assert(html.includes('lang="'+l+'" dir='));assert(!existsSync(path.join(root,e.slug,'index.html')));assert(html.includes('/'+l+'/guides/'+marketGuides[l][0].slug+'/'));}
+for(const [l,gs] of Object.entries(marketGuides))for(const g of gs){assert(existsSync(path.join(root,l,'guides',g.slug,'index.html')));assert(g.sections.length>=4);assert(Object.values(marketCopy[l]).every(Boolean));}
 assert.equal(new Set(entries.map(x=>x[1])).size,entries.length,'No duplicate slugs');
 for (const l of Object.keys(locales)) {
  assert(Object.values(locales[l]).every(Boolean),l+' locale dictionary complete');
@@ -28,7 +33,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,42);
+  assert.equal(Object.keys(translations[l]).length,51);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
