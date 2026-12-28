@@ -1,3 +1,4 @@
+import {learningLocalizedWords} from "./language-learning-thesaurus.mjs";
 import {priorityWords,priorityLocalizedWords} from "./priority-thesaurus.mjs";
 // Meaning-specific synonyms, not interchangeable word lists. Examples are original.
 export const words=[
@@ -152,4 +153,4 @@ beautiful|Maganda sa paningin o kaakit-akit sa estetika.|Elegant ay may pino at 
 brave|Handang humarap sa takot o hirap.|Courageous ay pagkilos kahit natatakot; daring ay pagbibigay-diin sa pagsasapalaran.
 difficult|Nangangailangan ng malaking pagsisikap o kaalaman.|Challenging ay maaaring magandang hamon; complex ay maraming magkakaugnay na bahagi; demanding ay nangangailangan ng malaking pagsisikap.`
 };
-export const localizedWords=Object.fromEntries(Object.entries(raw).map(([l,rows])=>[l,{...Object.fromEntries(rows.split("\n").map(row=>{const [word,meaning,note]=row.split("|");return [word,{meaning,note}]})),...priorityLocalizedWords[l]}]));
+export const localizedWords=Object.fromEntries(Object.entries(raw).map(([l,rows])=>[l,{...Object.fromEntries(rows.split("\n").map(row=>{const [word,meaning,note]=row.split("|");return [word,{meaning,note}]})),...priorityLocalizedWords[l],...learningLocalizedWords[l]}]));

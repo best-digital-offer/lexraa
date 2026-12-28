@@ -23,6 +23,7 @@ function rank(x,query){
  if(!raw)return 1;
  if(term===raw||term===core)return 100;
  if(full===raw||full===core)return 85;
+ if((x.aliases||[]).some(a=>tidy(a)===raw||tidy(a)===core))return 82;
  if(core&&term.startsWith(core))return 60;
  if(/^[a-z0-9-]{2,12}$/.test(term)&&new RegExp("(^|[^a-z0-9])"+term.replace(/[-]/g,"\\-")+"([^a-z0-9]|$)","i").test(raw))return 50;
  if(raw&&full.includes(raw)||core&&full.includes(core))return 35;

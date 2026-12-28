@@ -1,3 +1,7 @@
+import {learningEntries,learningEntryTranslations} from "../content/language-learning-entries.mjs";
+import {learningLocalizedWords} from "../content/language-learning-thesaurus.mjs";
+import {languageLearningGuides,languageLearningLocalGuides} from "../content/language-learning-guides.mjs";
+import {languageLearningAliases} from "../content/language-learning-search.mjs";
 import {regionalTranslations} from "../content/regional-translations.mjs";
 import {regionalNativeRows} from "../content/regional-native-expansion.mjs";
 import {planningGuide,localizedPlanningGuides} from "../content/regional-planning-guides.mjs";
@@ -47,11 +51,11 @@ for (const l of Object.keys(locales)) {
  assert.equal(grammarQuestions[l].length,6);
  assert(grammarQuestions[l].every(q=>q.note&&q.options[q.correct]));
  const vocabulary=l==='en'?words:words.filter(w=>localizedWords[l]?.[w.word]);
- assert.equal(vocabulary.length,l==='en'?26:10);
+ assert.equal(vocabulary.length,l==='en'?26:14);
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -63,6 +67,32 @@ for (const l of Object.keys(locales)) {
  const searchHtml=readFileSync(path.join(root,prefix,'search','index.html'),'utf8');
  const searchData=JSON.parse(searchHtml.match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
  assert(searchData.entries.some(e=>e.path==='/'+guidePath));
+ for(const g of (l==='en'?languageLearningGuides:languageLearningLocalGuides[l])){
+  const guidePath=prefix+'guides/'+g.slug+'/';
+  const html=readFileSync(path.join(root,guidePath,'index.html'),'utf8');
+  const home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
+  assert(g.sections.length>=4);
+  assert(home.includes('href="/'+guidePath+'"'),l+' featured learning guide');
+  assert(searchData.entries.some(e=>e.path==='/'+guidePath&&e.aliases.includes(languageLearningAliases[l][g.slug][0])));
+  for(const term of g.terms.filter(t=>t!=='Keep me posted')){
+   const slug=entries.find(e=>e[0]===term)[1];
+   const eHtml=readFileSync(path.join(root,prefix,slug,'index.html'),'utf8');
+   assert(html.includes('href="/'+prefix+slug+'/"'));
+   assert(eHtml.includes('href="/'+guidePath+'"'));
+   assert(searchData.entries.some(e=>e.path==='/'+prefix+slug+'/'&&e.aliases.includes(languageLearningAliases[l][term][0])));
+  }
+ }
+ for(const w of ['start','finish','continue','explain']){
+  const wordHtml=readFileSync(path.join(root,prefix,'thesaurus',w,'index.html'),'utf8');
+  const guideHtml=readFileSync(path.join(root,prefix,'guides/phrasal-verbs-with-examples/index.html'),'utf8');
+  assert(wordHtml.includes('href="/'+prefix+'guides/phrasal-verbs-with-examples/"'));
+  assert(guideHtml.includes('href="/'+prefix+'thesaurus/'+w+'/"'));
+ }
+ if(l!=='en'){
+  assert.equal(Object.keys(learningEntryTranslations[l]).length,4);
+  assert.equal(Object.keys(learningLocalizedWords[l]).length,4);
+ }
+
  for(const term of ['OTP','WTV','IMY','FOMO']){
   const slug=entries.find(e=>e[0]===term)[1];
   const entryHtml=readFileSync(path.join(root,prefix,slug,'index.html'),'utf8');

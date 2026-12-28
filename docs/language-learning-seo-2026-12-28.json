@@ -1,0 +1,1112 @@
+{
+  "retrieved": "2026-12-28",
+  "provider": "SE Ranking",
+  "scope": "Exact educational vocabulary and grammar queries: eight per regional database; absent metrics are null, not zero.",
+  "markets": [
+    {
+      "locale": "en",
+      "source": "us",
+      "requested": [
+        "break the ice meaning",
+        "spill the beans meaning",
+        "give up meaning",
+        "put off meaning",
+        "borrow vs lend",
+        "phrasal verbs examples",
+        "start synonyms",
+        "finish synonyms"
+      ],
+      "rows": [
+        {
+          "keyword": "phrasal verbs examples",
+          "volume": 480,
+          "difficulty": 19,
+          "found": true
+        },
+        {
+          "keyword": "start synonyms",
+          "volume": 80,
+          "difficulty": 18,
+          "found": true
+        },
+        {
+          "keyword": "spill the beans meaning",
+          "volume": 150,
+          "difficulty": 0,
+          "found": true
+        },
+        {
+          "keyword": "put off meaning",
+          "volume": 100,
+          "difficulty": 12,
+          "found": true
+        },
+        {
+          "keyword": "give up meaning",
+          "volume": 90,
+          "difficulty": 12,
+          "found": true
+        },
+        {
+          "keyword": "finish synonyms",
+          "volume": 180,
+          "difficulty": 16,
+          "found": true
+        },
+        {
+          "keyword": "break the ice meaning",
+          "volume": 40,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "borrow vs lend",
+          "volume": 390,
+          "difficulty": 29,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fr",
+      "source": "fr",
+      "requested": [
+        "break the ice signification",
+        "spill the beans signification",
+        "give up traduction",
+        "put off signification",
+        "différence borrow lend",
+        "phrasal verbs anglais",
+        "start synonymes",
+        "finish synonymes"
+      ],
+      "rows": [
+        {
+          "keyword": "start synonymes",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans signification",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off signification",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "phrasal verbs anglais",
+          "volume": 40,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "give up traduction",
+          "volume": 990,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "finish synonymes",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "différence borrow lend",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice signification",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "de",
+      "source": "de",
+      "requested": [
+        "break the ice bedeutung",
+        "spill the beans bedeutung",
+        "give up bedeutung",
+        "put off bedeutung",
+        "borrow lend unterschied",
+        "phrasal verbs englisch",
+        "start synonym englisch",
+        "finish synonym englisch"
+      ],
+      "rows": [
+        {
+          "keyword": "start synonym englisch",
+          "volume": 30,
+          "difficulty": 23,
+          "found": true
+        },
+        {
+          "keyword": "spill the beans bedeutung",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off bedeutung",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "phrasal verbs englisch",
+          "volume": 20,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "give up bedeutung",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "finish synonym englisch",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice bedeutung",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow lend unterschied",
+          "volume": 30,
+          "difficulty": 0,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "es",
+      "source": "es",
+      "requested": [
+        "break the ice significado",
+        "spill the beans significado",
+        "give up significado",
+        "put off significado",
+        "diferencia entre borrow y lend",
+        "phrasal verbs ejemplos",
+        "sinonimos de start",
+        "sinonimos de finish"
+      ],
+      "rows": [
+        {
+          "keyword": "phrasal verbs ejemplos",
+          "volume": 90,
+          "difficulty": 5,
+          "found": true
+        },
+        {
+          "keyword": "spill the beans significado",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonimos de start",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonimos de finish",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off significado",
+          "volume": 90,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "give up significado",
+          "volume": 140,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "diferencia entre borrow y lend",
+          "volume": 260,
+          "difficulty": 21,
+          "found": true
+        },
+        {
+          "keyword": "break the ice significado",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "pt",
+      "source": "br",
+      "requested": [
+        "break the ice significado",
+        "spill the beans significado",
+        "give up significado",
+        "put off significado",
+        "diferença entre borrow e lend",
+        "phrasal verbs exemplos",
+        "sinônimo de start em inglês",
+        "sinônimo de finish em inglês"
+      ],
+      "rows": [
+        {
+          "keyword": "phrasal verbs exemplos",
+          "volume": 480,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "diferença entre borrow e lend",
+          "volume": 140,
+          "difficulty": 14,
+          "found": true
+        },
+        {
+          "keyword": "spill the beans significado",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinônimo de start em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinônimo de finish em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off significado",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "give up significado",
+          "volume": 90,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "break the ice significado",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "it",
+      "source": "it",
+      "requested": [
+        "break the ice significato",
+        "spill the beans significato",
+        "give up significato",
+        "put off significato",
+        "differenza tra borrow e lend",
+        "phrasal verbs inglese",
+        "start sinonimo inglese",
+        "finish sinonimo inglese"
+      ],
+      "rows": [
+        {
+          "keyword": "phrasal verbs inglese",
+          "volume": 10,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "start sinonimo inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans significato",
+          "volume": 40,
+          "difficulty": 22,
+          "found": true
+        },
+        {
+          "keyword": "put off significato",
+          "volume": 90,
+          "difficulty": 0,
+          "found": true
+        },
+        {
+          "keyword": "give up significato",
+          "volume": 210,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "finish sinonimo inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "differenza tra borrow e lend",
+          "volume": 170,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "break the ice significato",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "nl",
+      "source": "nl",
+      "requested": [
+        "break the ice betekenis",
+        "spill the beans betekenis",
+        "give up betekenis",
+        "put off betekenis",
+        "borrow lend verschil",
+        "phrasal verbs engels",
+        "start synoniem engels",
+        "finish synoniem engels"
+      ],
+      "rows": [
+        {
+          "keyword": "start synoniem engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans betekenis",
+          "volume": 20,
+          "difficulty": 21,
+          "found": true
+        },
+        {
+          "keyword": "put off betekenis",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "phrasal verbs engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "give up betekenis",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "finish synoniem engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice betekenis",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow lend verschil",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "tr",
+      "source": "tr",
+      "requested": [
+        "break the ice ne demek",
+        "spill the beans ne demek",
+        "give up ne demek",
+        "put off ne demek",
+        "borrow lend farkı",
+        "phrasal verbs örnekleri",
+        "start eş anlamlısı",
+        "finish eş anlamlısı"
+      ],
+      "rows": [
+        {
+          "keyword": "give up ne demek",
+          "volume": 410,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "start eş anlamlisi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans ne demek",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off ne demek",
+          "volume": 480,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "phrasal verbs örnekleri",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "finish eş anlamlisi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice ne demek",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow lend farki",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "hi",
+      "source": "in",
+      "requested": [
+        "break the ice meaning in hindi",
+        "spill the beans meaning in hindi",
+        "give up meaning in hindi",
+        "put off meaning in hindi",
+        "borrow and lend difference in hindi",
+        "phrasal verbs in hindi",
+        "start synonyms in english",
+        "finish synonyms in english"
+      ],
+      "rows": [
+        {
+          "keyword": "start synonyms in english",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans meaning in hindi",
+          "volume": 10,
+          "difficulty": 11,
+          "found": true
+        },
+        {
+          "keyword": "put off meaning in hindi",
+          "volume": 40,
+          "difficulty": 13,
+          "found": true
+        },
+        {
+          "keyword": "phrasal verbs in hindi",
+          "volume": 590,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "give up meaning in hindi",
+          "volume": 20100,
+          "difficulty": 100,
+          "found": true
+        },
+        {
+          "keyword": "finish synonyms in english",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice meaning in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow and lend difference in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "id",
+      "source": "id",
+      "requested": [
+        "break the ice artinya",
+        "spill the beans artinya",
+        "give up artinya",
+        "put off artinya",
+        "perbedaan borrow dan lend",
+        "contoh phrasal verb",
+        "sinonim start",
+        "sinonim finish"
+      ],
+      "rows": [
+        {
+          "keyword": "spill the beans artinya",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonim start",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonim finish",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off artinya",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "perbedaan borrow dan lend",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "give up artinya",
+          "volume": 3200,
+          "difficulty": 94,
+          "found": true
+        },
+        {
+          "keyword": "contoh phrasal verb",
+          "volume": 210,
+          "difficulty": 6,
+          "found": true
+        },
+        {
+          "keyword": "break the ice artinya",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ar",
+      "source": "sa",
+      "requested": [
+        "معنى break the ice",
+        "معنى spill the beans",
+        "معنى give up",
+        "معنى put off",
+        "الفرق بين borrow و lend",
+        "phrasal verbs بالعربي",
+        "مرادف start",
+        "مرادف finish"
+      ],
+      "rows": [
+        {
+          "keyword": "معنى spill the beans",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "معنى put off",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "معنى give up",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "معنى break the ice",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "مرادف start",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "مرادف finish",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "الفرق بين borrow و lend",
+          "volume": 10,
+          "difficulty": 22,
+          "found": true
+        },
+        {
+          "keyword": "phrasal verbs بالعربي",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ja",
+      "source": "jp",
+      "requested": [
+        "break the ice 意味",
+        "spill the beans 意味",
+        "give up 意味",
+        "put off 意味",
+        "borrow lend 違い",
+        "句動詞 英語",
+        "start 類義語",
+        "finish 類義語"
+      ],
+      "rows": [
+        {
+          "keyword": "句動詞 英語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "start 類義語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans 意味",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off 意味",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "give up 意味",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "finish 類義語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice 意味",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow lend 違い",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "zh",
+      "source": "tw",
+      "requested": [
+        "break the ice 意思",
+        "spill the beans 意思",
+        "give up 意思",
+        "put off 意思",
+        "borrow lend 差別",
+        "片語動詞",
+        "start 同義詞",
+        "finish 同義詞"
+      ],
+      "rows": [
+        {
+          "keyword": "片語動詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "start 同義詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans 意思",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off 意思",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "give up 意思",
+          "volume": 70,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "finish 同義詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice 意思",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow lend 差別",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ru",
+      "source": "ru",
+      "requested": [
+        "break the ice перевод",
+        "spill the beans перевод",
+        "give up перевод",
+        "put off перевод",
+        "borrow lend разница",
+        "фразовые глаголы английского",
+        "start синоним",
+        "finish синоним"
+      ],
+      "rows": [
+        {
+          "keyword": "фразовые глаголы английского",
+          "volume": 10,
+          "difficulty": 17,
+          "found": true
+        },
+        {
+          "keyword": "start синоним",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans перевод",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off перевод",
+          "volume": 30,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "give up перевод",
+          "volume": 200,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "finish синоним",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice перевод",
+          "volume": 20,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "borrow lend разница",
+          "volume": 50,
+          "difficulty": 7,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ko",
+      "source": "kr",
+      "requested": [
+        "break the ice 뜻",
+        "spill the beans 뜻",
+        "give up 뜻",
+        "put off 뜻",
+        "borrow lend 차이",
+        "영어 구동사",
+        "start 유의어",
+        "finish 유의어"
+      ],
+      "rows": [
+        {
+          "keyword": "영어 구동사",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "start 유의어",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans 뜻",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off 뜻",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "give up 뜻",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "finish 유의어",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice 뜻",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow lend 차이",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fi",
+      "source": "fi",
+      "requested": [
+        "break the ice suomeksi",
+        "spill the beans suomeksi",
+        "give up suomeksi",
+        "put off suomeksi",
+        "borrow lend ero",
+        "englannin fraasiverbit",
+        "start synonyymi",
+        "finish synonyymi"
+      ],
+      "rows": [
+        {
+          "keyword": "start synonyymi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans suomeksi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off suomeksi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "give up suomeksi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "finish synonyymi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "englannin fraasiverbit",
+          "volume": 10,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "break the ice suomeksi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow lend ero",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fil",
+      "source": "ph",
+      "requested": [
+        "break the ice meaning tagalog",
+        "spill the beans meaning tagalog",
+        "give up meaning tagalog",
+        "put off meaning tagalog",
+        "borrow and lend difference",
+        "phrasal verbs examples",
+        "start synonyms",
+        "finish synonyms"
+      ],
+      "rows": [
+        {
+          "keyword": "start synonyms",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "spill the beans meaning tagalog",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "put off meaning tagalog",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "phrasal verbs examples",
+          "volume": 390,
+          "difficulty": 27,
+          "found": true
+        },
+        {
+          "keyword": "give up meaning tagalog",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "finish synonyms",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "break the ice meaning tagalog",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "borrow and lend difference",
+          "volume": 140,
+          "difficulty": 11,
+          "found": true
+        }
+      ],
+      "error": null
+    }
+  ]
+}
