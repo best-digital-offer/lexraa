@@ -185,3 +185,42 @@ for(const [l,topics] of Object.entries(usageAliases))for(const [slug,queries] of
  const hits=runReference(l,a,'search');assert(hits.startsWith('<li><a href="'+href+'">'),l+' usage '+a+' first '+hits.slice(0,160));usageQueryCount++;
 }
 console.log('PASS: '+usageQueryCount+' native and English word-usage query forms lead to the intended internal search result.');
+
+import {gameAliases,gameSlugs,idiomGuideSlug} from '../content/games.mjs';
+import {gameCopy} from '../content/game-local.mjs';
+let gameQueryCount=0;
+for(const [l,groups] of Object.entries(gameAliases))for(const [i,aliases] of groups.entries())for(const a of aliases){
+ const route=(l==='en'?'/':'/'+l+'/')+(i===3?'guides/'+idiomGuideSlug:'tools/'+gameSlugs[i])+'/';
+ const hits=runReference(l,a,'search');assert(hits.startsWith('<li><a href="'+route+'">'),l+' game '+a+' first '+hits.slice(0,150));gameQueryCount++;
+}
+const gameScript=fs.readFileSync('assets/games.js','utf8');
+function simulateGame(slug,l){
+ const html=fs.readFileSync('dist/'+(l==='en'?'':l+'/')+'tools/'+slug+'/index.html','utf8'),data=JSON.parse(html.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ function element(tag='div'){
+  const e={tag,children:[],dataset:{},style:{setProperty(){}},classes:new Set(),value:'',textContent:'',hidden:false,disabled:false,checked:false,handlers:{},append(...xs){this.children.push(...xs)},replaceChildren(...xs){this.children=xs},focus(){},remove(){},setAttribute(){},addEventListener(k,f){this.handlers[k]=f},classList:{add(c){e.classes.add(c)}}};return e;
+ }
+ const nodes=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>['#'+m[1],element()]));
+ nodes['#page-data'].textContent=JSON.stringify(data);
+ const cvs=new Proxy({}, {get:(o,k)=>o[k]||(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
+ if(slug==='picker-wheel'){
+  nodes['#picker-canvas'].getContext=()=>cvs;nodes['#wheel-items'].value='Alex\nSam';nodes['#wheel-colors'].value='0';nodes['#wheel-time'].value='3';
+ }
+ const levels=(data.game.levels||[]).map((_,i)=>({...element('button'),dataset:{level:String(i)}}));
+ const root={querySelector:s=>nodes[s]||null,querySelectorAll:s=>s==='[data-level]'?levels:[],requestFullscreen(){}};
+ vm.runInNewContext(gameScript,{document:{documentElement:{lang:l},querySelector:s=>s==='[data-game]'?root:nodes[s]||null,createElement:element},matchMedia:()=>({matches:true}),crypto:{getRandomValues(a){a.fill(0);return a}},setTimeout:()=>{},performance:{now:()=>0},console});
+ return {nodes,levels,data};
+}
+for(const l of Object.keys(gameAliases)){
+ let {nodes:m}=simulateGame('picker-wheel',l);
+ m['#wheel-items'].value='Alpha *3\nBeta';m['#wheel-items'].handlers.input();m['#wheel-spin'].onclick();
+ assert.equal(m['#wheel-winner'].textContent,'Alpha');assert.equal(m['#wheel-history'].children.length,1);
+ m['#wheel-drop'].onclick();assert.equal(m['#wheel-items'].value,'Beta');assert(m['#wheel-spin'].disabled);
+ m['#wheel-presets'].handlers.change({target:{value:'yesno'}});assert(m['#wheel-items'].value.includes(gameCopy[l].yesno[0]));m['#wheel-remove'].checked=true;m['#wheel-spin'].onclick();assert.equal(m['#wheel-items'].value.split('\n').length,1);m['#wheel-wipe'].onclick();assert.equal(m['#wheel-history'].children.length,0);
+ for(const slug of ['grammar-fireworks','english-idioms-quiz']){
+  const c=simulateGame(slug,l),n=c.nodes;c.levels[0].onclick();
+  const questions=c.data.game.levels[0].questions;
+  for(let i=0;i<8;i++){const q=questions.find(q=>q.sentence===n['#game-question'].textContent);assert(q);const item=n['#game-options'].children.find(b=>Number(b.dataset.index)===(i===0?(q.correct+1)%q.options.length:q.correct));item.onclick();assert(!n['#game-next'].disabled);n['#game-next'].onclick()}
+  assert.equal(n['#game-final-score'].textContent,'7 / 8');n['#game-missed'].onclick();const q=questions.find(q=>q.sentence===n['#game-question'].textContent);n['#game-options'].children.find(b=>Number(b.dataset.index)===q.correct).onclick();n['#game-next'].onclick();assert.equal(n['#game-final-score'].textContent,'1 / 1');
+ }
+}
+console.log('PASS: '+gameQueryCount+' localized game search forms; picker removal/history/presets, quiz scoring and missed-only retry across all 17 locales (mock DOM).');

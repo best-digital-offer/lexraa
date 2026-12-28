@@ -1,0 +1,1783 @@
+{
+  "date": "2026-12-28",
+  "source": "SE Ranking country databases",
+  "counts": {
+    "requested": 78,
+    "found": 30,
+    "noData": 23,
+    "unavailable": 25
+  },
+  "results": [
+    {
+      "source": "us",
+      "keywords": [
+        "picker wheel",
+        "spin the wheel",
+        "random name picker",
+        "wheel of names",
+        "classroom name picker",
+        "grammar games",
+        "english grammar quiz",
+        "grammar quiz for kids",
+        "english idioms with meanings",
+        "common english idioms",
+        "idioms quiz"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 11 keyword(s)",
+        "subtitle": "US",
+        "summary": "11 keyword(s), 11 with data (US). Volume 0–1,500,000.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "grammar games",
+            "cells": {
+              "volume": 20,
+              "cpc": 0.71,
+              "difficulty": 24,
+              "competition": 0.19,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              410,
+              320,
+              360,
+              390,
+              290,
+              470,
+              410,
+              470,
+              440,
+              390,
+              100,
+              20
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "english grammar quiz",
+            "cells": {
+              "volume": 320,
+              "cpc": 0.31,
+              "difficulty": 32,
+              "competition": 0.03,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              390,
+              390,
+              390,
+              390,
+              390,
+              320,
+              320,
+              320,
+              320,
+              320,
+              320,
+              320
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "wheel of names",
+            "cells": {
+              "volume": 1500000,
+              "cpc": 0.01,
+              "difficulty": 72,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              1000000,
+              1220000,
+              1220000,
+              1220000,
+              1220000,
+              1220000,
+              1220000,
+              1220000,
+              1220000,
+              1220000,
+              1500000,
+              1500000
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "spin the wheel",
+            "cells": {
+              "volume": 110000,
+              "cpc": 0.01,
+              "difficulty": 72,
+              "competition": 0.02,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              74000,
+              90500,
+              90500,
+              90500,
+              90500,
+              90500,
+              1000000,
+              1000000,
+              1000000,
+              110000,
+              110000,
+              110000
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "random name picker",
+            "cells": {
+              "volume": 47500,
+              "cpc": 0.01,
+              "difficulty": 88,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              40500,
+              40500,
+              40500,
+              40500,
+              40500,
+              40500,
+              47500,
+              47500,
+              47500,
+              47500,
+              47500,
+              47500
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "picker wheel",
+            "cells": {
+              "volume": 110000,
+              "cpc": 0.01,
+              "difficulty": 64,
+              "competition": 0,
+              "intents": [
+                "I",
+                "N"
+              ]
+            },
+            "sparkline": [
+              90500,
+              90500,
+              90500,
+              90500,
+              110000,
+              110000,
+              110000,
+              110000,
+              110000,
+              110000,
+              110000,
+              110000
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "common english idioms",
+            "cells": {
+              "volume": 590,
+              "cpc": 0.01,
+              "difficulty": 33,
+              "competition": 0.15,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              20,
+              10,
+              10,
+              590,
+              590,
+              590,
+              590,
+              590,
+              590,
+              590,
+              590,
+              590
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "idioms quiz",
+            "cells": {
+              "volume": 140,
+              "cpc": 0,
+              "difficulty": 11,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              170,
+              170,
+              170,
+              170,
+              170,
+              170,
+              170,
+              140,
+              140,
+              140,
+              140,
+              140
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "grammar quiz for kids",
+            "cells": {
+              "volume": 0,
+              "cpc": 0,
+              "difficulty": 25,
+              "competition": 0,
+              "intents": [
+                "I",
+                "N"
+              ]
+            },
+            "sparkline": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "english idioms with meanings",
+            "cells": {
+              "volume": 260,
+              "cpc": 0,
+              "difficulty": 7,
+              "competition": 0.03,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              260,
+              260,
+              320,
+              480,
+              480,
+              480,
+              480,
+              480,
+              480,
+              390,
+              260,
+              260
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "classroom name picker",
+            "cells": {
+              "volume": 260,
+              "cpc": 0,
+              "difficulty": 31,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              210,
+              210,
+              210,
+              260,
+              260,
+              260,
+              260,
+              260,
+              260,
+              260,
+              260,
+              260
+            ],
+            "dataFound": true
+          }
+        ],
+        "notes": [],
+        "sparklineMonths": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ]
+      }
+    },
+    {
+      "source": "in",
+      "keywords": [
+        "grammar quiz",
+        "english grammar games",
+        "random name picker",
+        "spin the wheel",
+        "अंग्रेजी व्याकरण क्विज",
+        "अंग्रेजी मुहावरे"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 6 keyword(s)",
+        "subtitle": "IN",
+        "summary": "6 keyword(s), 4 with data (IN). Volume 40–246,000.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "spin the wheel",
+            "cells": {
+              "volume": 246000,
+              "cpc": 0.15,
+              "difficulty": 81,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              201000,
+              201000,
+              201000,
+              201000,
+              201000,
+              201000,
+              246000,
+              246000,
+              246000,
+              246000,
+              246000,
+              246000
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "random name picker",
+            "cells": {
+              "volume": 40,
+              "cpc": 0.03,
+              "difficulty": 81,
+              "competition": 0,
+              "intents": [
+                "I",
+                "N"
+              ]
+            },
+            "sparkline": [
+              80,
+              50,
+              80,
+              30,
+              140,
+              60,
+              140,
+              100,
+              60,
+              100,
+              100,
+              40
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "english grammar games",
+            "cells": {
+              "volume": 390,
+              "cpc": 0.03,
+              "difficulty": 56,
+              "competition": 0.03,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              390,
+              390,
+              390,
+              390,
+              390,
+              390,
+              390,
+              390,
+              390,
+              390,
+              390,
+              390
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "grammar quiz",
+            "cells": {
+              "volume": 610,
+              "cpc": 0.01,
+              "difficulty": 42,
+              "competition": 0.06,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              660,
+              590,
+              660,
+              720,
+              810,
+              660,
+              540,
+              610,
+              660,
+              610,
+              540,
+              610
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "अंग्रेजी व्याकरण क्विज",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "अंग्रेजी मुहावरे",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "2 keyword(s) returned no data."
+        ],
+        "sparklineMonths": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ]
+      }
+    },
+    {
+      "source": "br",
+      "keywords": [
+        "roleta de nomes",
+        "roleta aleatória",
+        "jogo de gramática em inglês",
+        "quiz de inglês",
+        "expressões idiomáticas em inglês"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 5 keyword(s)",
+        "subtitle": "BR",
+        "summary": "5 keyword(s), 1 with data (BR). Volume 33,100–33,100.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "roleta de nomes",
+            "cells": {
+              "volume": 33100,
+              "cpc": 0.04,
+              "difficulty": 82,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              47500,
+              47500,
+              47500,
+              47500,
+              40500,
+              40500,
+              40500,
+              33100,
+              27800,
+              27800,
+              33100,
+              33100
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "roleta aleatória",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "quiz de inglês",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "jogo de gramática em inglês",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "expressões idiomáticas em inglês",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "4 keyword(s) returned no data."
+        ],
+        "sparklineMonths": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ]
+      }
+    },
+    {
+      "source": "es",
+      "keywords": [
+        "ruleta de nombres",
+        "ruleta aleatoria",
+        "juegos de gramática inglesa",
+        "quiz de inglés",
+        "modismos en inglés"
+      ],
+      "result": {
+        "error_code": "UNAVAILABLE"
+      }
+    },
+    {
+      "source": "fr",
+      "keywords": [
+        "roue des prénoms",
+        "roue aléatoire",
+        "quiz grammaire anglais",
+        "expressions idiomatiques anglaises"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 4 keyword(s)",
+        "subtitle": "FR",
+        "summary": "4 keyword(s), 3 with data (FR). Volume 10–22,400.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "roue aléatoire",
+            "cells": {
+              "volume": 22400,
+              "cpc": 0.68,
+              "difficulty": 81,
+              "competition": 0.01,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              20100,
+              22200,
+              27100,
+              27100,
+              22400,
+              20100,
+              20100,
+              27100,
+              22200,
+              27100,
+              20100,
+              22400
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "quiz grammaire anglais",
+            "cells": {
+              "volume": 40,
+              "cpc": 0.19,
+              "difficulty": 0,
+              "competition": 0.32,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              70,
+              50,
+              50,
+              50,
+              50,
+              50,
+              50,
+              50,
+              50,
+              50,
+              40,
+              40
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "expressions idiomatiques anglaises",
+            "cells": {
+              "volume": 10,
+              "cpc": 0.05,
+              "difficulty": 29,
+              "competition": 0.13,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "roue des prénoms",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "1 keyword(s) returned no data."
+        ],
+        "sparklineMonths": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ]
+      }
+    },
+    {
+      "source": "de",
+      "keywords": [
+        "namensrad",
+        "zufallsrad",
+        "englisch grammatik quiz",
+        "englische redewendungen"
+      ],
+      "result": {
+        "error_code": "UNAVAILABLE"
+      }
+    },
+    {
+      "source": "it",
+      "keywords": [
+        "ruota dei nomi",
+        "ruota casuale",
+        "quiz grammatica inglese",
+        "modi di dire inglesi"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 4 keyword(s)",
+        "subtitle": "IT",
+        "summary": "4 keyword(s), 4 with data (IT). Volume 70–2,900.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "quiz grammatica inglese",
+            "cells": {
+              "volume": 70,
+              "cpc": 0.11,
+              "difficulty": 11,
+              "competition": 0.5,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              110,
+              110,
+              110,
+              110,
+              90,
+              90,
+              90,
+              90,
+              90,
+              90,
+              70,
+              70
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "modi di dire inglesi",
+            "cells": {
+              "volume": 390,
+              "cpc": 0.03,
+              "difficulty": 6,
+              "competition": 0.14,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              590,
+              480,
+              480,
+              480,
+              480,
+              480,
+              390,
+              390,
+              390,
+              390,
+              390,
+              390
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "ruota dei nomi",
+            "cells": {
+              "volume": 2900,
+              "cpc": 0,
+              "difficulty": 69,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              990,
+              1900,
+              1300,
+              2400,
+              1600,
+              1800,
+              2400,
+              1800,
+              2400,
+              2900,
+              1600,
+              2900
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "ruota casuale",
+            "cells": {
+              "volume": 2900,
+              "cpc": 0,
+              "difficulty": 81,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              3600,
+              2900,
+              2400,
+              3600,
+              4400,
+              4400,
+              4400,
+              3600,
+              3200,
+              3600,
+              3600,
+              2900
+            ],
+            "dataFound": true
+          }
+        ],
+        "notes": [],
+        "sparklineMonths": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ]
+      }
+    },
+    {
+      "source": "id",
+      "keywords": [
+        "roda acak",
+        "roda nama",
+        "kuis grammar bahasa inggris",
+        "idiom bahasa inggris"
+      ],
+      "result": {
+        "error_code": "UNAVAILABLE"
+      }
+    },
+    {
+      "source": "tr",
+      "keywords": [
+        "isim çarkı",
+        "rastgele çark",
+        "ingilizce gramer testi",
+        "ingilizce deyimler"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 4 keyword(s)",
+        "subtitle": "TR",
+        "summary": "4 keyword(s), 1 with data (TR). Volume 30–30.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "ingilizce deyimler",
+            "cells": {
+              "volume": 30,
+              "cpc": 0.03,
+              "difficulty": 10,
+              "competition": 0.28,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              330,
+              140,
+              180,
+              140,
+              100,
+              270,
+              30,
+              10,
+              60,
+              110,
+              20,
+              30
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "rastgele çark",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "isim çarki",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "ingilizce gramer testi",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "3 keyword(s) returned no data."
+        ],
+        "sparklineMonths": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ]
+      }
+    },
+    {
+      "source": "sa",
+      "keywords": [
+        "عجلة الأسماء",
+        "عجلة الحظ",
+        "اختبار قواعد اللغة الإنجليزية",
+        "تعابير اصطلاحية إنجليزية"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 4 keyword(s)",
+        "subtitle": "SA",
+        "summary": "4 keyword(s), 1 with data (SA). Volume 40,500–40,500.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "عجلة الحظ",
+            "cells": {
+              "volume": 40500,
+              "cpc": 0.53,
+              "difficulty": 72,
+              "competition": 0.08,
+              "intents": [
+                "I",
+                "N"
+              ]
+            },
+            "sparkline": [
+              27100,
+              27800,
+              27800,
+              27800,
+              27800,
+              33100,
+              33100,
+              33100,
+              33100,
+              33100,
+              33100,
+              40500
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "عجلة الأسماء",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "تعابير اصطلاحية إنجليزية",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "اختبار قواعد اللغة الإنجليزية",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "3 keyword(s) returned no data."
+        ],
+        "sparklineMonths": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ]
+      }
+    },
+    {
+      "source": "jp",
+      "keywords": [
+        "ルーレット 名前",
+        "ランダム ルーレット",
+        "英文法 クイズ",
+        "英語 イディオム"
+      ],
+      "result": {
+        "error_code": "UNAVAILABLE"
+      }
+    },
+    {
+      "source": "kr",
+      "keywords": [
+        "랜덤 이름 룰렛",
+        "영어 문법 퀴즈",
+        "영어 관용구"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 3 keyword(s)",
+        "subtitle": "KR",
+        "summary": "3 keyword(s), 0 with data (KR).",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "영어 문법 퀴즈",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "영어 관용구",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "랜덤 이름 룰렛",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "3 keyword(s) returned no data."
+        ]
+      }
+    },
+    {
+      "source": "nl",
+      "keywords": [
+        "rad van namen",
+        "willekeurig rad",
+        "engelse grammatica quiz",
+        "engelse uitdrukkingen"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 4 keyword(s)",
+        "subtitle": "NL",
+        "summary": "4 keyword(s), 3 with data (NL). Volume 90–590.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "willekeurig rad",
+            "cells": {
+              "volume": 90,
+              "cpc": 0,
+              "difficulty": 33,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              110,
+              110,
+              110,
+              110,
+              110,
+              90,
+              90,
+              90,
+              90,
+              90,
+              90,
+              90
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "rad van namen",
+            "cells": {
+              "volume": 590,
+              "cpc": 0,
+              "difficulty": 24,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              590,
+              590,
+              590
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "engelse uitdrukkingen",
+            "cells": {
+              "volume": 110,
+              "cpc": 0,
+              "difficulty": 13,
+              "competition": 0,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [
+              170,
+              140,
+              140,
+              140,
+              140,
+              140,
+              110,
+              110,
+              110,
+              110,
+              110,
+              110
+            ],
+            "dataFound": true
+          },
+          {
+            "keyword": "engelse grammatica quiz",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "1 keyword(s) returned no data."
+        ],
+        "sparklineMonths": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11",
+          "2026-12"
+        ]
+      }
+    },
+    {
+      "source": "fi",
+      "keywords": [
+        "nimipyörä",
+        "satunnainen pyörä",
+        "englannin kielioppi quiz",
+        "englannin idiomit"
+      ],
+      "result": {
+        "error_code": "UNAVAILABLE"
+      }
+    },
+    {
+      "source": "ru",
+      "keywords": [
+        "колесо имён",
+        "колесо случайного выбора",
+        "тест по английской грамматике",
+        "английские идиомы"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 4 keyword(s)",
+        "subtitle": "RU",
+        "summary": "4 keyword(s), 2 with data (RU). Volume 20–50.",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "английские идиомы",
+            "cells": {
+              "volume": 20,
+              "cpc": 0.02,
+              "difficulty": 17,
+              "competition": 0.01,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [],
+            "dataFound": true
+          },
+          {
+            "keyword": "тест по английской грамматике",
+            "cells": {
+              "volume": 50,
+              "cpc": 0,
+              "difficulty": 12,
+              "competition": 0.22,
+              "intents": [
+                "I"
+              ]
+            },
+            "sparkline": [],
+            "dataFound": true
+          },
+          {
+            "keyword": "колесо случайного выбора",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "колесо имён",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "2 keyword(s) returned no data."
+        ]
+      }
+    },
+    {
+      "source": "ph",
+      "keywords": [
+        "random name picker",
+        "english grammar quiz",
+        "english idioms",
+        "bunutan ng pangalan"
+      ],
+      "result": {
+        "error_code": "UNAVAILABLE"
+      }
+    },
+    {
+      "source": "tw",
+      "keywords": [
+        "隨機抽籤轉盤",
+        "名字轉盤",
+        "英文文法測驗",
+        "英文慣用語"
+      ],
+      "result": {
+        "archetype": "keyword-table",
+        "title": "Keyword metrics — 4 keyword(s)",
+        "subtitle": "TW",
+        "summary": "4 keyword(s), 0 with data (TW).",
+        "columns": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "format": "integer"
+          },
+          {
+            "key": "cpc",
+            "label": "CPC",
+            "format": "currency"
+          },
+          {
+            "key": "difficulty",
+            "label": "Difficulty",
+            "format": "integer"
+          },
+          {
+            "key": "competition",
+            "label": "Competition",
+            "format": "decimal"
+          },
+          {
+            "key": "intents",
+            "label": "Intent",
+            "format": "intents"
+          }
+        ],
+        "rows": [
+          {
+            "keyword": "隨機抽籤轉盤",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "英文文法測驗",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "英文慣用語",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          },
+          {
+            "keyword": "名字轉盤",
+            "cells": {
+              "volume": null,
+              "cpc": null,
+              "difficulty": null,
+              "competition": null,
+              "intents": null
+            },
+            "sparkline": [],
+            "dataFound": false
+          }
+        ],
+        "notes": [
+          "4 keyword(s) returned no data."
+        ]
+      }
+    }
+  ]
+}

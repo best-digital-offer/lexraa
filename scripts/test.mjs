@@ -405,3 +405,43 @@ for(const l of Object.keys(locales)){
 }
 assert.equal(usagePages,51);assert.equal(usageExamples,306);assert.equal(usageExercises,102);
 console.log('PASS: '+usagePages+' usage lessons, '+usageExamples+' localized example blocks, '+usageExercises+' practice prompts, answer disclosures, locale alternates and reciprocal links.');
+
+// All new educational games and idiom reference pages are locally authored and discoverable.
+import {gameSlugs,idiomGuideSlug,gameAliases} from '../content/games.mjs';
+import {gameCopy} from '../content/game-local.mjs';
+import {gameLevels,idioms,idiomMeanings,idiomQuestions} from '../content/game-questions.mjs';
+let gamePageCount=0;
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'':'/'+l,lpath=prefix+'/';
+ const htmlAt=s=>readFileSync(path.join(root,lpath,s,'index.html'),'utf8');
+ const searchData=JSON.parse(htmlAt('search').match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ const routes=[...gameSlugs.map(s=>'tools/'+s),'guides/'+idiomGuideSlug];
+ for(const [i,route] of routes.entries()){
+   const html=htmlAt(route),url=lpath+route+'/';
+   assert(html.includes('href="https://lexraa.com'+url+'"'));
+   assert(html.includes('hreflang="x-default" href="https://lexraa.com/'+route+'/"'));
+   assert(htmlAt('').includes('href="'+url+'"'));
+   assert(htmlAt('tools').includes('href="'+url+'"'));
+   for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'':'/'+alt)+'/'+route+'/"'));
+   const item=searchData.entries.find(e=>e.path===url);assert(item);
+   for(const a of gameAliases[l][i])assert(item.aliases.includes(a));
+   if(i<3){
+     const data=JSON.parse(html.match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]).game;
+     assert.equal(data.copy.spin,gameCopy[l].spin);
+     assert(html.includes('/assets/games.'));
+     if(i===1||i===2){
+        assert.equal(data.levels.length,i===1?5:1);
+        for(const level of data.levels){assert(level.questions.length>=8);assert(level.questions.every(q=>q.note&&q.options[q.correct]&&new Set(q.options).size===q.options.length))}
+     }
+   }else{
+     for(const meaning of idiomMeanings[l])assert(html.includes(meaning.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')));
+     assert(htmlAt('guides').includes('href="'+url+'"'));
+   }
+   assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://lexraa.com'+url+'</loc>'));
+   gamePageCount++;
+ }
+ assert.equal(gameLevels(l).length,5);
+ assert.equal(idiomQuestions(l).length,8);
+}
+assert.equal(gamePageCount,68);
+console.log('PASS: 68 game and idiom pages; locale-specific UI, feedback, search aliases, sitemap, cross-links and hreflang.');
