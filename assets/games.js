@@ -27,12 +27,12 @@
      if(!entries.length){ctx.beginPath();ctx.arc(cx,cy,r,0,tau);ctx.fillStyle='#dfeae3';ctx.fill();return}
      let start=angle;
      entries.forEach((e,i)=>{const sweep=e.weight/total*tau;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,start+sweep);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
-       if(entries.length<=50&&sweep>.065){ctx.save();ctx.translate(cx,cy);ctx.rotate(start+sweep/2);ctx.direction='inherit';ctx.font='600 '+Math.max(12,Math.min(23,Math.floor(sweep*83)))+'px system-ui';ctx.fillStyle=['#dca13a','#ec9b58'].includes(colors[i%colors.length])?'#102c30':'#fff';ctx.textAlign='right';ctx.textBaseline='middle';const label=e.name.length>25?e.name.slice(0,23)+'…':e.name;ctx.fillText(label,r-20,0,r-80);ctx.restore()}start+=sweep;
+       if(!$('#wheel-mystery').checked&&entries.length<=50&&sweep>.065){ctx.save();ctx.translate(cx,cy);ctx.rotate(start+sweep/2);ctx.direction='inherit';ctx.font='600 '+Math.max(12,Math.min(23,Math.floor(sweep*83)))+'px system-ui';ctx.fillStyle=['#dca13a','#ec9b58'].includes(colors[i%colors.length])?'#102c30':'#fff';ctx.textAlign='right';ctx.textBaseline='middle';const label=e.name.length>25?e.name.slice(0,23)+'…':e.name;ctx.fillText(label,r-20,0,r-80);ctx.restore()}start+=sweep;
      });
      ctx.beginPath();ctx.arc(cx,cy,43,0,tau);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=7;ctx.strokeStyle='#102c30';ctx.stroke();
    };
    function refresh(){const parsed=parse();entries=parsed.slice(0,100);total=sum(entries);const valid=parsed.length>=2&&parsed.length<=100;spin.disabled=spinning||!valid||!ctx;$('#wheel-warning').hidden=valid;$('#wheel-count').textContent=parsed.length+' / 100';draw()}
-   function lock(yes){spinning=yes;$('#wheel-remove').disabled=yes;root.querySelectorAll('[data-wheel-lock]').forEach(x=>x.disabled=yes);spin.disabled=yes; if(!yes)refresh()}
+   function lock(yes){spinning=yes;$('#wheel-remove').disabled=yes;$('#wheel-mystery').disabled=yes;root.querySelectorAll('[data-wheel-lock]').forEach(x=>x.disabled=yes);spin.disabled=yes; if(!yes)refresh()}
    function setRows(rows){box.value=rows.join('\n');refresh()}
    function removeSelected(){if(!winner)return;const lines=box.value.split(/\r?\n/);lines.splice(winner.row,1);box.value=lines.join('\n');winner=null;refresh()}
    function renderHistory(){history.replaceChildren(...historyItems.map(n=>make('li',n)))}
@@ -46,8 +46,8 @@
      function frame(now){const t=Math.min(1,Math.max(0,(now-begin)/duration));angle=from+(target-from)*(1-(1-t)**4);draw();if(t<1)requestAnimationFrame(frame);else finish(selected,target)}
      requestAnimationFrame(frame);
    }
-   box.addEventListener('input',()=>{result.hidden=true;winner=null;refresh()});$('#wheel-colors').addEventListener('change',draw);
-   $('#wheel-presets').addEventListener('change',e=>{const lists={names:['Alex','Sam','Mia','Noah','Asha','Ravi'],yesno:c.yesno,numbers:Array.from({length:20},(_,i)=>String(i+1))};if(lists[e.target.value]){result.hidden=true;setRows(lists[e.target.value])}e.target.value=''});
+   box.addEventListener('input',()=>{result.hidden=true;winner=null;refresh()});$('#wheel-colors').addEventListener('change',draw);$('#wheel-mystery').addEventListener('change',draw);
+   $('#wheel-presets').addEventListener('change',e=>{const lists={names:['Alex','Sam','Mia','Noah','Asha','Ravi'],yesno:c.yesno,numbers:Array.from({length:20},(_,i)=>String(i+1)),letters:[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],days:Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,11,28+i)))),idioms:game.idioms};if(lists[e.target.value]){result.hidden=true;setRows(lists[e.target.value])}e.target.value=''});
    $('#wheel-shuffle').onclick=()=>{result.hidden=true;setRows(shuffle(parse().map(x=>x.line)))};
    $('#wheel-sort').onclick=()=>{result.hidden=true;setRows(parse().map(x=>x.line).sort((a,b)=>a.localeCompare(b,document.documentElement.lang)))};
    $('#wheel-clear').onclick=()=>{result.hidden=true;setRows([]);box.focus()};

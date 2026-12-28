@@ -36,7 +36,7 @@ SE Ranking checked 78 keyword requests across 17 country databases; 30 returned 
 | ru | тест по английской грамматике | 50 | 12 |
 
 ## Implemented
-- /tools/picker-wheel/: weighted choices, unbiased random sampling, classroom presets, removal, history, keyboard-accessible controls, reduced motion and tab-only data. No gambling or prize claims. Original uploaded wheel redesigned to use Lexraa styling; no audio.
+- /tools/picker-wheel/: weighted choices, unbiased random sampling, classroom presets including letters, weekdays and idioms, a central spin control, mystery mode, removal, history, keyboard-accessible controls, reduced motion and tab-only data. No gambling or prize claims. Original uploaded wheel redesigned to use Lexraa styling; no audio.
 - /tools/grammar-fireworks/: five suggested learning levels, 25 selected/adapted supplied questions plus existing localized practice questions, 8-question shuffled rounds, localized immediate explanations and missed-answer retries. Ages are guidance only; no ages or names collected.
 - /tools/english-idioms-quiz/ and /guides/english-idioms-with-meanings/: eight expressions, original contexts, local explanations and comprehension quiz.
 - All 17 locales, reciprocal discovery links, localized title/description, canonical/hreflang/sitemap, client assets only on game pages, local search aliases; preview remains noindex until domain connection.

@@ -24,3 +24,23 @@ export const gameCopy=Object.fromEntries(Object.entries(rows).map(([l,s])=>{
  const a=s.split("|");if(a.length!==keys.length)throw Error("Game locale "+l+" "+a.length);
  const c=Object.fromEntries(keys.map((k,i)=>[k,a[i]]));c.levels=c.levels.split(";");c.yesno=c.yesno.split(" / ");return [l,c];
 }));
+const extras={
+en:['Mystery wheel','Letters A–Z','Days of the week','Remove this choice'],
+fr:['Roue mystère','Lettres A–Z','Jours de la semaine','Retirer ce choix'],
+de:['Geheimes Rad','Buchstaben A–Z','Wochentage','Diese Auswahl entfernen'],
+es:['Ruleta misteriosa','Letras A–Z','Días de la semana','Eliminar esta opción'],
+pt:['Roleta misteriosa','Letras A–Z','Dias da semana','Remover esta opção'],
+nl:['Mysterieus rad','Letters A–Z','Dagen van de week','Deze keuze verwijderen'],
+it:['Ruota misteriosa','Lettere A–Z','Giorni della settimana','Rimuovi questa opzione'],
+hi:['रहस्यमय पहिया','अक्षर A–Z','सप्ताह के दिन','यह विकल्प हटाएँ'],
+id:['Roda misteri','Huruf A–Z','Hari dalam seminggu','Hapus pilihan ini'],
+tr:['Gizemli çark','Harfler A–Z','Haftanın günleri','Bu seçeneği kaldır'],
+ar:['عجلة غامضة','الحروف A–Z','أيام الأسبوع','أزل هذا الخيار'],
+ja:['ミステリールーレット','アルファベット A–Z','曜日','この項目を削除'],
+zh:['神秘转盘','字母 A–Z','星期','移除此选项'],
+ru:['Колесо-сюрприз','Буквы A–Z','Дни недели','Удалить этот вариант'],
+ko:['미스터리 룰렛','알파벳 A–Z','요일','이 항목 제거'],
+fi:['Yllätyspyörä','Kirjaimet A–Z','Viikonpäivät','Poista tämä vaihtoehto'],
+fil:['Mystery wheel','Mga titik A–Z','Mga araw ng linggo','Alisin ang pagpipiliang ito']
+};
+for(const [l,[mystery,letters,days,drop]] of Object.entries(extras))Object.assign(gameCopy[l],{mystery,letters,days,drop});

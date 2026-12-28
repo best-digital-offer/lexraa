@@ -216,6 +216,7 @@ for(const l of Object.keys(gameAliases)){
  assert.equal(m['#wheel-winner'].textContent,'Alpha');assert.equal(m['#wheel-history'].children.length,1);
  m['#wheel-drop'].onclick();assert.equal(m['#wheel-items'].value,'Beta');assert(m['#wheel-spin'].disabled);
  m['#wheel-presets'].handlers.change({target:{value:'yesno'}});assert(m['#wheel-items'].value.includes(gameCopy[l].yesno[0]));m['#wheel-remove'].checked=true;m['#wheel-spin'].onclick();assert.equal(m['#wheel-items'].value.split('\n').length,1);m['#wheel-wipe'].onclick();assert.equal(m['#wheel-history'].children.length,0);
+ m['#wheel-presets'].handlers.change({target:{value:'letters'}});assert.equal(m['#wheel-items'].value.split('\n').length,26);m['#wheel-presets'].handlers.change({target:{value:'days'}});assert.equal(m['#wheel-items'].value.split('\n').length,7);m['#wheel-presets'].handlers.change({target:{value:'idioms'}});assert.equal(m['#wheel-items'].value.split('\n').length,8);m['#wheel-mystery'].checked=true;m['#wheel-mystery'].handlers.change();
  for(const slug of ['grammar-fireworks','english-idioms-quiz']){
   const c=simulateGame(slug,l),n=c.nodes;c.levels[0].onclick();
   const questions=c.data.game.levels[0].questions;
