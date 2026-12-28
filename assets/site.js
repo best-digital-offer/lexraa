@@ -147,3 +147,41 @@ if(data.tool==="reverse-dictionary"){
  };
  input.addEventListener("input",render);q("#clear").addEventListener("click",()=>{input.value="";render();input.focus();});render();
 }
+
+// Topic quizzes: the retry round contains only the answers missed in that round.
+if(data.tool==="topic-practice"){
+ const c=data.practice,all=data.questions;
+ const panel=q("#practice-interactive"),status=q("#practice-status"),scoreLabel=q("#practice-score"),progress=q("#practice-progress"),question=q("#practice-question"),instruction=q("#practice-instruction"),options=q("#practice-options"),feedback=q("#practice-feedback"),next=q("#practice-next"),missedButton=q("#practice-missed"),restart=q("#practice-restart");
+ let round=[...all],index=0,score=0,missed=[],answered=false;
+ function render(focus=false){
+  const finished=index===round.length;
+  answered=false;
+  status.textContent=finished?c.score:c.question+" "+(index+1)+" / "+round.length;
+  scoreLabel.textContent=c.correctCount+": "+score+" / "+round.length;
+  progress.max=round.length;progress.value=index;
+  question.textContent=finished?c.score+": "+score+" / "+round.length:round[index].sentence;
+  question.lang=finished?locale:"en";question.dir=finished?"auto":"ltr";
+  instruction.hidden=finished;options.innerHTML="";feedback.textContent="";
+  next.hidden=finished;next.disabled=true;missedButton.hidden=!finished||missed.length===0;restart.hidden=!finished;
+  if(!finished){
+   const item=round[index];
+   options.innerHTML=item.options.map((word,i)=>'<button class="choice" type="button" data-choice="'+i+'">'+esc(word)+'</button>').join("");
+   const buttons=qa("#practice-options .choice");
+   buttons.forEach(btn=>btn.addEventListener("click",()=>{
+    if(answered)return;
+    answered=true;const chosen=Number(btn.dataset.choice),correct=chosen===item.correct;
+    if(correct)score++;else missed.push(item);
+    buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add("correct");else if(i===chosen)b.classList.add("wrong");});
+    scoreLabel.textContent=c.correctCount+": "+score+" / "+round.length;progress.value=index+1;
+    feedback.innerHTML='<p><strong>'+esc(correct?ui.correct:c.wrong)+'</strong></p><p lang="en" dir="ltr" class="practice-static-answer">'+esc(item.answer)+'</p><p>'+esc(item.note)+'</p>';
+    next.disabled=false;next.focus();
+   }));
+  }
+  if(focus)question.focus();
+ }
+ function start(items){round=[...items];index=0;score=0;missed=[];render(true);}
+ next.addEventListener("click",()=>{if(answered&&index<round.length){index++;render(true);}});
+ missedButton.addEventListener("click",()=>{if(index===round.length&&missed.length)start(missed);});
+ restart.addEventListener("click",()=>start(all));
+ panel.hidden=false;render();
+}

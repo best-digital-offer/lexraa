@@ -321,3 +321,36 @@ for(const l of Object.keys(locales)){
 }
 assert.equal(wordPages,102);assert.equal(expressionPages,51);
 console.log('PASS: 102 enriched word pages and 51 expression guides; full examples, local meanings, references, alternates and reciprocal word/guide links.');
+
+import {practiceCopy} from '../content/practice-local.mjs';
+import {guides as allGuides,localGuides as allLocalGuides} from '../content/guides.mjs';
+let practicePages=0,practiceQuestions=0;
+for(const [l,c] of Object.entries(practiceCopy)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const pages=['','tools/','guides/','tools/grammar-practice/'].map(slug=>readFileSync(path.join(root,prefix,slug,'index.html'),'utf8'));
+ const sitemap=readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8');
+ const searchData=JSON.parse(readFileSync(path.join(root,prefix,'search/index.html'),'utf8').match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const t of c.topics){
+  const url=prefix+'tools/'+t.slug+'/', html=readFileSync(path.join(root,url,'index.html'),'utf8');
+  assert(t.questions.length===5);assert(pages.every(p=>p.includes('href="'+url+'"')),l+' hub links '+url);
+  for(const q of t.questions){
+   assert(q.options[q.correct]);assert.equal(q.sentence.replace('___',q.options[q.correct]),q.answer);
+   for(const v of [q.sentence,q.answer,q.note])assert(html.includes(htmlEsc(v)),l+' missing '+v);
+   practiceQuestions++;
+  }
+  assert(html.includes('class="practice-review"')&&html.includes('<noscript>'));
+  assert(html.includes(t.source[1]));
+  assert(sitemap.includes('<loc>https://lexraa.com'+url+'</loc>'));
+  assert(searchData.entries.some(e=>e.path===url&&e.aliases.length>=2));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'tools/'+t.slug+'/"'));
+  const gs=l==='en'?allGuides:allLocalGuides[l];
+  for(const g of gs.filter(g=>t.guides.includes(g.slug))){
+   const guidePath=prefix+'guides/'+g.slug+'/';
+   assert(html.includes('href="'+guidePath+'"'));
+   assert(readFileSync(path.join(root,guidePath,'index.html'),'utf8').includes('href="'+url+'"'),l+' missing reciprocal '+guidePath);
+  }
+  practicePages++;
+ }
+}
+assert.equal(practicePages,68);assert.equal(practiceQuestions,340);
+console.log('PASS: '+practicePages+' topic pages, '+practiceQuestions+' localized explanations, static answer review, hreflang, sitemap, search and reciprocal links.');

@@ -4,12 +4,12 @@ function run(slug,lang='en'){
  const html=fs.readFileSync('dist/'+(lang==='en'?'':lang+'/')+'tools/'+slug+'/index.html','utf8');
  const data=JSON.parse(html.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
  const el=()=>({value:'',textContent:'',innerHTML:'',hidden:false,dataset:{},disabled:false,handlers:{},addEventListener(k,fn){this.handlers[k]=fn;},focus(){},setAttribute(){},classList:{add(){},toggle(){},contains(){return false}}});
- const map={};for(const k of ['tool-input','tool-output','tool-results','clear','copy','count-words','count-chars','count-lines','count-time','quiz-term','quiz-status','quiz-choices','quiz-feedback','quiz-next','emoji-empty','page-data','english-spacing','punct-check','punct-results','grammar-status','grammar-sentence','grammar-choices','grammar-feedback','grammar-next'])map['#'+k]=el();
+ const map={};for(const k of ['tool-input','tool-output','tool-results','clear','copy','count-words','count-chars','count-lines','count-time','quiz-term','quiz-status','quiz-choices','quiz-feedback','quiz-next','emoji-empty','page-data','english-spacing','punct-check','punct-results','grammar-status','grammar-sentence','grammar-choices','grammar-feedback','grammar-next','practice-interactive','practice-status','practice-score','practice-progress','practice-question','practice-instruction','practice-options','practice-feedback','practice-next','practice-missed','practice-restart'])map['#'+k]=el();
  map['#page-data'].textContent=JSON.stringify(data);
  const mode=['upper','lower','title','sentence','clean'].map(k=>({...el(),dataset:{mode:k}}));
  const emojis=[{...el(),dataset:{emoji:'🤔 Thinking'}},{...el(),dataset:{emoji:'❤️ Love'}}];
  let choices=[];
- const ctx={Intl, URLSearchParams,console,location:{search:''},document:{documentElement:{lang},querySelector(s){return map[s]||null;},querySelectorAll(s){if(s==='[data-mode]')return mode;if(s==='.emoji-cell')return emojis;if(s==='.emoji-cell:not([hidden])')return emojis.filter(x=>!x.hidden);if(s==='.choice'||s==='#grammar-choices .choice'){choices=Array.from(map[s==='.choice'?'#quiz-choices':'#grammar-choices'].innerHTML.matchAll(/data-choice="(\d+)"/g),m=>({...el(),dataset:{choice:m[1]}}));return choices}return [];}}};
+ const ctx={Intl, URLSearchParams,console,location:{search:''},document:{documentElement:{lang},querySelector(s){return map[s]||null;},querySelectorAll(s){if(s==='[data-mode]')return mode;if(s==='.emoji-cell')return emojis;if(s==='.emoji-cell:not([hidden])')return emojis.filter(x=>!x.hidden);if(s==='.choice'||s==='#grammar-choices .choice'||s==='#practice-options .choice'){choices=Array.from(map[s==='.choice'?'#quiz-choices':s==='#practice-options .choice'?'#practice-options':'#grammar-choices'].innerHTML.matchAll(/data-choice="(\d+)"/g),m=>({...el(),dataset:{choice:m[1]}}));return choices}return [];}}};
  vm.runInNewContext(js,ctx);
  const input=v=>{map['#tool-input'].value=v;map['#tool-input'].handlers.input?.({target:map['#tool-input']});};
  return {map,mode,emojis,input,get choices(){return choices}};
@@ -137,3 +137,43 @@ for(const [l,topics] of Object.entries(expressionAliases))for(const [slug,querie
  assert(hits.startsWith('<li><a href="'+href+'">'),l+' expression query '+query+' expected '+href+' first, got '+hits.slice(0,150));wordExpressionQueries++;
 }
 console.log('PASS: '+wordExpressionQueries+' local and English word-choice search forms return their intended first internal-search result.');
+
+import {practiceCopy} from '../content/practice-local.mjs';
+let quizzes=0,practiceSearchQueries=0;
+for(const [l,c] of Object.entries(practiceCopy)){
+ for(const [i,t] of c.topics.entries()){
+  const client=run(t.slug,l),m=client.map;
+  const next=m['#practice-next'],retry=m['#practice-missed'],restart=m['#practice-restart'];
+  assert.equal(m['#practice-interactive'].hidden,false);
+  assert(next.disabled);assert.equal(m['#practice-question'].textContent,t.questions[0].sentence);
+  const first=t.questions[0];client.choices[(first.correct+1)%first.options.length].handlers.click();
+  assert(m['#practice-feedback'].innerHTML.includes(c.wrong));
+  assert(!next.disabled);
+  // Attempting another answer after submitting must not raise the score.
+  client.choices[first.correct].handlers.click();
+  assert(m['#practice-score'].textContent.endsWith('0 / 5'));
+  next.handlers.click();
+  for(const item of t.questions.slice(1)){
+   assert.equal(m['#practice-question'].textContent,item.sentence);assert(next.disabled);
+   client.choices[item.correct].handlers.click();
+   assert(m['#practice-feedback'].innerHTML.includes(item.note.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));
+   next.handlers.click();
+  }
+  assert(m['#practice-question'].textContent.endsWith('4 / 5'));assert.equal(m['#practice-progress'].value,5);
+  assert(next.hidden&&!retry.hidden&&!restart.hidden);
+  retry.handlers.click();assert.equal(m['#practice-question'].textContent,first.sentence);assert.equal(m['#practice-progress'].max,1);
+  client.choices[first.correct].handlers.click();next.handlers.click();
+  assert(m['#practice-question'].textContent.endsWith('1 / 1'));assert(retry.hidden);
+  restart.handlers.click();assert.equal(m['#practice-question'].textContent,first.sentence);assert.equal(m['#practice-progress'].max,5);
+  quizzes++;
+  const path=(l==='en'?'/':'/'+l+'/')+'tools/'+t.slug+'/';
+  for(const a of [...c.aliases[i+1],practiceCopy.en.topics[i].title]){
+   const hits=runReference(l,a,'search');assert(hits.startsWith('<li><a href="'+path+'">'),l+' '+a+' first '+hits.slice(0,160));practiceSearchQueries++;
+  }
+ }
+ for(const a of c.aliases[0]){
+  const path=(l==='en'?'/':'/'+l+'/')+'tools/grammar-practice/';
+  const hits=runReference(l,a,'search');assert(hits.startsWith('<li><a href="'+path+'">'),l+' '+a+' first '+hits.slice(0,160));practiceSearchQueries++;
+ }
+}
+console.log('PASS: '+quizzes+' topic quizzes with wrong answer, score, missed-only retry and restart; '+practiceSearchQueries+' localized practice search forms.');

@@ -1,0 +1,619 @@
+{
+  "date": "2026-12-28",
+  "provider": "SE Ranking exact keyword metrics",
+  "countryDatabases": 17,
+  "queries": 70,
+  "metricsReturned": 34,
+  "note": "Missing provider data is represented by null, not zero. Estimates are country-specific and not measured Lexraa traffic.",
+  "results": [
+    {
+      "source": "us",
+      "queries": [
+        "english grammar quiz",
+        "articles a an the exercises",
+        "english prepositions quiz",
+        "confusing words quiz",
+        "phrasal verbs quiz"
+      ],
+      "rows": [
+        {
+          "keyword": "articles a an the exercises",
+          "volume": 110,
+          "difficulty": 38,
+          "dataFound": true
+        },
+        {
+          "keyword": "english grammar quiz",
+          "volume": 320,
+          "difficulty": 32,
+          "dataFound": true
+        },
+        {
+          "keyword": "phrasal verbs quiz",
+          "volume": 30,
+          "difficulty": 12,
+          "dataFound": true
+        },
+        {
+          "keyword": "english prepositions quiz",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "confusing words quiz",
+          "volume": 10,
+          "difficulty": 12,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "fr",
+      "queries": [
+        "quiz anglais grammaire",
+        "exercices articles anglais",
+        "exercices prépositions anglais",
+        "quiz phrasal verbs"
+      ],
+      "rows": [
+        {
+          "keyword": "quiz phrasal verbs",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "quiz anglais grammaire",
+          "volume": 20,
+          "difficulty": 15,
+          "dataFound": true
+        },
+        {
+          "keyword": "exercices prépositions anglais",
+          "volume": 140,
+          "difficulty": 7,
+          "dataFound": true
+        },
+        {
+          "keyword": "exercices articles anglais",
+          "volume": 70,
+          "difficulty": 14,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "de",
+      "queries": [
+        "englisch grammatik übungen",
+        "englisch artikel übungen",
+        "englisch präpositionen übungen",
+        "phrasal verbs übungen"
+      ],
+      "rows": [
+        {
+          "keyword": "englisch grammatik übungen",
+          "volume": 20,
+          "difficulty": 35,
+          "dataFound": true
+        },
+        {
+          "keyword": "englisch präpositionen übungen",
+          "volume": 390,
+          "difficulty": 12,
+          "dataFound": true
+        },
+        {
+          "keyword": "phrasal verbs übungen",
+          "volume": 40,
+          "difficulty": 11,
+          "dataFound": true
+        },
+        {
+          "keyword": "englisch artikel übungen",
+          "volume": 30,
+          "difficulty": 7,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "es",
+      "queries": [
+        "ejercicios de gramática inglesa",
+        "ejercicios artículos en inglés",
+        "ejercicios preposiciones inglés",
+        "ejercicios phrasal verbs"
+      ],
+      "rows": [
+        {
+          "keyword": "ejercicios phrasal verbs",
+          "volume": 170,
+          "difficulty": 14,
+          "dataFound": true
+        },
+        {
+          "keyword": "ejercicios preposiciones inglés",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "ejercicios de gramática inglesa",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "ejercicios artículos en inglés",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "br",
+      "queries": [
+        "exercícios de gramática inglesa",
+        "exercícios artigos em inglês",
+        "exercícios preposições em inglês",
+        "exercícios phrasal verbs"
+      ],
+      "rows": [
+        {
+          "keyword": "exercícios preposições em inglês",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "exercícios phrasal verbs",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "exercícios de gramática inglesa",
+          "volume": 10,
+          "difficulty": 9,
+          "dataFound": true
+        },
+        {
+          "keyword": "exercícios artigos em inglês",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "nl",
+      "queries": [
+        "engels grammatica oefenen",
+        "engelse lidwoorden oefenen",
+        "engelse voorzetsels oefenen",
+        "phrasal verbs oefenen"
+      ],
+      "rows": [
+        {
+          "keyword": "engels grammatica oefenen",
+          "volume": 480,
+          "difficulty": 13,
+          "dataFound": true
+        },
+        {
+          "keyword": "phrasal verbs oefenen",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "engelse voorzetsels oefenen",
+          "volume": 10,
+          "difficulty": 6,
+          "dataFound": true
+        },
+        {
+          "keyword": "engelse lidwoorden oefenen",
+          "volume": 10,
+          "difficulty": 5,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "it",
+      "queries": [
+        "esercizi grammatica inglese",
+        "esercizi articoli inglese",
+        "esercizi preposizioni inglese",
+        "esercizi phrasal verbs"
+      ],
+      "rows": [
+        {
+          "keyword": "esercizi grammatica inglese",
+          "volume": 10,
+          "difficulty": 7,
+          "dataFound": true
+        },
+        {
+          "keyword": "esercizi phrasal verbs",
+          "volume": 260,
+          "difficulty": 6,
+          "dataFound": true
+        },
+        {
+          "keyword": "esercizi preposizioni inglese",
+          "volume": 260,
+          "difficulty": 7,
+          "dataFound": true
+        },
+        {
+          "keyword": "esercizi articoli inglese",
+          "volume": 260,
+          "difficulty": 6,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "in",
+      "queries": [
+        "english grammar quiz",
+        "articles exercises in english",
+        "preposition quiz",
+        "english vocabulary quiz",
+        "फ्रेजल वर्ब अभ्यास"
+      ],
+      "rows": [
+        {
+          "keyword": "preposition quiz",
+          "volume": 30,
+          "difficulty": 22,
+          "dataFound": true
+        },
+        {
+          "keyword": "english vocabulary quiz",
+          "volume": 390,
+          "difficulty": 54,
+          "dataFound": true
+        },
+        {
+          "keyword": "english grammar quiz",
+          "volume": 480,
+          "difficulty": 49,
+          "dataFound": true
+        },
+        {
+          "keyword": "फ्रेजल वर्ब अभ्यास",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "articles exercises in english",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "id",
+      "queries": [
+        "latihan grammar bahasa inggris",
+        "latihan article bahasa inggris",
+        "latihan preposition bahasa inggris",
+        "latihan phrasal verb"
+      ],
+      "rows": [
+        {
+          "keyword": "latihan grammar bahasa inggris",
+          "volume": 110,
+          "difficulty": 9,
+          "dataFound": true
+        },
+        {
+          "keyword": "latihan preposition bahasa inggris",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "latihan phrasal verb",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "latihan article bahasa inggris",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "tr",
+      "queries": [
+        "ingilizce gramer testi",
+        "ingilizce article test",
+        "ingilizce edatlar test",
+        "phrasal verbs test"
+      ],
+      "rows": [
+        {
+          "keyword": "phrasal verbs test",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "ingilizce gramer testi",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "ingilizce edatlar test",
+          "volume": 10,
+          "difficulty": 14,
+          "dataFound": true
+        },
+        {
+          "keyword": "ingilizce article test",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "sa",
+      "queries": [
+        "اختبار قواعد اللغة الانجليزية",
+        "تمارين أدوات التعريف والنكرة بالإنجليزية",
+        "تمارين حروف الجر بالانجليزي",
+        "اختبار الأفعال المركبة بالإنجليزية"
+      ],
+      "rows": [
+        {
+          "keyword": "تمارين حروف الجر بالانجليزي",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "تمارين أدوات التعريف والنكرة بالإنجليزية",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "اختبار قواعد اللغة الانجليزية",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "اختبار الأفعال المركبة بالإنجليزية",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "jp",
+      "queries": [
+        "英文法 クイズ",
+        "英語 冠詞 練習問題",
+        "英語 前置詞 練習問題",
+        "句動詞 クイズ"
+      ],
+      "rows": [
+        {
+          "keyword": "英語 前置詞 練習問題",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "英語 冠詞 練習問題",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "英文法 クイズ",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "句動詞 クイズ",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "cn",
+      "queries": [
+        "英语语法练习",
+        "英语冠词练习",
+        "英语介词练习",
+        "英语短语动词练习"
+      ],
+      "rows": [
+        {
+          "keyword": "英语语法练习",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "英语短语动词练习",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "英语冠词练习",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "英语介词练习",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "ru",
+      "queries": [
+        "тест по английской грамматике",
+        "упражнения на артикли английский",
+        "упражнения на предлоги в английском",
+        "фразовые глаголы тест"
+      ],
+      "rows": [
+        {
+          "keyword": "фразовые глаголы тест",
+          "volume": 20,
+          "difficulty": 7,
+          "dataFound": true
+        },
+        {
+          "keyword": "упражнения на предлоги в английском",
+          "volume": 90,
+          "difficulty": 6,
+          "dataFound": true
+        },
+        {
+          "keyword": "упражнения на артикли английский",
+          "volume": 20,
+          "difficulty": 5,
+          "dataFound": true
+        },
+        {
+          "keyword": "тест по английской грамматике",
+          "volume": 50,
+          "difficulty": 12,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "kr",
+      "queries": [
+        "영어 문법 퀴즈",
+        "영어 관사 문제",
+        "영어 전치사 문제",
+        "구동사 퀴즈"
+      ],
+      "rows": [
+        {
+          "keyword": "영어 전치사 문제",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "영어 문법 퀴즈",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "영어 관사 문제",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "구동사 퀴즈",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        }
+      ]
+    },
+    {
+      "source": "fi",
+      "queries": [
+        "englannin kielioppiharjoitukset",
+        "englannin artikkelit harjoituksia",
+        "englannin prepositiot harjoituksia",
+        "phrasal verbs harjoitukset"
+      ],
+      "rows": [
+        {
+          "keyword": "phrasal verbs harjoitukset",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "englannin prepositiot harjoituksia",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "englannin kielioppiharjoitukset",
+          "volume": null,
+          "difficulty": null,
+          "dataFound": false
+        },
+        {
+          "keyword": "englannin artikkelit harjoituksia",
+          "volume": 10,
+          "difficulty": 9,
+          "dataFound": true
+        }
+      ]
+    },
+    {
+      "source": "ph",
+      "queries": [
+        "english grammar quiz",
+        "articles grammar exercises",
+        "preposition quiz",
+        "phrasal verbs quiz"
+      ],
+      "rows": [
+        {
+          "keyword": "english grammar quiz",
+          "volume": 260,
+          "difficulty": 11,
+          "dataFound": true
+        },
+        {
+          "keyword": "preposition quiz",
+          "volume": 320,
+          "difficulty": 10,
+          "dataFound": true
+        },
+        {
+          "keyword": "phrasal verbs quiz",
+          "volume": 10,
+          "difficulty": 15,
+          "dataFound": true
+        },
+        {
+          "keyword": "articles grammar exercises",
+          "volume": 20,
+          "difficulty": 50,
+          "dataFound": true
+        }
+      ]
+    }
+  ]
+}
