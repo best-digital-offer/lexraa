@@ -113,3 +113,13 @@ for(const [l,topics] of Object.entries(comparisonAliases))for(const [slug,querie
  comparisonQueries++;
 }
 console.log('PASS: '+comparisonQueries+' researched and English comparison-query forms return the intended first site-search result.');
+
+import {conversationAliases} from '../content/conversation-guides.mjs';
+let conversationQueries=0;
+for(const [l,topics] of Object.entries(conversationAliases))for(const [slug,queries] of Object.entries(topics))for(const query of queries){
+ const href=(l==='en'?'/':'/'+l+'/')+'guides/'+slug+'/';
+ const hits=runReference(l,query,'search');
+ assert(hits.startsWith('<li><a href="'+href+'">'),l+' conversation query '+query+' expected '+href+' first, got '+hits.slice(0,150));
+ conversationQueries++;
+}
+console.log('PASS: '+conversationQueries+' conversation keyword forms return their intended first internal-search result.');

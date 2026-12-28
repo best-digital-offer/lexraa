@@ -1,0 +1,636 @@
+{
+  "retrieved": "2026-12-28",
+  "provider": "SE Ranking",
+  "scope": "Four exact conversation query forms per regional database; missing metrics are null, not zero.",
+  "markets": [
+    {
+      "locale": "en",
+      "source": "us",
+      "requested": [
+        "daily use english sentences",
+        "english conversation for beginners",
+        "asking for directions in english",
+        "ordering food in english"
+      ],
+      "rows": [
+        {
+          "keyword": "english conversation for beginners",
+          "volume": 170,
+          "difficulty": 37,
+          "found": true
+        },
+        {
+          "keyword": "daily use english sentences",
+          "volume": 140,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "ordering food in english",
+          "volume": 10,
+          "difficulty": 12,
+          "found": true
+        },
+        {
+          "keyword": "asking for directions in english",
+          "volume": 10,
+          "difficulty": 6,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fr",
+      "source": "fr",
+      "requested": [
+        "phrases anglaises de la vie quotidienne",
+        "conversation en anglais débutant",
+        "demander son chemin en anglais",
+        "commander au restaurant en anglais"
+      ],
+      "rows": [
+        {
+          "keyword": "phrases anglaises de la vie quotidienne",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "demander son chemin en anglais",
+          "volume": 30,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "conversation en anglais débutant",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "commander au restaurant en anglais",
+          "volume": 70,
+          "difficulty": 6,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "de",
+      "source": "de",
+      "requested": [
+        "englische sätze für den alltag",
+        "englisch dialog für anfänger",
+        "nach dem weg fragen englisch",
+        "essen bestellen englisch"
+      ],
+      "rows": [
+        {
+          "keyword": "essen bestellen englisch",
+          "volume": 260,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "nach dem weg fragen englisch",
+          "volume": 30,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "englische sätze für den alltag",
+          "volume": 10,
+          "difficulty": 12,
+          "found": true
+        },
+        {
+          "keyword": "englisch dialog für anfänger",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "es",
+      "source": "es",
+      "requested": [
+        "frases en inglés de uso diario",
+        "conversaciones en inglés para principiantes",
+        "pedir direcciones en inglés",
+        "pedir comida en inglés"
+      ],
+      "rows": [
+        {
+          "keyword": "pedir direcciones en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "pedir comida en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "frases en inglés de uso diario",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "conversaciones en inglés para principiantes",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "pt",
+      "source": "br",
+      "requested": [
+        "frases em inglês para o dia a dia",
+        "diálogo em inglês para iniciantes",
+        "como pedir direções em inglês",
+        "como pedir comida em inglês"
+      ],
+      "rows": [
+        {
+          "keyword": "frases em inglês para o dia a dia",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "diálogo em inglês para iniciantes",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "como pedir direções em inglês",
+          "volume": 10,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "como pedir comida em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "nl",
+      "source": "nl",
+      "requested": [
+        "engelse zinnen voor dagelijks gebruik",
+        "engelse gesprekken voor beginners",
+        "de weg vragen in het engels",
+        "eten bestellen in het engels"
+      ],
+      "rows": [
+        {
+          "keyword": "eten bestellen in het engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "engelse zinnen voor dagelijks gebruik",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "engelse gesprekken voor beginners",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "de weg vragen in het engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "it",
+      "source": "it",
+      "requested": [
+        "frasi in inglese di uso quotidiano",
+        "dialoghi in inglese per principianti",
+        "chiedere indicazioni in inglese",
+        "ordinare al ristorante in inglese"
+      ],
+      "rows": [
+        {
+          "keyword": "dialoghi in inglese per principianti",
+          "volume": 70,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "ordinare al ristorante in inglese",
+          "volume": 70,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "frasi in inglese di uso quotidiano",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "chiedere indicazioni in inglese",
+          "volume": 30,
+          "difficulty": 8,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "hi",
+      "source": "in",
+      "requested": [
+        "daily use english sentences in hindi",
+        "english conversation in hindi",
+        "asking for directions in english",
+        "ordering food in english"
+      ],
+      "rows": [
+        {
+          "keyword": "english conversation in hindi",
+          "volume": 10,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "ordering food in english",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "daily use english sentences in hindi",
+          "volume": 260,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "asking for directions in english",
+          "volume": 10,
+          "difficulty": 32,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "id",
+      "source": "id",
+      "requested": [
+        "kalimat bahasa inggris sehari hari",
+        "percakapan bahasa inggris untuk pemula",
+        "menanyakan arah dalam bahasa inggris",
+        "memesan makanan dalam bahasa inggris"
+      ],
+      "rows": [
+        {
+          "keyword": "kalimat bahasa inggris sehari hari",
+          "volume": 20,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "percakapan bahasa inggris untuk pemula",
+          "volume": 40,
+          "difficulty": 18,
+          "found": true
+        },
+        {
+          "keyword": "menanyakan arah dalam bahasa inggris",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "memesan makanan dalam bahasa inggris",
+          "volume": 20,
+          "difficulty": 8,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "tr",
+      "source": "tr",
+      "requested": [
+        "günlük ingilizce cümleler",
+        "başlangıç seviyesi ingilizce diyaloglar",
+        "ingilizce yol tarifi",
+        "ingilizce yemek siparişi verme"
+      ],
+      "rows": [
+        {
+          "keyword": "günlük ingilizce cümleler",
+          "volume": 210,
+          "difficulty": 11,
+          "found": true
+        },
+        {
+          "keyword": "ingilizce yol tarifi",
+          "volume": 260,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "ingilizce yemek siparişi verme",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "başlangiç seviyesi ingilizce diyaloglar",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ar",
+      "source": "sa",
+      "requested": [
+        "جمل انجليزية يومية",
+        "محادثة انجليزية للمبتدئين",
+        "السؤال عن الاتجاهات بالانجليزي",
+        "طلب الطعام بالانجليزي"
+      ],
+      "rows": [
+        {
+          "keyword": "محادثة انجليزية للمبتدئين",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "طلب الطعام بالانجليزي",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "جمل انجليزية يومية",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "السؤال عن الاتجاهات بالانجليزي",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ja",
+      "source": "jp",
+      "requested": [
+        "日常英会話 フレーズ",
+        "英会話 初心者 会話例",
+        "道案内 英語",
+        "レストラン 注文 英語"
+      ],
+      "rows": [
+        {
+          "keyword": "道案内 英語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "英会話 初心者 会話例",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "日常英会話 フレーズ",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "レストラン 注文 英語",
+          "volume": 320,
+          "difficulty": 8,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "zh",
+      "source": "tw",
+      "requested": [
+        "日常英文句子",
+        "英文對話 初學者",
+        "問路 英文",
+        "點餐 英文"
+      ],
+      "rows": [
+        {
+          "keyword": "點餐 英文",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "英文對話 初學者",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "日常英文句子",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "問路 英文",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ru",
+      "source": "ru",
+      "requested": [
+        "английские фразы на каждый день",
+        "диалоги на английском для начинающих",
+        "как спросить дорогу на английском",
+        "как заказать еду на английском"
+      ],
+      "rows": [
+        {
+          "keyword": "диалоги на английском для начинающих",
+          "volume": 140,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "английские фразы на каждый день",
+          "volume": 110,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "как спросить дорогу на английском",
+          "volume": 30,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "как заказать еду на английском",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ko",
+      "source": "kr",
+      "requested": [
+        "일상 영어 문장",
+        "초보 영어 회화",
+        "영어로 길 묻기",
+        "영어로 음식 주문하기"
+      ],
+      "rows": [
+        {
+          "keyword": "초보 영어 회화",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "일상 영어 문장",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "영어로 음식 주문하기",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "영어로 길 묻기",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fi",
+      "source": "fi",
+      "requested": [
+        "englannin arkipäivän fraasit",
+        "englannin keskustelu aloittelijalle",
+        "tien kysyminen englanniksi",
+        "ruoan tilaaminen englanniksi"
+      ],
+      "rows": [
+        {
+          "keyword": "tien kysyminen englanniksi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "ruoan tilaaminen englanniksi",
+          "volume": 10,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "englannin keskustelu aloittelijalle",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "englannin arkipäivän fraasit",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fil",
+      "source": "ph",
+      "requested": [
+        "daily use english sentences",
+        "english conversation for beginners",
+        "asking for directions in english",
+        "ordering food in english"
+      ],
+      "rows": [
+        {
+          "keyword": "ordering food in english",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "english conversation for beginners",
+          "volume": 40,
+          "difficulty": 32,
+          "found": true
+        },
+        {
+          "keyword": "daily use english sentences",
+          "volume": 40,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "asking for directions in english",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    }
+  ]
+}

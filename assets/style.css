@@ -37,3 +37,12 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}.head{display
 .comparison-answer summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 .comparison-answer p{margin:12px 0 0}
 @media(max-width:640px){.comparison-grid{grid-template-columns:1fr;gap:12px}.comparison-word,.comparison-practice{padding:16px}}
+
+/* Bilingual dialogue lines: keep original English separate from each local meaning. */
+.conversation-phrases{list-style:none!important;padding:0!important;margin:16px 0 28px!important;display:grid;gap:10px}
+.conversation-line{display:flex;align-items:flex-start;gap:16px;min-width:0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0!important}
+.conversation-line>div{flex:1;min-width:0}
+.conversation-speaker{font-size:12px;font-weight:700;color:var(--green);background:#f0f2ea;border-radius:5px;padding:5px 9px;min-width:30px;text-align:center;margin-top:2px}
+.conversation-line .conversation-english{font-size:18px;line-height:1.45;font-weight:650;margin:0 0 6px;color:var(--green);overflow-wrap:anywhere;text-align:left}
+.conversation-line .conversation-meaning{font-size:16px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+@media(max-width:550px){.conversation-line{padding:13px;gap:9px}.conversation-line .conversation-english{font-size:16px}.conversation-speaker{padding:4px 6px}}

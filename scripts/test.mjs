@@ -221,3 +221,47 @@ for(const l of Object.keys(locales)){
  assert(comparison.includes('href="'+prefix+'guides/too-many-or-to-many/"'));
 }
 console.log('PASS: 136 localized comparison pages, two-question disclosures, native navigation, references and reciprocal quantity links.');
+
+// Conversational English: six original English lines, fully localized meanings,
+// model answers, useful cross-links and matched locale alternatives for each lesson.
+import {conversationGuides,conversationLocalGuides,conversationLabels,conversationAliases} from '../content/conversation-guides.mjs';
+let lessonCount=0;
+const htmlEsc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const gs=l==='en'?conversationGuides:conversationLocalGuides[l];
+ assert.equal(gs.length,4);
+ const directory=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8');
+ const home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
+ assert(directory.includes('id="everyday-english"'));
+ assert(home.includes('href="'+prefix+'guides/#everyday-english"'));
+ const searchHtml=readFileSync(path.join(root,prefix,'search/index.html'),'utf8');
+ const data=JSON.parse(searchHtml.match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const g of gs){
+  const route=prefix+'guides/'+g.slug+'/';
+  const html=readFileSync(path.join(root,route,'index.html'),'utf8');
+  assert(directory.includes('href="'+route+'"'));
+  assert(home.includes('href="'+route+'"'));
+  assert.equal((html.match(/class="conversation-line"/g)||[]).length,6);
+  assert.equal((html.match(/class="conversation-english" lang="en" dir="ltr"/g)||[]).length,6);
+  const q=g.conversation;
+  for(const line of [...q.phrases,...q.meanings,q.usage,q.prompt])assert(html.includes(htmlEsc(line)),l+' '+g.slug+' missing bilingual content');
+  assert(html.includes('<details class="comparison-answer"><summary>'+htmlEsc(conversationLabels[l].reveal)));
+  assert(q.answers.length===2&&q.answers.every(a=>q.phrases.includes(a)));
+  assert(html.includes('href="'+prefix+'tools/grammar-practice/"'));
+  assert(g.sources.every(([name,url])=>html.includes(url)&&name));
+  assert(data.entries.some(e=>e.path===route&&conversationAliases[l][g.slug].every(a=>e.aliases.includes(a))));
+  for(const other of gs.filter(x=>x.slug!==g.slug))assert(html.includes('href="'+prefix+'guides/'+other.slug+'/"'));
+  for(const otherSlug of q.related.filter(slug=>!gs.some(x=>x.slug===slug))){
+   const file=path.join(root,prefix,'guides',otherSlug,'index.html');
+   assert(existsSync(file),l+' related guide '+otherSlug);
+   assert(html.includes('href="'+prefix+'guides/'+otherSlug+'/"'));
+   assert(readFileSync(file,'utf8').includes('href="'+route+'"'),l+' reciprocal link '+otherSlug);
+  }
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
+  if(l==='ar')assert(html.includes('<html lang="ar" dir="rtl">'));
+  lessonCount++;
+ }
+}
+assert.equal(lessonCount,68);
+console.log('PASS: 68 conversation lessons, 408 bilingual lines, practice answers, all locale alternates and contextual reciprocal links.');
