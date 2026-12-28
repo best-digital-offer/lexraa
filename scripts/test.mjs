@@ -51,7 +51,7 @@ for (const l of Object.keys(locales)) {
  assert.equal(grammarQuestions[l].length,6);
  assert(grammarQuestions[l].every(q=>q.note&&q.options[q.correct]));
  const vocabulary=l==='en'?words:words.filter(w=>localizedWords[l]?.[w.word]);
- assert.equal(vocabulary.length,l==='en'?26:14);
+ assert.equal(vocabulary.length,l==='en'?26:18);
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
@@ -265,3 +265,59 @@ for(const l of Object.keys(locales)){
 }
 assert.equal(lessonCount,68);
 console.log('PASS: 68 conversation lessons, 408 bilingual lines, practice answers, all locale alternates and contextual reciprocal links.');
+
+// Enriched thesaurus entries and independent alternative-expression lessons.
+import {synonymKeys,synonymEnglish,synonymLocalized} from '../content/synonym-enrichment.mjs';
+import {expressionGuides,expressionLocalGuides,expressionLabels} from '../content/expression-guides.mjs';
+import {synonymAliases,expressionAliases} from '../content/word-expression-search.mjs';
+let wordPages=0,expressionPages=0;
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const gs=l==='en'?expressionGuides:expressionLocalGuides[l];
+ const enriched=l==='en'?synonymEnglish:synonymLocalized[l];
+ assert.equal(Object.keys(enriched).length,6);
+ assert.equal(gs.length,3);
+ const directory=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8');
+ const home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
+ assert(directory.includes('id="alternative-expressions"'));
+ assert(home.includes('href="'+prefix+'guides/#alternative-expressions"'));
+ const searchHtml=readFileSync(path.join(root,prefix,'search/index.html'),'utf8');
+ const data=JSON.parse(searchHtml.match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const word of synonymKeys){
+  const page=prefix+'thesaurus/'+word+'/';
+  const html=readFileSync(path.join(root,page,'index.html'),'utf8'), e=enriched[word];
+  assert(html.includes('class="word-example-set"'));
+  assert.equal((html.match(/class="synonym-example-word"/g)||[]).length,3);
+  for(const line of [e.meaning,e.note,...e.examples.flatMap(x=>[x.word,x.sentence,x.gloss])])assert(html.includes(htmlEsc(line)),l+' '+word+' missing context');
+  assert(e.sources.every(([name,url])=>html.includes(htmlEsc(url))&&name));
+  assert(data.entries.some(x=>x.path===page&&synonymAliases[l][word].every(a=>x.aliases.includes(a))));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'thesaurus/'+word+'/"'));
+  if(l==='ar')assert(html.includes('<html lang="ar" dir="rtl">'));
+  wordPages++;
+ }
+ for(const g of gs){
+  const page=prefix+'guides/'+g.slug+'/', html=readFileSync(path.join(root,page,'index.html'),'utf8'),q=g.expression;
+  assert(directory.includes('href="'+page+'"')&&home.includes('href="'+page+'"'));
+  assert.equal((html.match(/class="conversation-line"/g)||[]).length,5);
+  for(const line of [...q.phrases,...q.meanings,q.usage,q.prompt,...q.answers])assert(html.includes(htmlEsc(line)),l+' '+g.slug+' missing content');
+  assert(html.includes('<details class="comparison-answer"><summary>'+htmlEsc(expressionLabels[l].reveal)));
+  assert(data.entries.some(x=>x.path===page&&expressionAliases[l][g.slug].every(a=>x.aliases.includes(a))));
+  assert(g.sources.every(([name,url])=>html.includes(htmlEsc(url))&&name));
+  for(const word of q.words){
+   const other=prefix+'thesaurus/'+word+'/';
+   assert(html.includes('href="'+other+'"'));
+   assert(readFileSync(path.join(root,other,'index.html'),'utf8').includes('href="'+page+'"'));
+  }
+  for(const slug of q.related){
+   const other=prefix+'guides/'+slug+'/', file=path.join(root,other,'index.html');
+   if(existsSync(file)){
+    assert(html.includes('href="'+other+'"'));
+    assert(readFileSync(file,'utf8').includes('href="'+page+'"'),l+' '+slug+' reciprocal '+g.slug);
+   }else assert(l!=='en'&&slug==='thank-you-for-letting-me-know-alternatives');
+  }
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
+  expressionPages++;
+ }
+}
+assert.equal(wordPages,102);assert.equal(expressionPages,51);
+console.log('PASS: 102 enriched word pages and 51 expression guides; full examples, local meanings, references, alternates and reciprocal word/guide links.');

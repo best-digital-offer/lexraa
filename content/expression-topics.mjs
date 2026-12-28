@@ -1,0 +1,24 @@
+// Original phrases are tailored to the purpose of a message, not offered as interchangeable synonyms.
+export const expressionTopics=[
+{slug:"different-ways-to-say-thank-you",phrases:["Thanks for helping me get settled.","I really appreciate your time.","That was very thoughtful of you.","I'm grateful for your support.","Thank you for reviewing the draft so carefully."],answer:[4,1],related:["thank-you-for-letting-me-know-alternatives","english-messages-making-plans","daily-use-english-sentences","other-ways-to-say-sorry"],words:["kind","happy","help"],source:["Cambridge Dictionary — thank you","https://dictionary.cambridge.org/dictionary/english/thank-you?topic=relieved-and-thankful"],english:[
+"Different ways to say thank you in English, with examples",
+"Choose a thank-you phrase for a small favor, a thoughtful gesture or meaningful support. A specific acknowledgment usually feels more personal than a longer message.",
+"Thanks is slightly more casual than thank you, but both can be polite. Use appreciate + a noun or an -ing form: “I appreciate your help” or “I appreciate you checking.” Grateful for names something you value; thoughtful of you praises a person's consideration. In workplace messages, mention the concrete help before adding an enthusiastic compliment. Avoid assuming phrases such as “Thanks in advance” are neutral: they can sound like an expectation.",
+"A colleague has reviewed your draft. Thank them for that specific task, then acknowledge their time.",
+"Informal thanks for help settling into a new place.","Express appreciation for someone's time.","Recognize a considerate action.","Express gratitude for continued or important support.","Give specific thanks for careful feedback."
+]},
+{slug:"other-ways-to-say-sorry",phrases:["I'm sorry I kept you waiting.","I apologize for sending the wrong file.","That was my mistake. I'll correct it today.","I'm sorry to hear about your loss.","Sorry to interrupt—may I ask a question?"],answer:[1,2],related:["different-ways-to-say-thank-you","daily-use-english-sentences","professional-email-phrases","other-ways-to-say-good-morning"],words:["kind","clear","calm"],source:["British Council — Apologising","https://learnenglish.britishcouncil.org/free-resources/speaking/a2/apologising"],english:[
+"Other ways to say sorry in English: apologies, empathy and repair",
+"Learn how to apologize without sounding vague, acknowledge a mistake and respond sensitively to someone's difficult news. Not every use of sorry is an admission of fault.",
+"Sorry + a clause describes what happened. Apologize for + a noun or -ing form is often appropriate in formal writing. A genuine apology names the action and offers a realistic repair; don't promise a correction you cannot deliver. For sympathy, “I'm sorry to hear...” expresses care, not responsibility. “Sorry to interrupt” is a polite way to signal a brief interruption. An excuse alone is not the same as an apology.",
+"You sent a colleague the wrong file. Acknowledge it politely, then take responsibility and offer a feasible correction.",
+"Apologize for making someone wait.","Offer a direct, professional apology for a specific error.","Own the error and offer to fix it.","Express sympathy rather than admitting fault.","Soften a necessary interruption."
+]},
+{slug:"other-ways-to-say-good-morning",phrases:["Good morning, everyone.","Morning! How's it going?","Good morning, Ms. Chen.","It's good to see you this morning.","Hi, I hope your morning is going well."],answer:[0,1],related:["english-conversation-for-beginners","daily-use-english-sentences","different-ways-to-say-thank-you","other-ways-to-say-sorry"],words:["happy","kind","calm"],source:["Cambridge Dictionary — good morning","https://dictionary.cambridge.org/dictionary/english/good-morning"],english:[
+"Other ways to say good morning in English: natural greetings",
+"Start a meeting, greet a colleague or say hello to a friend with five natural morning greetings. The right choice depends on familiarity and situation, not on how formal the words look.",
+"Morning! is a shortened, informal greeting. Good morning, everyone suits a group, and a title plus family name may suit a formal relationship where that title is appropriate. How's it going? invites a short response, but it is not always a serious question about someone's life. For asynchronous email, Hello or Hi plus the recipient's name avoids assuming when they will read it. Good night is usually a farewell, not a greeting at the start of a conversation.",
+"Begin a morning meeting with the whole group. Then imagine greeting a close friend casually.",
+"Address a group at the start of the day.","Greet a familiar person casually and invite a brief reply.","Greet someone politely using their known title and family name.","Express pleasure at seeing someone.","Offer a friendly greeting with a good wish."
+]}
+];

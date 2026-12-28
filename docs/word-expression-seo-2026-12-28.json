@@ -1,0 +1,1384 @@
+{
+  "retrieved": "2026-12-28",
+  "provider": "SE Ranking",
+  "scope": "Nine exact query forms per regional database, with exact returned volume and difficulty; no data is null, not zero. This archive records reconciled results, not a provider export.",
+  "markets": [
+    {
+      "locale": "en",
+      "source": "us",
+      "requested": [
+        "synonyms for happy",
+        "synonyms for beautiful",
+        "synonyms for calm",
+        "synonyms for quick",
+        "synonyms for kind",
+        "synonyms for clear",
+        "other ways to say thank you",
+        "other ways to say sorry",
+        "other ways to say good morning"
+      ],
+      "rows": [
+        {
+          "keyword": "synonyms for happy",
+          "returnedKeyword": "synonyms for happy",
+          "volume": 74000,
+          "difficulty": 93,
+          "found": true
+        },
+        {
+          "keyword": "synonyms for beautiful",
+          "returnedKeyword": "synonyms for beautiful",
+          "volume": 3600,
+          "difficulty": 69,
+          "found": true
+        },
+        {
+          "keyword": "synonyms for calm",
+          "returnedKeyword": "synonyms for calm",
+          "volume": 8100,
+          "difficulty": 62,
+          "found": true
+        },
+        {
+          "keyword": "synonyms for quick",
+          "returnedKeyword": "synonyms for quick",
+          "volume": 2900,
+          "difficulty": 69,
+          "found": true
+        },
+        {
+          "keyword": "synonyms for kind",
+          "returnedKeyword": "synonyms for kind",
+          "volume": 0,
+          "difficulty": 26,
+          "found": true
+        },
+        {
+          "keyword": "synonyms for clear",
+          "returnedKeyword": "synonyms for clear",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "other ways to say thank you",
+          "returnedKeyword": "other ways to say thank you",
+          "volume": 1300,
+          "difficulty": 72,
+          "found": true
+        },
+        {
+          "keyword": "other ways to say sorry",
+          "returnedKeyword": "other ways to say sorry",
+          "volume": 30,
+          "difficulty": 13,
+          "found": true
+        },
+        {
+          "keyword": "other ways to say good morning",
+          "returnedKeyword": "other ways to say good morning",
+          "volume": 610,
+          "difficulty": 6,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fr",
+      "source": "fr",
+      "requested": [
+        "synonyme happy anglais",
+        "synonyme beautiful anglais",
+        "synonyme calm anglais",
+        "synonyme quick anglais",
+        "synonyme kind anglais",
+        "synonyme clear anglais",
+        "dire merci en anglais autrement",
+        "dire désolé en anglais",
+        "dire bonjour en anglais"
+      ],
+      "rows": [
+        {
+          "keyword": "synonyme happy anglais",
+          "returnedKeyword": "synonyme happy anglais",
+          "volume": 10,
+          "difficulty": 28,
+          "found": true
+        },
+        {
+          "keyword": "synonyme beautiful anglais",
+          "returnedKeyword": "synonyme beautiful anglais",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "synonyme calm anglais",
+          "returnedKeyword": "synonyme calm anglais",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "synonyme quick anglais",
+          "returnedKeyword": "synonyme quick anglais",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "synonyme kind anglais",
+          "returnedKeyword": "synonyme kind anglais",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "synonyme clear anglais",
+          "returnedKeyword": "synonyme clear anglais",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "dire merci en anglais autrement",
+          "returnedKeyword": "dire merci en anglais autrement",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "dire désolé en anglais",
+          "returnedKeyword": "dire désolé en anglais",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "dire bonjour en anglais",
+          "returnedKeyword": "dire bonjour en anglais",
+          "volume": 170,
+          "difficulty": 8,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "de",
+      "source": "de",
+      "requested": [
+        "happy synonym englisch",
+        "beautiful synonym englisch",
+        "calm synonym englisch",
+        "quick synonym englisch",
+        "kind synonym englisch",
+        "clear synonym englisch",
+        "danke sagen auf englisch",
+        "sich entschuldigen auf englisch",
+        "guten morgen auf englisch"
+      ],
+      "rows": [
+        {
+          "keyword": "happy synonym englisch",
+          "returnedKeyword": "happy synonym englisch",
+          "volume": 90,
+          "difficulty": 28,
+          "found": true
+        },
+        {
+          "keyword": "beautiful synonym englisch",
+          "returnedKeyword": "beautiful synonym englisch",
+          "volume": 40,
+          "difficulty": 36,
+          "found": true
+        },
+        {
+          "keyword": "calm synonym englisch",
+          "returnedKeyword": "calm synonym englisch",
+          "volume": 10,
+          "difficulty": 36,
+          "found": true
+        },
+        {
+          "keyword": "quick synonym englisch",
+          "returnedKeyword": "quick synonym englisch",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kind synonym englisch",
+          "returnedKeyword": "kind synonym englisch",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "clear synonym englisch",
+          "returnedKeyword": "clear synonym englisch",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "danke sagen auf englisch",
+          "returnedKeyword": "danke sagen auf englisch",
+          "volume": 70,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "sich entschuldigen auf englisch",
+          "returnedKeyword": "sich entschuldigen auf englisch",
+          "volume": 260,
+          "difficulty": 14,
+          "found": true
+        },
+        {
+          "keyword": "guten morgen auf englisch",
+          "returnedKeyword": "guten morgen auf englisch",
+          "volume": 20,
+          "difficulty": 10,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "es",
+      "source": "es",
+      "requested": [
+        "sinónimos de happy en inglés",
+        "sinónimos de beautiful en inglés",
+        "sinónimos de calm en inglés",
+        "sinónimos de quick en inglés",
+        "sinónimos de kind en inglés",
+        "sinónimos de clear en inglés",
+        "formas de decir gracias en inglés",
+        "formas de decir lo siento en inglés",
+        "formas de decir buenos días en inglés"
+      ],
+      "rows": [
+        {
+          "keyword": "sinónimos de happy en inglés",
+          "returnedKeyword": "sinónimos de happy en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinónimos de beautiful en inglés",
+          "returnedKeyword": "sinónimos de beautiful en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinónimos de calm en inglés",
+          "returnedKeyword": "sinónimos de calm en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinónimos de quick en inglés",
+          "returnedKeyword": "sinónimos de quick en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinónimos de kind en inglés",
+          "returnedKeyword": "sinónimos de kind en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinónimos de clear en inglés",
+          "returnedKeyword": "sinónimos de clear en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "formas de decir gracias en inglés",
+          "returnedKeyword": "formas de decir gracias en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "formas de decir lo siento en inglés",
+          "returnedKeyword": "formas de decir lo siento en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "formas de decir buenos días en inglés",
+          "returnedKeyword": "formas de decir buenos días en inglés",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "pt",
+      "source": "br",
+      "requested": [
+        "sinônimos de happy em inglês",
+        "sinônimos de beautiful em inglês",
+        "sinônimos de calm em inglês",
+        "sinônimos de quick em inglês",
+        "sinônimos de kind em inglês",
+        "sinônimos de clear em inglês",
+        "formas de agradecer em inglês",
+        "como pedir desculpas em inglês",
+        "como dizer bom dia em inglês"
+      ],
+      "rows": [
+        {
+          "keyword": "sinônimos de happy em inglês",
+          "returnedKeyword": "sinônimos de happy em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinônimos de beautiful em inglês",
+          "returnedKeyword": "sinônimos de beautiful em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinônimos de calm em inglês",
+          "returnedKeyword": "sinônimos de calm em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinônimos de quick em inglês",
+          "returnedKeyword": "sinônimos de quick em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinônimos de kind em inglês",
+          "returnedKeyword": "sinônimos de kind em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinônimos de clear em inglês",
+          "returnedKeyword": "sinônimos de clear em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "formas de agradecer em inglês",
+          "returnedKeyword": "formas de agradecer em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "como pedir desculpas em inglês",
+          "returnedKeyword": "como pedir desculpas em inglês",
+          "volume": 390,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "como dizer bom dia em inglês",
+          "returnedKeyword": "como dizer bom dia em inglês",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "nl",
+      "source": "nl",
+      "requested": [
+        "happy synoniem engels",
+        "beautiful synoniem engels",
+        "calm synoniem engels",
+        "quick synoniem engels",
+        "kind synoniem engels",
+        "clear synoniem engels",
+        "bedanken in het engels",
+        "sorry zeggen in het engels",
+        "goedemorgen in het engels"
+      ],
+      "rows": [
+        {
+          "keyword": "happy synoniem engels",
+          "returnedKeyword": "happy synoniem engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "beautiful synoniem engels",
+          "returnedKeyword": "beautiful synoniem engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "calm synoniem engels",
+          "returnedKeyword": "calm synoniem engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "quick synoniem engels",
+          "returnedKeyword": "quick synoniem engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kind synoniem engels",
+          "returnedKeyword": "kind synoniem engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "clear synoniem engels",
+          "returnedKeyword": "clear synoniem engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "bedanken in het engels",
+          "returnedKeyword": "bedanken in het engels",
+          "volume": 20,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "sorry zeggen in het engels",
+          "returnedKeyword": "sorry zeggen in het engels",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "goedemorgen in het engels",
+          "returnedKeyword": "goedemorgen in het engels",
+          "volume": 170,
+          "difficulty": 10,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "it",
+      "source": "it",
+      "requested": [
+        "sinonimi di happy in inglese",
+        "sinonimi di beautiful in inglese",
+        "sinonimi di calm in inglese",
+        "sinonimi di quick in inglese",
+        "sinonimi di kind in inglese",
+        "sinonimi di clear in inglese",
+        "modi per dire grazie in inglese",
+        "come chiedere scusa in inglese",
+        "come dire buongiorno in inglese"
+      ],
+      "rows": [
+        {
+          "keyword": "sinonimi di happy in inglese",
+          "returnedKeyword": "sinonimi di happy in inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonimi di beautiful in inglese",
+          "returnedKeyword": "sinonimi di beautiful in inglese",
+          "volume": 50,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "sinonimi di calm in inglese",
+          "returnedKeyword": "sinonimi di calm in inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonimi di quick in inglese",
+          "returnedKeyword": "sinonimi di quick in inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonimi di kind in inglese",
+          "returnedKeyword": "sinonimi di kind in inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonimi di clear in inglese",
+          "returnedKeyword": "sinonimi di clear in inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "modi per dire grazie in inglese",
+          "returnedKeyword": "modi per dire grazie in inglese",
+          "volume": 30,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "come chiedere scusa in inglese",
+          "returnedKeyword": "come chiedere scusa in inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "come dire buongiorno in inglese",
+          "returnedKeyword": "come dire buongiorno in inglese",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "hi",
+      "source": "in",
+      "requested": [
+        "happy synonyms in hindi",
+        "beautiful synonyms in hindi",
+        "calm synonyms in hindi",
+        "quick synonyms in hindi",
+        "kind synonyms in hindi",
+        "clear synonyms in hindi",
+        "other ways to say thank you",
+        "other ways to say sorry",
+        "other ways to say good morning"
+      ],
+      "rows": [
+        {
+          "keyword": "happy synonyms in hindi",
+          "returnedKeyword": "happy synonyms in hindi",
+          "volume": 260,
+          "difficulty": 15,
+          "found": true
+        },
+        {
+          "keyword": "beautiful synonyms in hindi",
+          "returnedKeyword": "beautiful synonyms in hindi",
+          "volume": 480,
+          "difficulty": 36,
+          "found": true
+        },
+        {
+          "keyword": "calm synonyms in hindi",
+          "returnedKeyword": "calm synonyms in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "quick synonyms in hindi",
+          "returnedKeyword": "quick synonyms in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kind synonyms in hindi",
+          "returnedKeyword": "kind synonyms in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "clear synonyms in hindi",
+          "returnedKeyword": "clear synonyms in hindi",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "other ways to say thank you",
+          "returnedKeyword": "other ways to say thank you",
+          "volume": 10,
+          "difficulty": 76,
+          "found": true
+        },
+        {
+          "keyword": "other ways to say sorry",
+          "returnedKeyword": "other ways to say sorry",
+          "volume": 320,
+          "difficulty": 28,
+          "found": true
+        },
+        {
+          "keyword": "other ways to say good morning",
+          "returnedKeyword": "other ways to say good morning",
+          "volume": 10,
+          "difficulty": 42,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "id",
+      "source": "id",
+      "requested": [
+        "sinonim happy",
+        "sinonim beautiful",
+        "sinonim calm",
+        "sinonim quick",
+        "sinonim kind",
+        "sinonim clear",
+        "cara mengucapkan terima kasih dalam bahasa inggris",
+        "cara meminta maaf dalam bahasa inggris",
+        "ucapan selamat pagi bahasa inggris"
+      ],
+      "rows": [
+        {
+          "keyword": "sinonim happy",
+          "returnedKeyword": "sinonim happy",
+          "volume": 390,
+          "difficulty": 24,
+          "found": true
+        },
+        {
+          "keyword": "sinonim beautiful",
+          "returnedKeyword": "sinonim beautiful",
+          "volume": 320,
+          "difficulty": 34,
+          "found": true
+        },
+        {
+          "keyword": "sinonim calm",
+          "returnedKeyword": "sinonim calm",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonim quick",
+          "returnedKeyword": "sinonim quick",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonim kind",
+          "returnedKeyword": "sinonim kind",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "sinonim clear",
+          "returnedKeyword": "sinonim clear",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "cara mengucapkan terima kasih dalam bahasa inggris",
+          "returnedKeyword": "cara mengucapkan terima kasih dalam bahasa inggris",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "cara meminta maaf dalam bahasa inggris",
+          "returnedKeyword": "cara meminta maaf dalam bahasa inggris",
+          "volume": 70,
+          "difficulty": 12,
+          "found": true
+        },
+        {
+          "keyword": "ucapan selamat pagi bahasa inggris",
+          "returnedKeyword": "ucapan selamat pagi bahasa inggris",
+          "volume": 10,
+          "difficulty": 8,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "tr",
+      "source": "tr",
+      "requested": [
+        "happy eş anlamlısı",
+        "beautiful eş anlamlısı",
+        "calm eş anlamlısı",
+        "quick eş anlamlısı",
+        "kind eş anlamlısı",
+        "clear eş anlamlısı",
+        "ingilizce teşekkür etme",
+        "ingilizce özür dileme",
+        "ingilizce günaydın"
+      ],
+      "rows": [
+        {
+          "keyword": "happy eş anlamlısı",
+          "returnedKeyword": "happy eş anlamlısı",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "beautiful eş anlamlısı",
+          "returnedKeyword": "beautiful eş anlamlısı",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "calm eş anlamlısı",
+          "returnedKeyword": "calm eş anlamlısı",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "quick eş anlamlısı",
+          "returnedKeyword": "quick eş anlamlısı",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kind eş anlamlısı",
+          "returnedKeyword": "kind eş anlamlısı",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "clear eş anlamlısı",
+          "returnedKeyword": "clear eş anlamlısı",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "ingilizce teşekkür etme",
+          "returnedKeyword": "ingilizce teşekkür etme",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "ingilizce özür dileme",
+          "returnedKeyword": "ingilizce özür dileme",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "ingilizce günaydın",
+          "returnedKeyword": "ingilizce günaydin",
+          "volume": 10,
+          "difficulty": 10,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ar",
+      "source": "sa",
+      "requested": [
+        "مرادف happy",
+        "مرادف beautiful",
+        "مرادف calm",
+        "مرادف quick",
+        "مرادف kind",
+        "مرادف clear",
+        "طرق قول شكرا بالانجليزي",
+        "طرق الاعتذار بالانجليزي",
+        "صباح الخير بالانجليزي"
+      ],
+      "rows": [
+        {
+          "keyword": "مرادف happy",
+          "returnedKeyword": "مرادف happy",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "مرادف beautiful",
+          "returnedKeyword": "مرادف beautiful",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "مرادف calm",
+          "returnedKeyword": "مرادف calm",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "مرادف quick",
+          "returnedKeyword": "مرادف quick",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "مرادف kind",
+          "returnedKeyword": "مرادف kind",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "مرادف clear",
+          "returnedKeyword": "مرادف clear",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "طرق قول شكرا بالانجليزي",
+          "returnedKeyword": "طرق قول شكرا بالانجليزي",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "طرق الاعتذار بالانجليزي",
+          "returnedKeyword": "طرق الاعتذار بالانجليزي",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "صباح الخير بالانجليزي",
+          "returnedKeyword": "صباح الخير بالانجليزي",
+          "volume": 9900,
+          "difficulty": 83,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ja",
+      "source": "jp",
+      "requested": [
+        "happy 類義語",
+        "beautiful 類義語",
+        "calm 類義語",
+        "quick 類義語",
+        "kind 類義語",
+        "clear 類義語",
+        "英語 ありがとう 言い方",
+        "英語 謝罪 表現",
+        "英語 おはよう"
+      ],
+      "rows": [
+        {
+          "keyword": "happy 類義語",
+          "returnedKeyword": "happy 類義語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "beautiful 類義語",
+          "returnedKeyword": "beautiful 類義語",
+          "volume": 50,
+          "difficulty": 9,
+          "found": true
+        },
+        {
+          "keyword": "calm 類義語",
+          "returnedKeyword": "calm 類義語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "quick 類義語",
+          "returnedKeyword": "quick 類義語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kind 類義語",
+          "returnedKeyword": "kind 類義語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "clear 類義語",
+          "returnedKeyword": "clear 類義語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "英語 ありがとう 言い方",
+          "returnedKeyword": "英語 ありがとう 言い方",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "英語 謝罪 表現",
+          "returnedKeyword": "英語 謝罪 表現",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "英語 おはよう",
+          "returnedKeyword": "英語 おはよう",
+          "volume": 160,
+          "difficulty": 9,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "zh",
+      "source": "tw",
+      "requested": [
+        "happy 同義詞",
+        "beautiful 同義詞",
+        "calm 同義詞",
+        "quick 同義詞",
+        "kind 同義詞",
+        "clear 同義詞",
+        "英文 感謝 用語",
+        "英文 道歉 用語",
+        "早安 英文"
+      ],
+      "rows": [
+        {
+          "keyword": "happy 同義詞",
+          "returnedKeyword": "happy 同義詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "beautiful 同義詞",
+          "returnedKeyword": "beautiful 同義詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "calm 同義詞",
+          "returnedKeyword": "calm 同義詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "quick 同義詞",
+          "returnedKeyword": "quick 同義詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kind 同義詞",
+          "returnedKeyword": "kind 同義詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "clear 同義詞",
+          "returnedKeyword": "clear 同義詞",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "英文 感謝 用語",
+          "returnedKeyword": "英文 感謝 用語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "英文 道歉 用語",
+          "returnedKeyword": "英文 道歉 用語",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "早安 英文",
+          "returnedKeyword": "早安 英文",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ru",
+      "source": "ru",
+      "requested": [
+        "синоним happy",
+        "синоним beautiful",
+        "синоним calm",
+        "синоним quick",
+        "синоним kind",
+        "синоним clear",
+        "как сказать спасибо на английском",
+        "как извиниться на английском",
+        "как сказать доброе утро на английском"
+      ],
+      "rows": [
+        {
+          "keyword": "синоним happy",
+          "returnedKeyword": "синоним happy",
+          "volume": 30,
+          "difficulty": 10,
+          "found": true
+        },
+        {
+          "keyword": "синоним beautiful",
+          "returnedKeyword": "синоним beautiful",
+          "volume": 20,
+          "difficulty": 6,
+          "found": true
+        },
+        {
+          "keyword": "синоним calm",
+          "returnedKeyword": "синоним calm",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "синоним quick",
+          "returnedKeyword": "синоним quick",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "синоним kind",
+          "returnedKeyword": "синоним kind",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "синоним clear",
+          "returnedKeyword": "синоним clear",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "как сказать спасибо на английском",
+          "returnedKeyword": "как сказать спасибо на английском",
+          "volume": 30,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "как извиниться на английском",
+          "returnedKeyword": "как извиниться на английском",
+          "volume": 30,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "как сказать доброе утро на английском",
+          "returnedKeyword": "как сказать доброе утро на английском",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "ko",
+      "source": "kr",
+      "requested": [
+        "happy 유의어",
+        "beautiful 유의어",
+        "calm 유의어",
+        "quick 유의어",
+        "kind 유의어",
+        "clear 유의어",
+        "영어 감사 표현",
+        "영어 사과 표현",
+        "좋은 아침 영어로"
+      ],
+      "rows": [
+        {
+          "keyword": "happy 유의어",
+          "returnedKeyword": "happy 유의어",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "beautiful 유의어",
+          "returnedKeyword": "beautiful 유의어",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "calm 유의어",
+          "returnedKeyword": "calm 유의어",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "quick 유의어",
+          "returnedKeyword": "quick 유의어",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kind 유의어",
+          "returnedKeyword": "kind 유의어",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "clear 유의어",
+          "returnedKeyword": "clear 유의어",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "영어 감사 표현",
+          "returnedKeyword": "영어 감사 표현",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "영어 사과 표현",
+          "returnedKeyword": "영어 사과 표현",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "좋은 아침 영어로",
+          "returnedKeyword": "좋은 아침 영어로",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fi",
+      "source": "fi",
+      "requested": [
+        "happy synonyymit",
+        "beautiful synonyymit",
+        "calm synonyymit",
+        "quick synonyymit",
+        "kind synonyymit",
+        "clear synonyymit",
+        "kiittäminen englanniksi",
+        "anteeksipyyntö englanniksi",
+        "hyvää huomenta englanniksi"
+      ],
+      "rows": [
+        {
+          "keyword": "happy synonyymit",
+          "returnedKeyword": "happy synonyymit",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "beautiful synonyymit",
+          "returnedKeyword": "beautiful synonyymit",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "calm synonyymit",
+          "returnedKeyword": "calm synonyymit",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "quick synonyymit",
+          "returnedKeyword": "quick synonyymit",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kind synonyymit",
+          "returnedKeyword": "kind synonyymit",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "clear synonyymit",
+          "returnedKeyword": "clear synonyymit",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "kiittäminen englanniksi",
+          "returnedKeyword": "kiittäminen englanniksi",
+          "volume": 10,
+          "difficulty": 7,
+          "found": true
+        },
+        {
+          "keyword": "anteeksipyyntö englanniksi",
+          "returnedKeyword": "anteeksipyyntö englanniksi",
+          "volume": 110,
+          "difficulty": 8,
+          "found": true
+        },
+        {
+          "keyword": "hyvää huomenta englanniksi",
+          "returnedKeyword": "hyvää huomenta englanniksi",
+          "volume": 110,
+          "difficulty": 8,
+          "found": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "locale": "fil",
+      "source": "ph",
+      "requested": [
+        "synonyms for happy",
+        "synonyms for beautiful",
+        "synonyms for calm",
+        "synonyms for quick",
+        "synonyms for kind",
+        "synonyms for clear",
+        "other ways to say thank you",
+        "other ways to say sorry",
+        "other ways to say good morning"
+      ],
+      "rows": [
+        {
+          "keyword": "synonyms for happy",
+          "returnedKeyword": "synonyms for happy",
+          "volume": 10,
+          "difficulty": 53,
+          "found": true
+        },
+        {
+          "keyword": "synonyms for beautiful",
+          "returnedKeyword": "synonyms for beautiful",
+          "volume": 10,
+          "difficulty": 68,
+          "found": true
+        },
+        {
+          "keyword": "synonyms for calm",
+          "returnedKeyword": "synonyms for calm",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "synonyms for quick",
+          "returnedKeyword": "synonyms for quick",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "synonyms for kind",
+          "returnedKeyword": "synonyms for kind",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "synonyms for clear",
+          "returnedKeyword": "synonyms for clear",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "other ways to say thank you",
+          "returnedKeyword": "other ways to say thank you",
+          "volume": 20,
+          "difficulty": 72,
+          "found": true
+        },
+        {
+          "keyword": "other ways to say sorry",
+          "returnedKeyword": "other ways to say sorry",
+          "volume": null,
+          "difficulty": null,
+          "found": false
+        },
+        {
+          "keyword": "other ways to say good morning",
+          "returnedKeyword": "other ways to say good morning",
+          "volume": 10,
+          "difficulty": 32,
+          "found": true
+        }
+      ],
+      "error": null
+    }
+  ]
+}

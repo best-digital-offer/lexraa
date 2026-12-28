@@ -46,3 +46,6 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}.head{display
 .conversation-line .conversation-english{font-size:18px;line-height:1.45;font-weight:650;margin:0 0 6px;color:var(--green);overflow-wrap:anywhere;text-align:left}
 .conversation-line .conversation-meaning{font-size:16px;line-height:1.55;margin:0;overflow-wrap:anywhere}
 @media(max-width:550px){.conversation-line{padding:13px;gap:9px}.conversation-line .conversation-english{font-size:16px}.conversation-speaker{padding:4px 6px}}
+
+/* Examples are separated by meaning; English and localized gloss keep their own direction. */
+.synonym-example-word{display:block;font-size:13px;color:var(--muted);text-transform:none;margin-bottom:5px;text-align:left;letter-spacing:.035em}

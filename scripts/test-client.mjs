@@ -123,3 +123,17 @@ for(const [l,topics] of Object.entries(conversationAliases))for(const [slug,quer
  conversationQueries++;
 }
 console.log('PASS: '+conversationQueries+' conversation keyword forms return their intended first internal-search result.');
+
+import {synonymAliases,expressionAliases} from '../content/word-expression-search.mjs';
+let wordExpressionQueries=0;
+for(const [l,topics] of Object.entries(synonymAliases))for(const [word,queries] of Object.entries(topics))for(const query of queries){
+ const href=(l==='en'?'/':'/'+l+'/')+'thesaurus/'+word+'/';
+ const hits=runReference(l,query,'search');
+ assert(hits.startsWith('<li><a href="'+href+'">'),l+' synonym query '+query+' expected '+href+' first, got '+hits.slice(0,150));wordExpressionQueries++;
+}
+for(const [l,topics] of Object.entries(expressionAliases))for(const [slug,queries] of Object.entries(topics))for(const query of queries){
+ const href=(l==='en'?'/':'/'+l+'/')+'guides/'+slug+'/';
+ const hits=runReference(l,query,'search');
+ assert(hits.startsWith('<li><a href="'+href+'">'),l+' expression query '+query+' expected '+href+' first, got '+hits.slice(0,150));wordExpressionQueries++;
+}
+console.log('PASS: '+wordExpressionQueries+' local and English word-choice search forms return their intended first internal-search result.');

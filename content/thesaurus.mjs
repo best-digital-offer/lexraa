@@ -1,3 +1,4 @@
+import {synonymEnglish,synonymLocalized} from "./synonym-enrichment.mjs";
 import {learningLocalizedWords} from "./language-learning-thesaurus.mjs";
 import {priorityWords,priorityLocalizedWords} from "./priority-thesaurus.mjs";
 // Meaning-specific synonyms, not interchangeable word lists. Examples are original.
@@ -22,7 +23,7 @@ export const words=[
 ["kind","adjective","Considerate or helpful toward others.",["considerate","caring","compassionate","thoughtful"],["unkind","cruel","inconsiderate"],"It was kind of you to make time for us.","Compassionate emphasizes concern for suffering. Considerate means accounting for others' needs. Kind also has a noun sense, meaning a type."],
 ["start","verb","To begin an activity or process.",["begin","commence","initiate","launch"],["finish","end","stop"],"We will start the meeting at nine.","Commence is formal; initiate suits a process or action; launch fits a new project or product. Finish means complete, while stop may mean ending before completion."],
 ["finish","verb","To bring an activity or task to completion.",["complete","conclude","finalize","wrap up"],["begin","start","initiate"],"We need to finish the draft before Friday.","Finalize implies settling remaining details. Conclude fits meetings or discussions. Wrap up is informal. Stopping a task is not necessarily finishing it."]
-,...priorityWords].map(([word,pos,meaning,synonyms,antonyms,example,note])=>({word,pos,meaning,synonyms,antonyms,example,note}));
+,...priorityWords].map(([word,pos,meaning,synonyms,antonyms,example,note])=>({word,pos,meaning,synonyms,antonyms,example,note,...synonymEnglish[word]}));
 const raw={
 fr:`happy|Content ou satisfait d’un résultat.|Pleased indique la satisfaction; delighted est plus fort; content exprime un bien-être tranquille.
 important|Qui mérite de l’attention ou a du poids.|Essential signifie indispensable; crucial implique que l’issue dépend de ce point.
@@ -153,4 +154,4 @@ beautiful|Maganda sa paningin o kaakit-akit sa estetika.|Elegant ay may pino at 
 brave|Handang humarap sa takot o hirap.|Courageous ay pagkilos kahit natatakot; daring ay pagbibigay-diin sa pagsasapalaran.
 difficult|Nangangailangan ng malaking pagsisikap o kaalaman.|Challenging ay maaaring magandang hamon; complex ay maraming magkakaugnay na bahagi; demanding ay nangangailangan ng malaking pagsisikap.`
 };
-export const localizedWords=Object.fromEntries(Object.entries(raw).map(([l,rows])=>[l,{...Object.fromEntries(rows.split("\n").map(row=>{const [word,meaning,note]=row.split("|");return [word,{meaning,note}]})),...priorityLocalizedWords[l],...learningLocalizedWords[l]}]));
+export const localizedWords=Object.fromEntries(Object.entries(raw).map(([l,rows])=>[l,{...Object.fromEntries(rows.split("\n").map(row=>{const [word,meaning,note]=row.split("|");return [word,{meaning,note}]})),...priorityLocalizedWords[l],...learningLocalizedWords[l],...synonymLocalized[l]}]));
