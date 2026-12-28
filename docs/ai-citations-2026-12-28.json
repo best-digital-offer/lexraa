@@ -1,0 +1,2866 @@
+{
+  "date": "2026-12-28",
+  "provider": "SE Ranking",
+  "scope": "Sample of returned AI citations and keyword gap rows; not exhaustive search or actual traffic",
+  "lexraa": {
+    "usLinkPresence": 76,
+    "allCitationRows": 176,
+    "uniquePaths": 66,
+    "countries": [
+      {
+        "source": "au",
+        "link": 5,
+        "summary": "AI Search overview — lexraa.com (AU • all engines): brand presence n/a, link presence 5, AI opportunity traffic 1, average position n/a."
+      },
+      {
+        "source": "uk",
+        "link": 36,
+        "summary": "AI Search overview — lexraa.com (UK • all engines): brand presence n/a, link presence 36, AI opportunity traffic 0, average position n/a."
+      },
+      {
+        "source": "ca",
+        "link": 23,
+        "summary": "AI Search overview — lexraa.com (CA • all engines): brand presence n/a, link presence 23, AI opportunity traffic 0, average position n/a."
+      },
+      {
+        "source": "de",
+        "link": 3,
+        "summary": "AI Search overview — lexraa.com (DE • all engines): brand presence n/a, link presence 3, AI opportunity traffic 0, average position n/a."
+      },
+      {
+        "source": "ph",
+        "link": 0,
+        "summary": "AI Search overview — lexraa.com (PH • all engines): brand presence n/a, link presence 0, AI opportunity traffic 0, average position n/a."
+      },
+      {
+        "source": "in",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (IN • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "fr",
+        "link": 6,
+        "summary": "AI Search overview — lexraa.com (FR • all engines): brand presence n/a, link presence 6, AI opportunity traffic 0, average position n/a."
+      },
+      {
+        "source": "es",
+        "link": 11,
+        "summary": "AI Search overview — lexraa.com (ES • all engines): brand presence n/a, link presence 11, AI opportunity traffic 1, average position n/a."
+      },
+      {
+        "source": "nl",
+        "link": 7,
+        "summary": "AI Search overview — lexraa.com (NL • all engines): brand presence n/a, link presence 7, AI opportunity traffic 0, average position n/a."
+      },
+      {
+        "source": "br",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (BR • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "it",
+        "link": 8,
+        "summary": "AI Search overview — lexraa.com (IT • all engines): brand presence 0, link presence 8, AI opportunity traffic 0, average position n/a."
+      },
+      {
+        "source": "id",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (ID • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "tr",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (TR • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "mx",
+        "link": 1,
+        "summary": "AI Search overview — lexraa.com (MX • all engines): brand presence n/a, link presence 1, AI opportunity traffic 6, average position n/a."
+      },
+      {
+        "source": "sa",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (SA • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "kr",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (KR • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "fi",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (FI • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "jp",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (JP • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "ru",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (RU • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      },
+      {
+        "source": "tw",
+        "link": null,
+        "summary": "AI Search overview — lexraa.com (TW • all engines): brand presence n/a, link presence n/a, AI opportunity traffic n/a, average position n/a."
+      }
+    ],
+    "engineCounts": [
+      {
+        "source": "au",
+        "engine": "chatgpt",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "au",
+        "engine": "ai-mode",
+        "total": 1,
+        "returned": 1,
+        "citations": 1
+      },
+      {
+        "source": "au",
+        "engine": "ai-overview",
+        "total": 1,
+        "returned": 1,
+        "citations": 1
+      },
+      {
+        "source": "au",
+        "engine": "perplexity",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "uk",
+        "engine": "ai-overview",
+        "total": 1,
+        "returned": 1,
+        "citations": 1
+      },
+      {
+        "source": "au",
+        "engine": "gemini",
+        "total": 3,
+        "returned": 3,
+        "citations": 3
+      },
+      {
+        "source": "uk",
+        "engine": "perplexity",
+        "total": 6,
+        "returned": 6,
+        "citations": 6
+      },
+      {
+        "source": "uk",
+        "engine": "chatgpt",
+        "total": 5,
+        "returned": 5,
+        "citations": 5
+      },
+      {
+        "source": "uk",
+        "engine": "ai-mode",
+        "total": 13,
+        "returned": 13,
+        "citations": 13
+      },
+      {
+        "source": "ca",
+        "engine": "ai-overview",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "ca",
+        "engine": "ai-mode",
+        "total": 4,
+        "returned": 4,
+        "citations": 4
+      },
+      {
+        "source": "uk",
+        "engine": "gemini",
+        "total": 11,
+        "returned": 11,
+        "citations": 11
+      },
+      {
+        "source": "ca",
+        "engine": "perplexity",
+        "total": 2,
+        "returned": 2,
+        "citations": 2
+      },
+      {
+        "source": "ca",
+        "engine": "gemini",
+        "total": 14,
+        "returned": 14,
+        "citations": 14
+      },
+      {
+        "source": "ca",
+        "engine": "chatgpt",
+        "total": 3,
+        "returned": 3,
+        "citations": 3
+      },
+      {
+        "source": "de",
+        "engine": "ai-mode",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "de",
+        "engine": "ai-overview",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "de",
+        "engine": "chatgpt",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "fr",
+        "engine": "ai-overview",
+        "total": 2,
+        "returned": 2,
+        "citations": 2
+      },
+      {
+        "source": "de",
+        "engine": "gemini",
+        "total": 3,
+        "returned": 3,
+        "citations": 3
+      },
+      {
+        "source": "de",
+        "engine": "perplexity",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "fr",
+        "engine": "chatgpt",
+        "total": 1,
+        "returned": 1,
+        "citations": 1
+      },
+      {
+        "source": "fr",
+        "engine": "ai-mode",
+        "total": 3,
+        "returned": 3,
+        "citations": 3
+      },
+      {
+        "source": "fr",
+        "engine": "perplexity",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "fr",
+        "engine": "gemini",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "es",
+        "engine": "ai-mode",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "es",
+        "engine": "ai-overview",
+        "total": 5,
+        "returned": 5,
+        "citations": 5
+      },
+      {
+        "source": "es",
+        "engine": "perplexity",
+        "total": 4,
+        "returned": 4,
+        "citations": 4
+      },
+      {
+        "source": "es",
+        "engine": "chatgpt",
+        "total": 1,
+        "returned": 1,
+        "citations": 1
+      },
+      {
+        "source": "es",
+        "engine": "gemini",
+        "total": 1,
+        "returned": 1,
+        "citations": 1
+      },
+      {
+        "source": "nl",
+        "engine": "ai-mode",
+        "total": 2,
+        "returned": 2,
+        "citations": 2
+      },
+      {
+        "source": "nl",
+        "engine": "ai-overview",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "nl",
+        "engine": "chatgpt",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "nl",
+        "engine": "gemini",
+        "total": 3,
+        "returned": 3,
+        "citations": 3
+      },
+      {
+        "source": "nl",
+        "engine": "perplexity",
+        "total": 2,
+        "returned": 2,
+        "citations": 2
+      },
+      {
+        "source": "it",
+        "engine": "ai-overview",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "it",
+        "engine": "ai-mode",
+        "total": 1,
+        "returned": 1,
+        "citations": 1
+      },
+      {
+        "source": "it",
+        "engine": "perplexity",
+        "total": 2,
+        "returned": 2,
+        "citations": 2
+      },
+      {
+        "source": "it",
+        "engine": "chatgpt",
+        "total": 2,
+        "returned": 2,
+        "citations": 2
+      },
+      {
+        "source": "mx",
+        "engine": "ai-overview",
+        "total": 1,
+        "returned": 1,
+        "citations": 1
+      },
+      {
+        "source": "it",
+        "engine": "gemini",
+        "total": 3,
+        "returned": 3,
+        "citations": 3
+      },
+      {
+        "source": "mx",
+        "engine": "ai-mode",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "mx",
+        "engine": "chatgpt",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "mx",
+        "engine": "gemini",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      },
+      {
+        "source": "mx",
+        "engine": "perplexity",
+        "total": 0,
+        "returned": 0,
+        "citations": 0
+      }
+    ],
+    "summary": {
+      "page": 45,
+      "redirect": 7,
+      "deferred": 14
+    },
+    "audit": [
+      {
+        "path": "/syd-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "au"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/what-does-ntn-mean-in-text-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 7,
+        "markets": [
+          "us",
+          "uk",
+          "fr"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-ima-mean-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/ftf-mean-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/cyc-mean-in-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "ca",
+          "it"
+        ],
+        "engines": [
+          "ai-mode"
+        ],
+        "reason": "Ambiguous acronym; prompt does not establish language or expansion."
+      },
+      {
+        "path": "/bev-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 6,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/bw-meaning-explained/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 14,
+        "markets": [
+          "us",
+          "uk",
+          "de",
+          "fr",
+          "es",
+          "nl"
+        ],
+        "engines": [
+          "ai-mode",
+          "perplexity",
+          "gemini",
+          "chatgpt",
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/dsl-meaning-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 6,
+        "markets": [
+          "us",
+          "au",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini",
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/mms-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 4,
+        "markets": [
+          "us",
+          "nl"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/dlt-slang-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/mk-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 5,
+        "markets": [
+          "us",
+          "uk",
+          "ca",
+          "it"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/fmp-meaning-in-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 6,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ],
+        "reason": "Multiple possible expansions; intent not independently verified."
+      },
+      {
+        "path": "/js-text-meaning-explained/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 5,
+        "markets": [
+          "us",
+          "uk",
+          "ca",
+          "es"
+        ],
+        "engines": [
+          "ai-mode",
+          "ai-overview",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-qty-mean/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "mx"
+        ],
+        "engines": [
+          "ai-mode",
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/op-meaning-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 5,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-cmp-mean-in-text-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/what-does-fn-mean/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "chatgpt"
+        ],
+        "reason": "Several incompatible meanings; exact slang intent not verified."
+      },
+      {
+        "path": "/gc-meaning-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "es"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/atp-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/swass-mean-in-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "chatgpt"
+        ],
+        "reason": "Vulgar slang, unsuitable without a stronger educational rationale and review."
+      },
+      {
+        "path": "/ion-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/meaning-of-asf-explained/",
+        "status": "redirect",
+        "destination": "/meaning-of-asf-slang/",
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/yh-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 7,
+        "markets": [
+          "us",
+          "uk",
+          "ca",
+          "nl",
+          "it"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/hn-meaning-in-text/",
+        "status": "redirect",
+        "destination": "/hn-meaning/",
+        "baseline": "missing",
+        "appearances": 9,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "perplexity",
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/ffs-mean-texting-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/gts-meaning-in-text-2/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/yw-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/stop-the-cap-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/sb-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 4,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/mbn-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/hy-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/pnp-meaning-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ],
+        "reason": "Potentially sexual/drug-related and ambiguous; separate editorial review."
+      },
+      {
+        "path": "/dw-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "nl"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/oms-text-mean/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/wwa-mean-in-text/",
+        "status": "redirect",
+        "destination": "/wwa-meaning-in-text/",
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "au"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/smexy-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-carts-mean-in-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "es"
+        ],
+        "engines": [
+          "gemini",
+          "perplexity"
+        ],
+        "reason": "Citation prompts include drug procurement; no matching safe editorial intent."
+      },
+      {
+        "path": "/jit-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "ca"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/toc-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "uk",
+          "nl"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/new-slang-lyrics/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "gemini"
+        ],
+        "reason": "Lyrics query outside the dictionary scope; no copyrighted lyrics copied."
+      },
+      {
+        "path": "/dws-meaning-in-slang/",
+        "status": "redirect",
+        "destination": "/dws-meaning-slang/",
+        "baseline": "redirect",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/ims-text-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/eiffel-tower-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "au"
+        ],
+        "engines": [
+          "gemini"
+        ],
+        "reason": "Explicit sexual query; outside launch scope."
+      },
+      {
+        "path": "/ph-mean-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "uk",
+          "ca"
+        ],
+        "engines": [
+          "perplexity",
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/pu-mean-on-snapchat/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/what-does-cfs-mean-in-texting/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/ssa-meaning/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "ai-mode"
+        ],
+        "reason": "Multiple institutional and slang meanings; prompt too broad."
+      },
+      {
+        "path": "/xo-mean-in-chat/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "ca"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/dt-mean-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 8,
+        "markets": [
+          "ca",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-ppl-stand-for/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/hmb-meaning-in-text-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/ttyl-mean-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 4,
+        "markets": [
+          "ca",
+          "de",
+          "fr"
+        ],
+        "engines": [
+          "gemini",
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/moots-mean-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "ca"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/jsp-mean-on-instagram/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "ca"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/owo-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "ca",
+          "es"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/ims-meaning-text-instagram/",
+        "status": "redirect",
+        "destination": "/ims-text-meaning/",
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "ca",
+          "it"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/torta-meaning-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "ca"
+        ],
+        "engines": [
+          "chatgpt"
+        ],
+        "reason": "Regional and potentially derogatory meanings need linguistic review."
+      },
+      {
+        "path": "/wyd-meaning-in-text/",
+        "status": "redirect",
+        "destination": "/what-does-wyd-mean-in-text/",
+        "baseline": "redirect",
+        "appearances": 4,
+        "markets": [
+          "fr",
+          "es"
+        ],
+        "engines": [
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/ema-meaning-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "fr"
+        ],
+        "engines": [
+          "ai-mode"
+        ],
+        "reason": "Unverified, ambiguous expansion."
+      },
+      {
+        "path": "/asl-mean-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "es"
+        ],
+        "engines": [
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/imao-on-tiktok/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "es"
+        ],
+        "engines": [
+          "perplexity"
+        ],
+        "reason": "Ambiguous (possibly typographic variant); evidence insufficient."
+      },
+      {
+        "path": "/sttm-meaning-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "es"
+        ],
+        "engines": [
+          "perplexity"
+        ],
+        "reason": "Prompt asks about STM, not STTM; no unverified assumption."
+      },
+      {
+        "path": "/304-slang-meaning/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "es"
+        ],
+        "engines": [
+          "perplexity"
+        ],
+        "reason": "Derogatory and adult-oriented prompt; editorial review before publication."
+      },
+      {
+        "path": "/noob-meaning-in-gaming/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "nl",
+          "it"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-pu-mean-on-snapchat/",
+        "status": "redirect",
+        "destination": "/pu-mean-on-snapchat/",
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "it"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/meaning-of-asf-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "it"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      }
+    ]
+  },
+  "grammarThat": {
+    "usLinkPresence": 169,
+    "usCitationRows": 172,
+    "worldwideKeywords": 5787,
+    "worldwideEstimatedTraffic": 7574,
+    "usCitedPaths": [
+      {
+        "path": "/jobsite-or-job-site/",
+        "appearances": 2
+      },
+      {
+        "path": "/modelling-or-modeling/",
+        "appearances": 1
+      },
+      {
+        "path": "/jw-meaning-in-text/",
+        "appearances": 2
+      },
+      {
+        "path": "/envolved-or-involved/",
+        "appearances": 1
+      },
+      {
+        "path": "/input-or-imput/",
+        "appearances": 3
+      },
+      {
+        "path": "/time-slot-vs-timeslot/",
+        "appearances": 1
+      },
+      {
+        "path": "/hu-meaning-in-text/",
+        "appearances": 11
+      },
+      {
+        "path": "/fw-meaning-in-text/",
+        "appearances": 4
+      },
+      {
+        "path": "/snm-meaning-in-text/",
+        "appearances": 3
+      },
+      {
+        "path": "/fwm-meaning-in-text/",
+        "appearances": 6
+      },
+      {
+        "path": "/cyc-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/thats-or-thats/",
+        "appearances": 1
+      },
+      {
+        "path": "/thus-far-vs-so-far/",
+        "appearances": 6
+      },
+      {
+        "path": "/mom-vs-mum/",
+        "appearances": 4
+      },
+      {
+        "path": "/by-which-or-in-which/",
+        "appearances": 3
+      },
+      {
+        "path": "/concurrent-vs-simultaneous/",
+        "appearances": 3
+      },
+      {
+        "path": "/ight-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/some-of-whom-or-some-of-who/",
+        "appearances": 2
+      },
+      {
+        "path": "/soo-vs-so/",
+        "appearances": 2
+      },
+      {
+        "path": "/happy-holiday-or-happy-holidays/",
+        "appearances": 3
+      },
+      {
+        "path": "/reschedule-to-or-reschedule-for/",
+        "appearances": 2
+      },
+      {
+        "path": "/oss-meaning-in-text/",
+        "appearances": 5
+      },
+      {
+        "path": "/unselect-or-deselect/",
+        "appearances": 1
+      },
+      {
+        "path": "/when-i-can-or-when-can-i/",
+        "appearances": 3
+      },
+      {
+        "path": "/so-do-i-vs-so-am-i/",
+        "appearances": 1
+      },
+      {
+        "path": "/fair-vs-good/",
+        "appearances": 3
+      },
+      {
+        "path": "/in-the-street-or-on-the-street/",
+        "appearances": 1
+      },
+      {
+        "path": "/ts-meaning-in-text/",
+        "appearances": 3
+      },
+      {
+        "path": "/sp-meaning-in-text/",
+        "appearances": 6
+      },
+      {
+        "path": "/at-the-house-vs-in-the-house/",
+        "appearances": 2
+      },
+      {
+        "path": "/deem-fit-meaning/",
+        "appearances": 1
+      },
+      {
+        "path": "/jc-meaning-in-text/",
+        "appearances": 3
+      },
+      {
+        "path": "/js-meaning-in-text/",
+        "appearances": 2
+      },
+      {
+        "path": "/giving-or-given/",
+        "appearances": 2
+      },
+      {
+        "path": "/she-has-or-she-have/",
+        "appearances": 1
+      },
+      {
+        "path": "/extensible-vs-extendible/",
+        "appearances": 2
+      },
+      {
+        "path": "/do-not-vs-dont/",
+        "appearances": 3
+      },
+      {
+        "path": "/better-than-or-better-then/",
+        "appearances": 2
+      },
+      {
+        "path": "/to-fast-or-too-fast/",
+        "appearances": 1
+      },
+      {
+        "path": "/their-life-or-their-lives/",
+        "appearances": 2
+      },
+      {
+        "path": "/on-friday-or-in-friday/",
+        "appearances": 1
+      },
+      {
+        "path": "/you-are-always-welcomed-vs-welcome/",
+        "appearances": 2
+      },
+      {
+        "path": "/leaned-or-leant/",
+        "appearances": 1
+      },
+      {
+        "path": "/analog-vs-analogue/",
+        "appearances": 1
+      },
+      {
+        "path": "/full-proof-or-foolproof/",
+        "appearances": 1
+      },
+      {
+        "path": "/its-called-vs-it-called/",
+        "appearances": 2
+      },
+      {
+        "path": "/ion-meaning-in-text/",
+        "appearances": 4
+      },
+      {
+        "path": "/bd-meaning-in-text/",
+        "appearances": 3
+      },
+      {
+        "path": "/sm-meaning-in-text/",
+        "appearances": 4
+      },
+      {
+        "path": "/otw-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/dw-meaning-in-text/",
+        "appearances": 2
+      },
+      {
+        "path": "/curb-vs-kerb/",
+        "appearances": 1
+      },
+      {
+        "path": "/xd-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/dtm-meaning-in-text/",
+        "appearances": 6
+      },
+      {
+        "path": "/wtm-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/hru-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/spoilt-vs-spoiled/",
+        "appearances": 1
+      },
+      {
+        "path": "/resister-vs-resistor/",
+        "appearances": 1
+      },
+      {
+        "path": "/emasculate-vs-demasculate/",
+        "appearances": 3
+      },
+      {
+        "path": "/pmo-meaning-in-text/",
+        "appearances": 4
+      },
+      {
+        "path": "/cmp-meaning-in-text/",
+        "appearances": 3
+      },
+      {
+        "path": "/imk-meaning-in-text/",
+        "appearances": 3
+      },
+      {
+        "path": "/imy-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/wp-content/uploads/2026/04/what-does-emasculate-mean-878x1024.webp",
+        "appearances": 1
+      },
+      {
+        "path": "/skull-or-scull/",
+        "appearances": 1
+      },
+      {
+        "path": "/hyb-meaning-in-text/",
+        "appearances": 2
+      },
+      {
+        "path": "/imao-meaning-in-text/",
+        "appearances": 2
+      },
+      {
+        "path": "/hm-meaning-in-text/",
+        "appearances": 2
+      },
+      {
+        "path": "/staying-connected-anywhere-portable-internet-solutions-for-modern-travelers/",
+        "appearances": 1
+      },
+      {
+        "path": "/wp-content/uploads/2026/05/when-to-use-marquee-vs-marquis-878x1024.webp",
+        "appearances": 1
+      },
+      {
+        "path": "/marquee-vs-marquis/",
+        "appearances": 1
+      },
+      {
+        "path": "/cartel-vs-mafia/",
+        "appearances": 1
+      },
+      {
+        "path": "/in-which-vs-where/",
+        "appearances": 1
+      },
+      {
+        "path": "/jp-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/mold-vs-mould/",
+        "appearances": 1
+      },
+      {
+        "path": "/ig-meaning-in-text/",
+        "appearances": 1
+      },
+      {
+        "path": "/calvary-vs-cavalry/",
+        "appearances": 1
+      },
+      {
+        "path": "/choir-vs-chorus/",
+        "appearances": 1
+      }
+    ],
+    "gapRows": [
+      {
+        "source": "ca",
+        "keyword": "wdym",
+        "volume": 990,
+        "difficulty": 9,
+        "position": 19,
+        "url": "https://grammarthat.com/wdym-meaning-in-text/"
+      },
+      {
+        "source": "ca",
+        "keyword": "imk",
+        "volume": 910,
+        "difficulty": 11,
+        "position": 10,
+        "url": "https://grammarthat.com/imk-meaning-in-text/"
+      },
+      {
+        "source": "ca",
+        "keyword": "snm",
+        "volume": 810,
+        "difficulty": 19,
+        "position": 20,
+        "url": "https://grammarthat.com/snm-meaning-in-text/"
+      },
+      {
+        "source": "ca",
+        "keyword": "so far",
+        "volume": 760,
+        "difficulty": 29,
+        "position": 36,
+        "url": "https://grammarthat.com/thus-far-vs-so-far/"
+      },
+      {
+        "source": "ca",
+        "keyword": "thats",
+        "volume": 740,
+        "difficulty": 15,
+        "position": 1,
+        "url": "https://grammarthat.com/thats-or-thats/"
+      },
+      {
+        "source": "ca",
+        "keyword": "mold vs mould",
+        "volume": 740,
+        "difficulty": 12,
+        "position": 32,
+        "url": "https://grammarthat.com/mold-vs-mould/"
+      },
+      {
+        "source": "ca",
+        "keyword": "reciever",
+        "volume": 720,
+        "difficulty": 27,
+        "position": 5,
+        "url": "https://grammarthat.com/receiver-vs-reciever/"
+      },
+      {
+        "source": "ca",
+        "keyword": "time slot",
+        "volume": 660,
+        "difficulty": 45,
+        "position": 5,
+        "url": "https://grammarthat.com/time-slot-vs-timeslot/"
+      },
+      {
+        "source": "ca",
+        "keyword": "ingrained",
+        "volume": 660,
+        "difficulty": 27,
+        "position": 27,
+        "url": "https://grammarthat.com/engrained-vs-ingrained/"
+      },
+      {
+        "source": "ca",
+        "keyword": "revaluation",
+        "volume": 660,
+        "difficulty": 20,
+        "position": 52,
+        "url": "https://grammarthat.com/reevaluation-vs-re-evaluation/"
+      },
+      {
+        "source": "uk",
+        "keyword": "aging or ageing",
+        "volume": 920,
+        "difficulty": 22,
+        "position": 1,
+        "url": "https://grammarthat.com/ageing-vs-aging/"
+      },
+      {
+        "source": "uk",
+        "keyword": "judgment or judgement",
+        "volume": 910,
+        "difficulty": 21,
+        "position": 44,
+        "url": "https://grammarthat.com/judgment-vs-judgement/"
+      },
+      {
+        "source": "uk",
+        "keyword": "imk",
+        "volume": 910,
+        "difficulty": 8,
+        "position": 18,
+        "url": "https://grammarthat.com/imk-meaning-in-text/"
+      },
+      {
+        "source": "uk",
+        "keyword": "imy",
+        "volume": 660,
+        "difficulty": 17,
+        "position": 20,
+        "url": "https://grammarthat.com/imy-meaning-in-text/"
+      },
+      {
+        "source": "uk",
+        "keyword": "canceled or cancelled",
+        "volume": 610,
+        "difficulty": 17,
+        "position": 34,
+        "url": "https://grammarthat.com/canceled-or-cancelled/"
+      },
+      {
+        "source": "uk",
+        "keyword": "dream past tense",
+        "volume": 590,
+        "difficulty": 8,
+        "position": 17,
+        "url": "https://grammarthat.com/dreamed-or-dreamt/"
+      },
+      {
+        "source": "uk",
+        "keyword": "gases or gasses",
+        "volume": 590,
+        "difficulty": 6,
+        "position": 25,
+        "url": "https://grammarthat.com/gases-or-gasses/"
+      },
+      {
+        "source": "uk",
+        "keyword": "hm means",
+        "volume": 590,
+        "difficulty": 7,
+        "position": 25,
+        "url": "https://grammarthat.com/hm-meaning-in-text/"
+      },
+      {
+        "source": "uk",
+        "keyword": "impatient or inpatient",
+        "volume": 590,
+        "difficulty": 12,
+        "position": 7,
+        "url": "https://grammarthat.com/impatient-vs-inpatient/"
+      },
+      {
+        "source": "uk",
+        "keyword": "past tense of dream",
+        "volume": 590,
+        "difficulty": 7,
+        "position": 15,
+        "url": "https://grammarthat.com/dreamed-or-dreamt/"
+      },
+      {
+        "source": "us",
+        "keyword": "hyb meaning",
+        "volume": 3600,
+        "difficulty": 41,
+        "position": 1,
+        "url": "https://grammarthat.com/hyb-meaning-in-text/"
+      },
+      {
+        "source": "us",
+        "keyword": "at the store",
+        "volume": 1600,
+        "difficulty": 39,
+        "position": 1,
+        "url": "https://grammarthat.com/in-the-store-or-at-the-store/"
+      },
+      {
+        "source": "us",
+        "keyword": "gases or gasses",
+        "volume": 1100,
+        "difficulty": 44,
+        "position": 14,
+        "url": "https://grammarthat.com/gases-or-gasses/"
+      },
+      {
+        "source": "us",
+        "keyword": "for who",
+        "volume": 990,
+        "difficulty": 29,
+        "position": 18,
+        "url": "https://grammarthat.com/for-who-or-for-whom/"
+      },
+      {
+        "source": "us",
+        "keyword": "all right vs alright",
+        "volume": 920,
+        "difficulty": 10,
+        "position": 45,
+        "url": "https://grammarthat.com/alright-vs-all-right/"
+      },
+      {
+        "source": "us",
+        "keyword": "aviation technology",
+        "volume": 880,
+        "difficulty": 20,
+        "position": 1,
+        "url": "https://grammarthat.com/aviation-tech-a-simplified-explainer-for-beginners-in-the-industry/"
+      },
+      {
+        "source": "us",
+        "keyword": "what is dtm",
+        "volume": 880,
+        "difficulty": 20,
+        "position": 1,
+        "url": "https://grammarthat.com/dtm-meaning-in-text/"
+      },
+      {
+        "source": "us",
+        "keyword": "as evidenced by",
+        "volume": 810,
+        "difficulty": 5,
+        "position": 6,
+        "url": "https://grammarthat.com/as-evidenced-by-or-as-evident-by/"
+      },
+      {
+        "source": "us",
+        "keyword": "what does imy",
+        "volume": 810,
+        "difficulty": 13,
+        "position": 15,
+        "url": "https://grammarthat.com/imy-meaning-in-text/"
+      },
+      {
+        "source": "us",
+        "keyword": "aging or ageing",
+        "volume": 740,
+        "difficulty": 29,
+        "position": 76,
+        "url": "https://grammarthat.com/ageing-vs-aging/"
+      },
+      {
+        "source": "in",
+        "keyword": "gas in hindi",
+        "volume": 920,
+        "difficulty": 33,
+        "position": 59,
+        "url": "https://grammarthat.com/gases-or-gasses/"
+      },
+      {
+        "source": "in",
+        "keyword": "keep in touch",
+        "volume": 810,
+        "difficulty": 15,
+        "position": 55,
+        "url": "https://grammarthat.com/stay-in-touch-vs-keep-in-touch/"
+      },
+      {
+        "source": "in",
+        "keyword": "canceled or cancelled",
+        "volume": 740,
+        "difficulty": 33,
+        "position": 48,
+        "url": "https://grammarthat.com/canceled-or-cancelled/"
+      },
+      {
+        "source": "in",
+        "keyword": "anywhere meaning",
+        "volume": 660,
+        "difficulty": 27,
+        "position": 20,
+        "url": "https://grammarthat.com/anywhere-or-any-where/"
+      },
+      {
+        "source": "in",
+        "keyword": "at house",
+        "volume": 590,
+        "difficulty": 26,
+        "position": 22,
+        "url": "https://grammarthat.com/at-the-house-vs-in-the-house/"
+      },
+      {
+        "source": "in",
+        "keyword": "for whom meaning",
+        "volume": 590,
+        "difficulty": 15,
+        "position": 43,
+        "url": "https://grammarthat.com/for-who-or-for-whom/"
+      },
+      {
+        "source": "in",
+        "keyword": "at my house or in my house",
+        "volume": 590,
+        "difficulty": 10,
+        "position": 24,
+        "url": "https://grammarthat.com/at-the-house-vs-in-the-house/"
+      },
+      {
+        "source": "in",
+        "keyword": "always welcome meaning",
+        "volume": 480,
+        "difficulty": 17,
+        "position": 15,
+        "url": "https://grammarthat.com/you-are-always-welcomed-vs-welcome/"
+      },
+      {
+        "source": "in",
+        "keyword": "mould or mold",
+        "volume": 480,
+        "difficulty": 29,
+        "position": 50,
+        "url": "https://grammarthat.com/mold-vs-mould/"
+      },
+      {
+        "source": "in",
+        "keyword": "ges meaning in hindi",
+        "volume": 480,
+        "difficulty": 19,
+        "position": 31,
+        "url": "https://grammarthat.com/gases-or-gasses/"
+      },
+      {
+        "source": "au",
+        "keyword": "ig meaning",
+        "volume": 880,
+        "difficulty": 11,
+        "position": 17,
+        "url": "https://grammarthat.com/ig-meaning-in-text/"
+      },
+      {
+        "source": "au",
+        "keyword": "fw",
+        "volume": 810,
+        "difficulty": 22,
+        "position": 23,
+        "url": "https://grammarthat.com/fw-meaning-in-text/"
+      },
+      {
+        "source": "au",
+        "keyword": "wdym meaning",
+        "volume": 720,
+        "difficulty": 15,
+        "position": 23,
+        "url": "https://grammarthat.com/wdym-meaning-in-text/"
+      },
+      {
+        "source": "au",
+        "keyword": "ingrained",
+        "volume": 660,
+        "difficulty": 27,
+        "position": 27,
+        "url": "https://grammarthat.com/engrained-vs-ingrained/"
+      },
+      {
+        "source": "au",
+        "keyword": "pmo meaning slang",
+        "volume": 660,
+        "difficulty": 19,
+        "position": 21,
+        "url": "https://grammarthat.com/pmo-meaning-in-text/"
+      },
+      {
+        "source": "au",
+        "keyword": "what does ig",
+        "volume": 610,
+        "difficulty": 21,
+        "position": 14,
+        "url": "https://grammarthat.com/ig-meaning-in-text/"
+      },
+      {
+        "source": "au",
+        "keyword": "deregister",
+        "volume": 590,
+        "difficulty": 14,
+        "position": 16,
+        "url": "https://grammarthat.com/unregister-vs-deregister/"
+      },
+      {
+        "source": "au",
+        "keyword": "keep in touch",
+        "volume": 590,
+        "difficulty": 14,
+        "position": 9,
+        "url": "https://grammarthat.com/stay-in-touch-vs-keep-in-touch/"
+      },
+      {
+        "source": "au",
+        "keyword": "snm",
+        "volume": 590,
+        "difficulty": 9,
+        "position": 23,
+        "url": "https://grammarthat.com/snm-meaning-in-text/"
+      },
+      {
+        "source": "au",
+        "keyword": "ageing meaning",
+        "volume": 590,
+        "difficulty": 38,
+        "position": 27,
+        "url": "https://grammarthat.com/ageing-vs-aging/"
+      },
+      {
+        "source": "de",
+        "keyword": "dreamed",
+        "volume": 720,
+        "difficulty": 11,
+        "position": 1,
+        "url": "https://grammarthat.com/dreamed-or-dreamt/"
+      },
+      {
+        "source": "de",
+        "keyword": "alright v all right",
+        "volume": 590,
+        "difficulty": 15,
+        "position": 41,
+        "url": "https://grammarthat.com/alright-vs-all-right/"
+      },
+      {
+        "source": "de",
+        "keyword": "f/s meaning",
+        "volume": 590,
+        "difficulty": 24,
+        "position": 47,
+        "url": "https://grammarthat.com/sfs-meaning-in-text/"
+      },
+      {
+        "source": "de",
+        "keyword": "apologize or apologise",
+        "volume": 590,
+        "difficulty": 24,
+        "position": 1,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "de",
+        "keyword": "imk meaning",
+        "volume": 590,
+        "difficulty": 12,
+        "position": 6,
+        "url": "https://grammarthat.com/imk-meaning-in-text/"
+      },
+      {
+        "source": "de",
+        "keyword": "judgement or judgment",
+        "volume": 590,
+        "difficulty": 32,
+        "position": 56,
+        "url": "https://grammarthat.com/judgment-vs-judgement/"
+      },
+      {
+        "source": "de",
+        "keyword": "apologise or apologize",
+        "volume": 590,
+        "difficulty": 20,
+        "position": 33,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "de",
+        "keyword": "inpati",
+        "volume": 590,
+        "difficulty": 10,
+        "position": 18,
+        "url": "https://grammarthat.com/impatient-vs-inpatient/"
+      },
+      {
+        "source": "de",
+        "keyword": "apologies or apologize",
+        "volume": 590,
+        "difficulty": 20,
+        "position": 19,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "de",
+        "keyword": "apologizes or apologies",
+        "volume": 590,
+        "difficulty": 19,
+        "position": 17,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "ph",
+        "keyword": "choir meaning",
+        "volume": 990,
+        "difficulty": 32,
+        "position": 63,
+        "url": "https://grammarthat.com/choir-vs-chorus/"
+      },
+      {
+        "source": "ph",
+        "keyword": "in which",
+        "volume": 920,
+        "difficulty": 15,
+        "position": 25,
+        "url": "https://grammarthat.com/in-which-vs-where/"
+      },
+      {
+        "source": "ph",
+        "keyword": "rescheduled",
+        "volume": 880,
+        "difficulty": 10,
+        "position": 18,
+        "url": "https://grammarthat.com/reschedule-to-or-reschedule-for/"
+      },
+      {
+        "source": "ph",
+        "keyword": "forgo",
+        "volume": 880,
+        "difficulty": 19,
+        "position": 19,
+        "url": "https://grammarthat.com/forgo-vs-forego/"
+      },
+      {
+        "source": "ph",
+        "keyword": "ingrained",
+        "volume": 810,
+        "difficulty": 11,
+        "position": 28,
+        "url": "https://grammarthat.com/engrained-vs-ingrained/"
+      },
+      {
+        "source": "ph",
+        "keyword": "so far meaning",
+        "volume": 720,
+        "difficulty": 10,
+        "position": 74,
+        "url": "https://grammarthat.com/thus-far-vs-so-far/"
+      },
+      {
+        "source": "ph",
+        "keyword": "imy",
+        "volume": 610,
+        "difficulty": 29,
+        "position": 38,
+        "url": "https://grammarthat.com/imy-meaning-in-text/"
+      },
+      {
+        "source": "ph",
+        "keyword": "wydm meaning in chat",
+        "volume": 590,
+        "difficulty": 20,
+        "position": 8,
+        "url": "https://grammarthat.com/wdym-meaning-in-text/"
+      },
+      {
+        "source": "ph",
+        "keyword": "ig in chat meaning",
+        "volume": 590,
+        "difficulty": 8,
+        "position": 59,
+        "url": "https://grammarthat.com/ig-meaning-in-text/"
+      },
+      {
+        "source": "ph",
+        "keyword": "reciever",
+        "volume": 590,
+        "difficulty": 19,
+        "position": 1,
+        "url": "https://grammarthat.com/receiver-vs-reciever/"
+      },
+      {
+        "source": "fr",
+        "keyword": "do not",
+        "volume": 590,
+        "difficulty": 11,
+        "position": 17,
+        "url": "https://grammarthat.com/do-not-vs-dont/"
+      },
+      {
+        "source": "fr",
+        "keyword": "spelt or spelled",
+        "volume": 590,
+        "difficulty": 10,
+        "position": 17,
+        "url": "https://grammarthat.com/spelt-or-spelled/"
+      },
+      {
+        "source": "fr",
+        "keyword": "timeslot",
+        "volume": 590,
+        "difficulty": 44,
+        "position": 1,
+        "url": "https://grammarthat.com/time-slot-vs-timeslot/"
+      },
+      {
+        "source": "fr",
+        "keyword": "modelling or modeling",
+        "volume": 590,
+        "difficulty": 15,
+        "position": 8,
+        "url": "https://grammarthat.com/modelling-or-modeling/"
+      },
+      {
+        "source": "fr",
+        "keyword": "leaned",
+        "volume": 480,
+        "difficulty": 20,
+        "position": 22,
+        "url": "https://grammarthat.com/leaned-or-leant/"
+      },
+      {
+        "source": "fr",
+        "keyword": "cartel mafia",
+        "volume": 480,
+        "difficulty": 11,
+        "position": 58,
+        "url": "https://grammarthat.com/cartel-vs-mafia/"
+      },
+      {
+        "source": "fr",
+        "keyword": "pajama vs",
+        "volume": 480,
+        "difficulty": 20,
+        "position": 1,
+        "url": "https://grammarthat.com/pajamas-vs-pyjamas/"
+      },
+      {
+        "source": "fr",
+        "keyword": "imput",
+        "volume": 470,
+        "difficulty": 16,
+        "position": 1,
+        "url": "https://grammarthat.com/input-or-imput/"
+      },
+      {
+        "source": "fr",
+        "keyword": "she have",
+        "volume": 390,
+        "difficulty": 10,
+        "position": 1,
+        "url": "https://grammarthat.com/she-has-or-she-have/"
+      },
+      {
+        "source": "fr",
+        "keyword": "mold meaning",
+        "volume": 390,
+        "difficulty": 27,
+        "position": 17,
+        "url": "https://grammarthat.com/mold-vs-mould/"
+      },
+      {
+        "source": "es",
+        "keyword": "apologise or apologize",
+        "volume": 590,
+        "difficulty": 10,
+        "position": 17,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "es",
+        "keyword": "apology or apologies",
+        "volume": 590,
+        "difficulty": 10,
+        "position": 65,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "es",
+        "keyword": "apologies or apologise",
+        "volume": 590,
+        "difficulty": 10,
+        "position": 5,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "es",
+        "keyword": "apologies or apologize",
+        "volume": 590,
+        "difficulty": 29,
+        "position": 12,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "es",
+        "keyword": "modelling or modeling",
+        "volume": 480,
+        "difficulty": 15,
+        "position": 6,
+        "url": "https://grammarthat.com/modelling-or-modeling/"
+      },
+      {
+        "source": "es",
+        "keyword": "modeling or modelling",
+        "volume": 480,
+        "difficulty": 14,
+        "position": 8,
+        "url": "https://grammarthat.com/modelling-or-modeling/"
+      },
+      {
+        "source": "es",
+        "keyword": "leapt meaning",
+        "volume": 480,
+        "difficulty": 20,
+        "position": 6,
+        "url": "https://grammarthat.com/leapt-or-leaped/"
+      },
+      {
+        "source": "es",
+        "keyword": "imput",
+        "volume": 440,
+        "difficulty": 22,
+        "position": 9,
+        "url": "https://grammarthat.com/input-or-imput/"
+      },
+      {
+        "source": "es",
+        "keyword": "aging or ageing",
+        "volume": 390,
+        "difficulty": 28,
+        "position": 15,
+        "url": "https://grammarthat.com/ageing-vs-aging/"
+      },
+      {
+        "source": "es",
+        "keyword": "wdym",
+        "volume": 330,
+        "difficulty": 11,
+        "position": 64,
+        "url": "https://grammarthat.com/wdym-meaning-in-text/"
+      },
+      {
+        "source": "nl",
+        "keyword": "day off",
+        "volume": 660,
+        "difficulty": 28,
+        "position": 28,
+        "url": "https://grammarthat.com/day-off-vs-off-day/"
+      },
+      {
+        "source": "nl",
+        "keyword": "their lives",
+        "volume": 590,
+        "difficulty": 8,
+        "position": 1,
+        "url": "https://grammarthat.com/their-life-or-their-lives/"
+      },
+      {
+        "source": "nl",
+        "keyword": "marquee meaning",
+        "volume": 590,
+        "difficulty": 41,
+        "position": 33,
+        "url": "https://grammarthat.com/marquee-vs-marquis/"
+      },
+      {
+        "source": "nl",
+        "keyword": "marquee definition",
+        "volume": 590,
+        "difficulty": 24,
+        "position": 24,
+        "url": "https://grammarthat.com/marquee-vs-marquis/"
+      },
+      {
+        "source": "nl",
+        "keyword": "alright or all right",
+        "volume": 480,
+        "difficulty": 14,
+        "position": 45,
+        "url": "https://grammarthat.com/alright-vs-all-right/"
+      },
+      {
+        "source": "nl",
+        "keyword": "ageing or aging",
+        "volume": 480,
+        "difficulty": 9,
+        "position": 17,
+        "url": "https://grammarthat.com/ageing-vs-aging/"
+      },
+      {
+        "source": "nl",
+        "keyword": "apologise or apologize",
+        "volume": 480,
+        "difficulty": 15,
+        "position": 13,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "nl",
+        "keyword": "what is called",
+        "volume": 480,
+        "difficulty": 27,
+        "position": 9,
+        "url": "https://grammarthat.com/its-called-vs-it-called/"
+      },
+      {
+        "source": "nl",
+        "keyword": "you are welcomed",
+        "volume": 390,
+        "difficulty": 11,
+        "position": 6,
+        "url": "https://grammarthat.com/you-are-always-welcomed-vs-welcome/"
+      },
+      {
+        "source": "nl",
+        "keyword": "dreamed",
+        "volume": 390,
+        "difficulty": 10,
+        "position": 10,
+        "url": "https://grammarthat.com/dreamed-or-dreamt/"
+      },
+      {
+        "source": "it",
+        "keyword": "dreamed",
+        "volume": 760,
+        "difficulty": 10,
+        "position": 44,
+        "url": "https://grammarthat.com/dreamed-or-dreamt/"
+      },
+      {
+        "source": "it",
+        "keyword": "wdym",
+        "volume": 660,
+        "difficulty": 11,
+        "position": 52,
+        "url": "https://grammarthat.com/wdym-meaning-in-text/"
+      },
+      {
+        "source": "it",
+        "keyword": "aging or ageing",
+        "volume": 480,
+        "difficulty": 16,
+        "position": 4,
+        "url": "https://grammarthat.com/ageing-vs-aging/"
+      },
+      {
+        "source": "it",
+        "keyword": "mold meaning",
+        "volume": 480,
+        "difficulty": 39,
+        "position": 41,
+        "url": "https://grammarthat.com/mold-vs-mould/"
+      },
+      {
+        "source": "it",
+        "keyword": "morning or good morning",
+        "volume": 480,
+        "difficulty": 10,
+        "position": 4,
+        "url": "https://grammarthat.com/good-morning-or-goodmorning/"
+      },
+      {
+        "source": "it",
+        "keyword": "good morning or good morning",
+        "volume": 480,
+        "difficulty": 10,
+        "position": 6,
+        "url": "https://grammarthat.com/good-morning-or-goodmorning/"
+      },
+      {
+        "source": "it",
+        "keyword": "do not",
+        "volume": 480,
+        "difficulty": 10,
+        "position": 76,
+        "url": "https://grammarthat.com/do-not-vs-dont/"
+      },
+      {
+        "source": "it",
+        "keyword": "does not",
+        "volume": 480,
+        "difficulty": 10,
+        "position": 28,
+        "url": "https://grammarthat.com/do-not-vs-dont/"
+      },
+      {
+        "source": "it",
+        "keyword": "good bay",
+        "volume": 390,
+        "difficulty": 29,
+        "position": 47,
+        "url": "https://grammarthat.com/goodbye-vs-good-bye-vs-good-bye/"
+      },
+      {
+        "source": "it",
+        "keyword": "leapt meaning",
+        "volume": 390,
+        "difficulty": 9,
+        "position": 1,
+        "url": "https://grammarthat.com/leapt-or-leaped/"
+      },
+      {
+        "source": "id",
+        "keyword": "do not",
+        "volume": 880,
+        "difficulty": 12,
+        "position": 1,
+        "url": "https://grammarthat.com/do-not-vs-dont/"
+      },
+      {
+        "source": "id",
+        "keyword": "does not",
+        "volume": 810,
+        "difficulty": 12,
+        "position": 12,
+        "url": "https://grammarthat.com/do-not-vs-dont/"
+      },
+      {
+        "source": "mx",
+        "keyword": "pmo meaning",
+        "volume": 590,
+        "difficulty": 27,
+        "position": 14,
+        "url": "https://grammarthat.com/pmo-meaning-in-text/"
+      },
+      {
+        "source": "mx",
+        "keyword": "hru meaning",
+        "volume": 480,
+        "difficulty": 8,
+        "position": 25,
+        "url": "https://grammarthat.com/hru-meaning-in-text/"
+      },
+      {
+        "source": "mx",
+        "keyword": "she has",
+        "volume": 320,
+        "difficulty": 10,
+        "position": 20,
+        "url": "https://grammarthat.com/she-has-or-she-have/"
+      },
+      {
+        "source": "br",
+        "keyword": "she has",
+        "volume": 660,
+        "difficulty": 9,
+        "position": 1,
+        "url": "https://grammarthat.com/she-has-or-she-have/"
+      },
+      {
+        "source": "br",
+        "keyword": "emasculating",
+        "volume": 590,
+        "difficulty": 26,
+        "position": 15,
+        "url": "https://grammarthat.com/emasculate-vs-demasculate/"
+      },
+      {
+        "source": "br",
+        "keyword": "plural de gas",
+        "volume": 480,
+        "difficulty": 8,
+        "position": 42,
+        "url": "https://grammarthat.com/gases-or-gasses/"
+      },
+      {
+        "source": "br",
+        "keyword": "leapt meaning",
+        "volume": 390,
+        "difficulty": 7,
+        "position": 1,
+        "url": "https://grammarthat.com/leapt-or-leaped/"
+      },
+      {
+        "source": "br",
+        "keyword": "alright or all right",
+        "volume": 320,
+        "difficulty": 7,
+        "position": 28,
+        "url": "https://grammarthat.com/alright-vs-all-right/"
+      },
+      {
+        "source": "br",
+        "keyword": "dreamed or dreamt",
+        "volume": 260,
+        "difficulty": 9,
+        "position": 1,
+        "url": "https://grammarthat.com/dreamed-or-dreamt/"
+      },
+      {
+        "source": "br",
+        "keyword": "patron meaning",
+        "volume": 260,
+        "difficulty": 9,
+        "position": 19,
+        "url": "https://grammarthat.com/patron-vs-benefactor/"
+      },
+      {
+        "source": "br",
+        "keyword": "evaluation meaning",
+        "volume": 170,
+        "difficulty": 10,
+        "position": 16,
+        "url": "https://grammarthat.com/reevaluation-vs-re-evaluation/"
+      },
+      {
+        "source": "br",
+        "keyword": "ight meaning",
+        "volume": 140,
+        "difficulty": 6,
+        "position": 1,
+        "url": "https://grammarthat.com/ight-meaning-in-text/"
+      },
+      {
+        "source": "br",
+        "keyword": "o'que significa ig em ingles",
+        "volume": 110,
+        "difficulty": 10,
+        "position": 1,
+        "url": "https://grammarthat.com/ig-meaning-in-text/"
+      },
+      {
+        "source": "sa",
+        "keyword": "mold meaning",
+        "volume": 480,
+        "difficulty": 25,
+        "position": 27,
+        "url": "https://grammarthat.com/mold-vs-mould/"
+      },
+      {
+        "source": "sa",
+        "keyword": "what is this called",
+        "volume": 480,
+        "difficulty": 18,
+        "position": 20,
+        "url": "https://grammarthat.com/its-called-vs-it-called/"
+      },
+      {
+        "source": "sa",
+        "keyword": "happy holiday",
+        "volume": 390,
+        "difficulty": 23,
+        "position": 1,
+        "url": "https://grammarthat.com/happy-holiday-or-happy-holidays/"
+      },
+      {
+        "source": "sa",
+        "keyword": "she has or have",
+        "volume": 170,
+        "difficulty": 9,
+        "position": 1,
+        "url": "https://grammarthat.com/she-has-or-she-have/"
+      },
+      {
+        "source": "sa",
+        "keyword": "imy meaning",
+        "volume": 170,
+        "difficulty": 19,
+        "position": 6,
+        "url": "https://grammarthat.com/imy-meaning-in-text/"
+      },
+      {
+        "source": "sa",
+        "keyword": "analogue meaning",
+        "volume": 140,
+        "difficulty": 10,
+        "position": 6,
+        "url": "https://grammarthat.com/analog-vs-analogue/"
+      },
+      {
+        "source": "sa",
+        "keyword": "define ig",
+        "volume": 140,
+        "difficulty": 19,
+        "position": 22,
+        "url": "https://grammarthat.com/ig-meaning-in-text/"
+      },
+      {
+        "source": "sa",
+        "keyword": "envision meaning",
+        "volume": 110,
+        "difficulty": 27,
+        "position": 16,
+        "url": "https://grammarthat.com/invision-or-envision/"
+      },
+      {
+        "source": "sa",
+        "keyword": "she has",
+        "volume": 110,
+        "difficulty": 10,
+        "position": 2,
+        "url": "https://grammarthat.com/she-has-or-she-have/"
+      },
+      {
+        "source": "sa",
+        "keyword": "meaning of sp",
+        "volume": 110,
+        "difficulty": 19,
+        "position": 20,
+        "url": "https://grammarthat.com/sp-meaning-in-text/"
+      },
+      {
+        "source": "tr",
+        "keyword": "happy holidays ne demek",
+        "volume": 390,
+        "difficulty": 10,
+        "position": 15,
+        "url": "https://grammarthat.com/happy-holiday-or-happy-holidays/"
+      },
+      {
+        "source": "ru",
+        "keyword": "wdym",
+        "volume": 290,
+        "difficulty": 10,
+        "position": 21,
+        "url": "https://grammarthat.com/wdym-meaning-in-text/"
+      },
+      {
+        "source": "ru",
+        "keyword": "all correct",
+        "volume": 170,
+        "difficulty": 9,
+        "position": 62,
+        "url": "https://grammarthat.com/alright-vs-all-right/"
+      },
+      {
+        "source": "ru",
+        "keyword": "better than",
+        "volume": 140,
+        "difficulty": 15,
+        "position": 1,
+        "url": "https://grammarthat.com/better-than-or-better-then/"
+      },
+      {
+        "source": "fi",
+        "keyword": "pmo meaning",
+        "volume": 480,
+        "difficulty": 44,
+        "position": 32,
+        "url": "https://grammarthat.com/pmo-meaning-in-text/"
+      },
+      {
+        "source": "fi",
+        "keyword": "wdym meaning",
+        "volume": 480,
+        "difficulty": 11,
+        "position": 22,
+        "url": "https://grammarthat.com/wdym-meaning-in-text/"
+      },
+      {
+        "source": "fi",
+        "keyword": "ig meaning",
+        "volume": 480,
+        "difficulty": 19,
+        "position": 14,
+        "url": "https://grammarthat.com/ig-meaning-in-text/"
+      },
+      {
+        "source": "fi",
+        "keyword": "pmo lyhenne",
+        "volume": 170,
+        "difficulty": 7,
+        "position": 13,
+        "url": "https://grammarthat.com/pmo-meaning-in-text/"
+      },
+      {
+        "source": "fi",
+        "keyword": "modelling or modeling",
+        "volume": 170,
+        "difficulty": 18,
+        "position": 6,
+        "url": "https://grammarthat.com/modelling-or-modeling/"
+      },
+      {
+        "source": "fi",
+        "keyword": "apologize or apologise",
+        "volume": 140,
+        "difficulty": 19,
+        "position": 12,
+        "url": "https://grammarthat.com/apologize-vs-apologise/"
+      },
+      {
+        "source": "fi",
+        "keyword": "savor",
+        "volume": 140,
+        "difficulty": 9,
+        "position": 58,
+        "url": "https://grammarthat.com/savor-vs-saver/"
+      }
+    ]
+  }
+}

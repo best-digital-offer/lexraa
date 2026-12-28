@@ -176,6 +176,31 @@
       "source": "/what-does-tbt-mean-in-text/",
       "destination": "/tbt-mean-in-text/",
       "permanent": true
+    },
+    {
+      "source": "/meaning-of-asf-explained/",
+      "destination": "/meaning-of-asf-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/hn-meaning-in-text/",
+      "destination": "/hn-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/wwa-mean-in-text/",
+      "destination": "/wwa-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/ims-meaning-text-instagram/",
+      "destination": "/ims-text-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-pu-mean-on-snapchat/",
+      "destination": "/pu-mean-on-snapchat/",
+      "permanent": true
     }
   ]
 }

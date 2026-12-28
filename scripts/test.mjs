@@ -1,3 +1,5 @@
+import {aiEntries,aiTranslations} from "../content/ai-citation-expansion.mjs";
+import {aiGuides,aiLocalGuides} from "../content/ai-comparison-guides.mjs";
 import {researchEntries,researchTranslations,localeEntryEnhancements} from "../content/seo-research-expansion.mjs";
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
@@ -15,8 +17,9 @@ import {locales,toolsCopy,categoryNames} from '../content/locales.mjs';
 import {translations} from '../content/translations.mjs';
 import {toolSlugs,toolDescriptions,emojis} from '../content/tool-data.mjs';
 const root=path.resolve('dist');
-for(const [_,slug] of [...recoveryEntries,...recoveredEntries3,...socialSearchEntries,...researchEntries])assert(existsSync(path.join(root,slug,'index.html')));
-for(const g of competitorGuides)assert(existsSync(path.join(root,'guides',g.slug,'index.html')));
+for(const [_,slug] of [...recoveryEntries,...recoveredEntries3,...socialSearchEntries,...researchEntries,...aiEntries])assert(existsSync(path.join(root,slug,'index.html')));
+for(const g of [...competitorGuides,...aiGuides])assert(existsSync(path.join(root,'guides',g.slug,'index.html')));
+for(const [l,gs] of Object.entries(aiLocalGuides))for(const g of gs){assert(existsSync(path.join(root,l,"guides",g.slug,"index.html")));assert(g.sections.length>=4);}
 for(const [l,gs] of Object.entries(localizedCompetitorGuides))for(const g of gs)assert(existsSync(path.join(root,l,'guides',g.slug,'index.html')));
 for(const [l,es] of Object.entries(nativeEntries))for(const e of es){const f=path.join(root,l,e.slug,'index.html');assert(existsSync(f));const html=readFileSync(f,'utf8');assert(html.includes('lang="'+l+'" dir='));assert(!existsSync(path.join(root,e.slug,'index.html')));assert(html.includes('/'+l+'/guides/'+marketGuides[l][0].slug+'/'));}
 for(const [l,gs] of Object.entries(marketGuides))for(const g of gs){assert(existsSync(path.join(root,l,'guides',g.slug,'index.html')));assert(g.sections.length>=4);assert(Object.values(marketCopy[l]).every(Boolean));}
@@ -41,7 +44,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -91,3 +94,20 @@ for(const l of Object.keys(locales)){
  assert(revData.entries.every(e=>!reviewTerms.has(e.term)),l+' reverse excludes review terms');
 }
 console.log('PASS', pages,'HTML pages; checked',links,'internal href/src/action links; all locale and tool data valid.');
+
+// Verify exact historical citations, redirects, and live-only discovery directory.
+const audit=JSON.parse(readFileSync('docs/ai-citations-2026-12-28.json','utf8')).lexraa.audit;
+const redirectConfig=JSON.parse(readFileSync('vercel.json','utf8')).redirects;
+const masterSitemap=readFileSync(path.join(root,'sitemap-en.xml'),'utf8');
+for(const a of audit){
+ const file=path.join(root,a.path,'index.html');
+ if(a.status==='page'){assert(existsSync(file),a.path);assert(masterSitemap.includes('<loc>https://lexraa.com'+a.path+'</loc>'));}
+ else if(a.status==='redirect'){const r=redirectConfig.find(x=>x.source===a.path);assert(r?.permanent && r.destination===a.destination);assert(existsSync(path.join(root,r.destination,'index.html')));assert(!masterSitemap.includes('<loc>https://lexraa.com'+a.path+'</loc>'));}
+ else {assert(!existsSync(file));assert(!redirectConfig.some(r=>r.source===a.path));}
+}
+const llms=path.join(root,'llms.txt');
+assert.equal(existsSync(llms),process.env.LEXRAA_INDEXABLE==='true');
+if(existsSync(llms)) for(const m of readFileSync(llms,'utf8').matchAll(/https:\/\/lexraa\.com(\/[^) ]+)/g)){
+ const f=path.join(root,m[1]);assert(existsSync(f),m[1]+' llms.txt path');
+}
+console.log('PASS: all 66 AI-cited paths reconciled; canonical sitemap and live-only editorial directory verified.');

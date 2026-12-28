@@ -1,3 +1,4 @@
+import {aiReferences,aiExtraEnglish} from "../content/ai-citation-expansion.mjs";
 import {localeEntryEnhancements, researchReferences, localeResearchReferences} from "../content/seo-research-expansion.mjs";
 import {mkdirSync,writeFileSync,readFileSync,rmSync,cpSync,existsSync} from 'node:fs';
 import path from 'node:path';
@@ -118,6 +119,9 @@ const clusters=[
 ['I wish you the best','If time permits','Token of appreciation','I appreciate it','Keep me posted'],
 ['Gabut','YTTA','CMIIW','NT','Worth it','Effort','Chill','Random','FOMO'],
 ['TLDR','PPL','IDK','FYI','TBH','JK','IMHO'],
+['ION','IDK','NVM','YW','MBN','GTS'],
+['HYB','HRU','HBY','WBU','WYD','YW'],
+['SB','PU','CFS','JSP','DM','IG','GC','GTS'],
 ['SFW','NSFW','DNI','WYLL','ASL','WYA','OTP','DM'],
 ['NTR','MILF','FUPA','Body count','DP','DSL','Smexy','NSFW'],
 ['Foid','Thot','JFC','FYM','STFU','Looksmaxxing'],
@@ -136,9 +140,9 @@ function sourceBlock(sources,locale='en'){
  return '<div class="sources"><p><strong>'+esc(marketCopy[locale].refs)+'</strong></p><ul>'+sources.map(([name,url])=>'<li>'+link(url,name)+'</li>').join('')+'</ul></div>';
 }
 function entry(r){
- const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),enh=localeEntryEnhancements[l]?.[e.term]||{},title=enh.title||qTitle(l,e.term,e.category),links=relatedTerms(list,e);
+ const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),enh=localeEntryEnhancements[l]?.[e.term]||(l==='en'?aiExtraEnglish[e.term]:null)||{},title=enh.title||qTitle(l,e.term,e.category),links=relatedTerms(list,e);
  const generalTerms=new Set(['BW','FTF','TTYL','TLDR','WBU','BRB','LOL','AFK','FYI','TBT','TBH','WYD','LMK','IDK','OP','AMA','ILY','NVM','OFC','HMU','PPL','ETA','IRL','DM']);
- const refs=localeResearchReferences[l]?.[e.term] || researchReferences[e.term] || (e.native?guideByLang[l].find(g=>g.market)?.sources:null) || recoveryReferences3[e.term] || contextualReferences[e.term] || entryReferences[e.term] || (generalTerms.has(e.term)?[['Webopedia — texting abbreviation reference','https://www.webopedia.com/reference/text-abbreviations/']]:[]);
+ const refs=localeResearchReferences[l]?.[e.term] || researchReferences[e.term] || aiReferences[e.term] || (e.native?guideByLang[l].find(g=>g.market)?.sources:null) || recoveryReferences3[e.term] || contextualReferences[e.term] || entryReferences[e.term] || (generalTerms.has(e.term)?[['Webopedia — texting abbreviation reference','https://www.webopedia.com/reference/text-abbreviations/']]:[]);
  const sources=(l==='en'?'<div class="sources"><p>Lexraa’s examples are original illustrations. Meanings can vary across communities. '+link('/editorial-policy/','How we write entries')+'.</p></div>':'')+sourceBlock(refs,l);
  const usefulGuides=(guideByLang[l]||[]).filter(g=>g.terms.includes(e.term)||(e.native&&g.market)).sort((a,b)=>Number(!!b.market)-Number(!!a.market)).slice(0,2);
  const moreReading=usefulGuides.length?'<section class="entry-reading"><h2>'+esc(t.guides)+'</h2><ul>'+usefulGuides.map(g=>'<li>'+link(p(l,guideSlug(g)),g.title)+'</li>').join('')+'</ul></section>':'';
@@ -215,6 +219,11 @@ writeFileSync(path.join(root,'404.html'),shell({l:'en',slug:'404',type:'404'},'P
 const xmlHeader='<?xml version="1.0" encoding="UTF-8"?>';
 for(const l of langs){const urls=[...routes.entries()].filter(([_,r])=>r.l===l&&r.type!=='search');writeFileSync(path.join(root,'sitemap-'+l+'.xml'),xmlHeader+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+urls.map(([url,r])=>'<url><loc>'+base+url+'</loc>'+alternate(l,r.slug).map(x=>'<xhtml:link rel="alternate" hreflang="'+x+'" href="'+canonical(x,r.slug)+'"/>').join('')+(available('en',r.slug)?'<xhtml:link rel="alternate" hreflang="x-default" href="'+canonical('en',r.slug)+'"/>':'')+'</url>').join('')+'</urlset>');}
 writeFileSync(path.join(root,'sitemap.xml'),xmlHeader+'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+langs.map(l=>'<sitemap><loc>'+base+'/sitemap-'+l+'.xml</loc></sitemap>').join('')+'</sitemapindex>');
+// Optional machine-readable editorial directory; no claims about AI indexing.
+if(live){
+ const aiDirectory=['# Lexraa','> Original language reference: texting abbreviations, everyday English and regional language learning. Examples are editorial illustrations; context matters.','## Core reference','- [Dictionary]('+base+'/dictionary/): Definitions and original examples.','- [Learning guides]('+base+'/guides/): Grammar, word choice and practical explanations.','- [Editorial policy]('+base+'/editorial-policy/): Scope, corrections and source practices.','## Selected contextual definitions',...['ion-meaning-in-text','yw-meaning-in-text','sb-meaning-in-text','hyb-meaning-in-text','pu-mean-on-snapchat'].map(slug=>'- ['+entries.find(e=>e[1]===slug)[0]+']('+canonical('en',slug)+')'),'## Language editions',...langs.map(l=>'- ['+locales[l].name+']('+canonical(l,'dictionary')+'): Language-specific reference pages.'),'## Sitemap','- [Main XML sitemap]('+base+'/sitemap.xml)'];
+ writeFileSync(path.join(root,'llms.txt'),aiDirectory.join('\n')+'\n');
+}
 writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n'+(live?'Sitemap: '+base+'/sitemap.xml\n':''));
 writeFileSync(path.join(root,'ad-review.json'),JSON.stringify({policy:'No ad code installed. Exclude or manually review these URLs before adding any advertising. Other URLs are unreviewed, not guaranteed eligible.',paths:[...routes.entries()].filter(([_,r])=>needsAdReview(r)).map(([url])=>url)},null,2));
 writeFileSync(path.join(root,'build-report.json'),JSON.stringify({routes:routes.size,terms:entries.length,locales:langs,localizedEntries:Object.fromEntries(langs.map(l=>[l,entriesByLang[l].length])),tools:toolSlugs.length+learningTools.length+1,thesaurusWords:words.length,localizedThesaurus:Object.fromEntries(langs.map(l=>[l,wordsByLang[l].length])),guides:guides.length,localizedGuides:Object.fromEntries(langs.map(l=>[l,guideByLang[l].length])),nativeEntries:Object.fromEntries(langs.map(l=>[l,nativeEntries[l]?.length||0])),live},null,2));

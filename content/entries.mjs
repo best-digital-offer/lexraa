@@ -1,3 +1,4 @@
+import {aiEntries} from "./ai-citation-expansion.mjs";
 import {researchEntries} from "./seo-research-expansion.mjs";
 import {recoveredEntries3,socialSearchEntries} from "./historical-recovery-3.mjs";
 import {recoveryEntries} from "./historical-recovery-2.mjs";
@@ -88,6 +89,6 @@ const launchEntries = [
 ["ETA","eta-meaning","work","Estimated time of arrival","ETA describes the expected arrival time of a person, delivery or vehicle. It can also be used loosely for when work will be completed.","ETA 6:15, traffic is moving slowly.","The person expects to arrive at 6:15.","An ETA is an estimate and may change with conditions."],
 ["RTPS","rtps-meaning","work","Context-dependent initialism","RTPS has different meanings in different settings; it is not a standard universal texting abbreviation. In India, RTPS may refer to Right to Public Services initiatives, including state-level services.","I checked the RTPS portal for my application status.","The writer likely refers to a government service portal in the relevant state.","Look at the institution or subject before interpreting RTPS. This dictionary is not a government portal and cannot process applications."],
 ];
-export const entries = [...launchEntries, ...historicalExpansion, ...contextualEntries, ...vocabularyExpansion, ...idiomExpansion, ...recoveryEntries,...recoveredEntries3,...socialSearchEntries,...researchEntries];
+export const entries = [...launchEntries, ...historicalExpansion, ...contextualEntries, ...vocabularyExpansion, ...idiomExpansion, ...recoveryEntries,...recoveredEntries3,...socialSearchEntries,...researchEntries,...aiEntries];
 export const categories = ["text","slang","social","gaming","work","phrases"];
 export const preferred = ["BW","JS","QTY","FTF","YH","OP","TTYL","NTM","NM","TBR","TLDR","WBU","MK","PPL","TBT","BRB"];
