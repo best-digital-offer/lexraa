@@ -1,0 +1,594 @@
+[
+  {
+    "source": "us",
+    "keywords": [
+      "word scramble",
+      "word scramble game",
+      "english word scramble",
+      "unscramble words game",
+      "vocabulary flashcards",
+      "english vocabulary flashcards",
+      "synonyms and antonyms game",
+      "synonym quiz",
+      "spelling quiz",
+      "english spelling quiz",
+      "random team generator",
+      "classroom team generator",
+      "random group generator"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "in",
+    "keywords": [
+      "word scramble game",
+      "english vocabulary flashcards",
+      "synonyms and antonyms quiz",
+      "spelling quiz",
+      "random team generator",
+      "अंग्रेजी शब्द खेल"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "br",
+    "keywords": [
+      "jogo de palavras embaralhadas",
+      "flashcards inglês",
+      "quiz de sinônimos e antônimos em inglês",
+      "quiz de ortografia inglês",
+      "gerador de times aleatórios",
+      "sorteador de grupos"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "jogo de palavras embaralhadas",
+        "volume": 40,
+        "difficulty": 16,
+        "dataFound": true
+      },
+      {
+        "keyword": "sorteador de grupos",
+        "volume": 20,
+        "difficulty": 21,
+        "dataFound": true
+      },
+      {
+        "keyword": "quiz de sinônimos e antônimos em inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "quiz de ortografia inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "gerador de times aleatórios",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "flashcards inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "es",
+    "keywords": [
+      "juego de palabras desordenadas en inglés",
+      "tarjetas de vocabulario inglés",
+      "quiz de sinónimos en inglés",
+      "test de ortografía en inglés",
+      "generador de equipos aleatorios"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "test de ortografía en inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "tarjetas de vocabulario inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "quiz de sinónimos en inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "juego de palabras desordenadas en inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "generador de equipos aleatorios",
+        "volume": 170,
+        "difficulty": 40,
+        "dataFound": true
+      }
+    ]
+  },
+  {
+    "source": "fr",
+    "keywords": [
+      "jeu de mots mélangés anglais",
+      "flashcards anglais",
+      "quiz synonymes anglais",
+      "quiz orthographe anglais",
+      "générateur d'équipes aléatoires"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "flashcards anglais",
+        "volume": 390,
+        "difficulty": 9,
+        "dataFound": true
+      },
+      {
+        "keyword": "quiz synonymes anglais",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "quiz orthographe anglais",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "jeu de mots mélangés anglais",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "générateur d'équipes aléatoires",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "de",
+    "keywords": [
+      "englisch buchstabensalat",
+      "englisch vokabelkarten",
+      "englisch synonym quiz",
+      "englisch rechtschreibung quiz",
+      "zufällige gruppen generator"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "it",
+    "keywords": [
+      "gioco parole inglesi anagrammi",
+      "flashcards inglese",
+      "quiz sinonimi inglese",
+      "quiz ortografia inglese",
+      "generatore squadre casuali"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "flashcards inglese",
+        "volume": 480,
+        "difficulty": 16,
+        "dataFound": true
+      },
+      {
+        "keyword": "quiz sinonimi inglese",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "quiz ortografia inglese",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "gioco parole inglesi anagrammi",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "generatore squadre casuali",
+        "volume": 70,
+        "difficulty": 8,
+        "dataFound": true
+      }
+    ]
+  },
+  {
+    "source": "nl",
+    "keywords": [
+      "engelse woordpuzzel",
+      "engelse flashcards",
+      "engelse synoniemen quiz",
+      "engelse spelling quiz",
+      "willekeurige teams generator"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "willekeurige teams generator",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "engelse woordpuzzel",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "engelse synoniemen quiz",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "engelse spelling quiz",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "engelse flashcards",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "id",
+    "keywords": [
+      "game susun kata bahasa inggris",
+      "flashcard kosakata bahasa inggris",
+      "kuis sinonim antonim bahasa inggris",
+      "kuis ejaan bahasa inggris",
+      "generator kelompok acak"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "kuis sinonim antonim bahasa inggris",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "kuis ejaan bahasa inggris",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "generator kelompok acak",
+        "volume": 10,
+        "difficulty": 26,
+        "dataFound": true
+      },
+      {
+        "keyword": "game susun kata bahasa inggris",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "flashcard kosakata bahasa inggris",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "tr",
+    "keywords": [
+      "ingilizce kelime karıştırma oyunu",
+      "ingilizce kelime kartları",
+      "ingilizce eş anlamlı kelime testi",
+      "ingilizce yazım testi",
+      "rastgele takım oluşturucu"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "ingilizce kelime kartlari",
+        "volume": 10,
+        "difficulty": 7,
+        "dataFound": true
+      },
+      {
+        "keyword": "rastgele takim oluşturucu",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "ingilizce yazim testi",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "ingilizce kelime kariştirma oyunu",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "ingilizce eş anlamli kelime testi",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "sa",
+    "keywords": [
+      "لعبة ترتيب الكلمات الإنجليزية",
+      "بطاقات مفردات انجليزية",
+      "اختبار مرادفات وأضداد الإنجليزية",
+      "اختبار تهجئة الإنجليزية",
+      "مولد فرق عشوائية"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "مولد فرق عشوائية",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "لعبة ترتيب الكلمات الإنجليزية",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "بطاقات مفردات انجليزية",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "اختبار مرادفات وأضداد الإنجليزية",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "اختبار تهجئة الإنجليزية",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "jp",
+    "keywords": [
+      "英語 並べ替え ゲーム",
+      "英単語 フラッシュカード",
+      "英語 類義語 クイズ",
+      "英語 スペル クイズ",
+      "ランダム チーム 分け"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "英語 類義語 クイズ",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英語 並べ替え ゲーム",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英語 スペル クイズ",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英単語 フラッシュカード",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "ランダム チーム 分け",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "kr",
+    "keywords": [
+      "영어 단어 배열 게임",
+      "영단어 플래시카드",
+      "영어 유의어 퀴즈",
+      "영어 철자 퀴즈",
+      "랜덤 팀 나누기"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "영어 철자 퀴즈",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "영어 유의어 퀴즈",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "영어 단어 배열 게임",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "영단어 플래시카드",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "랜덤 팀 나누기",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "ru",
+    "keywords": [
+      "игра составь английское слово",
+      "карточки английских слов",
+      "тест синонимы английский",
+      "тест правописание английских слов",
+      "генератор случайных команд"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "карточки английских слов",
+        "volume": 170,
+        "difficulty": 7,
+        "dataFound": true
+      },
+      {
+        "keyword": "тест синонимы английский",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "тест правописание английских слов",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "игра составь английское слово",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "генератор случайных команд",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "fi",
+    "keywords": [
+      "englannin sanapeli",
+      "englannin sanakortit",
+      "englannin synonyymivisa",
+      "englannin oikeinkirjoitus testi",
+      "satunnainen ryhmäjako"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "ph",
+    "keywords": [
+      "english word scramble",
+      "english vocabulary flashcards",
+      "synonym quiz",
+      "spelling quiz",
+      "random team generator"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "tw",
+    "keywords": [
+      "英文單字重組遊戲",
+      "英文單字卡",
+      "英文同義詞測驗",
+      "英文拼字測驗",
+      "隨機分組產生器"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "隨機分組產生器",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英文拼字測驗",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英文單字重組遊戲",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英文單字卡",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英文同義詞測驗",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  }
+]
