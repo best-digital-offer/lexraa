@@ -1,0 +1,506 @@
+[
+  {
+    "source": "us",
+    "keywords": [
+      "english vocabulary quiz",
+      "vocabulary quiz for beginners",
+      "daily vocabulary quiz",
+      "irregular verbs quiz",
+      "irregular verbs list",
+      "commonly misspelled words",
+      "classroom word games",
+      "english worksheets printable"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "commonly misspelled words",
+        "volume": 2900,
+        "difficulty": 68,
+        "dataFound": true
+      },
+      {
+        "keyword": "irregular verbs list",
+        "volume": 180,
+        "difficulty": 38,
+        "dataFound": true
+      },
+      {
+        "keyword": "irregular verbs quiz",
+        "volume": 170,
+        "difficulty": 9,
+        "dataFound": true
+      },
+      {
+        "keyword": "english worksheets printable",
+        "volume": 110,
+        "difficulty": 26,
+        "dataFound": true
+      },
+      {
+        "keyword": "english vocabulary quiz",
+        "volume": 110,
+        "difficulty": 39,
+        "dataFound": true
+      },
+      {
+        "keyword": "classroom word games",
+        "volume": 90,
+        "difficulty": 26,
+        "dataFound": true
+      },
+      {
+        "keyword": "vocabulary quiz for beginners",
+        "volume": 10,
+        "difficulty": 45,
+        "dataFound": true
+      },
+      {
+        "keyword": "daily vocabulary quiz",
+        "volume": 10,
+        "difficulty": 39,
+        "dataFound": true
+      }
+    ]
+  },
+  {
+    "source": "in",
+    "keywords": [
+      "english vocabulary quiz",
+      "daily vocabulary",
+      "irregular verbs quiz",
+      "english grammar worksheets"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "fr",
+    "keywords": [
+      "quiz vocabulaire anglais",
+      "verbes irréguliers anglais quiz",
+      "liste verbes irréguliers anglais",
+      "exercices anglais à imprimer",
+      "mots anglais difficiles à orthographier",
+      "jeux de vocabulaire anglais"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "quiz vocabulaire anglais",
+        "volume": 320,
+        "difficulty": 6,
+        "dataFound": true
+      },
+      {
+        "keyword": "verbes irréguliers anglais quiz",
+        "volume": 110,
+        "difficulty": 10,
+        "dataFound": true
+      },
+      {
+        "keyword": "liste verbes irréguliers anglais",
+        "volume": 40,
+        "difficulty": 43,
+        "dataFound": true
+      },
+      {
+        "keyword": "exercices anglais à imprimer",
+        "volume": 30,
+        "difficulty": 24,
+        "dataFound": true
+      },
+      {
+        "keyword": "mots anglais difficiles à orthographier",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "jeux de vocabulaire anglais",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "de",
+    "keywords": [
+      "englisch vokabeltest",
+      "unregelmäßige verben englisch übungen",
+      "englisch arbeitsblätter",
+      "englisch vokabelspiele"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "unregelmäßige verben englisch übungen",
+        "volume": 590,
+        "difficulty": 11,
+        "dataFound": true
+      },
+      {
+        "keyword": "englisch vokabeltest",
+        "volume": 480,
+        "difficulty": 21,
+        "dataFound": true
+      },
+      {
+        "keyword": "englisch vokabelspiele",
+        "volume": 260,
+        "difficulty": 8,
+        "dataFound": true
+      },
+      {
+        "keyword": "englisch arbeitsblätter",
+        "volume": 100,
+        "difficulty": 29,
+        "dataFound": true
+      }
+    ]
+  },
+  {
+    "source": "es",
+    "keywords": [
+      "test vocabulario inglés",
+      "verbos irregulares inglés ejercicios",
+      "lista verbos irregulares inglés",
+      "fichas inglés imprimir",
+      "juegos vocabulario inglés"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "verbos irregulares inglés ejercicios",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "test vocabulario inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "lista verbos irregulares inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "juegos vocabulario inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "fichas inglés imprimir",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "br",
+    "keywords": [
+      "quiz vocabulário inglês",
+      "verbos irregulares em inglês exercícios",
+      "lista de verbos irregulares em inglês",
+      "atividades de inglês para imprimir",
+      "jogos de vocabulário inglês"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "verbos irregulares em inglês exercícios",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "quiz vocabulário inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "lista de verbos irregulares em inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "jogos de vocabulário inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "atividades de inglês para imprimir",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "it",
+    "keywords": [
+      "quiz vocaboli inglese",
+      "verbi irregolari inglese esercizi",
+      "verbi irregolari inglese tabella",
+      "schede inglese da stampare",
+      "giochi di vocaboli inglese"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "nl",
+    "keywords": [
+      "engelse woordenschatoefeningen",
+      "onregelmatige werkwoorden engels oefenen",
+      "engels werkbladen"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "id",
+    "keywords": [
+      "kuis kosakata bahasa inggris",
+      "latihan irregular verb",
+      "daftar kata kerja tidak beraturan bahasa inggris",
+      "lembar kerja bahasa inggris"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "lembar kerja bahasa inggris",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "latihan irregular verb",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "kuis kosakata bahasa inggris",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "daftar kata kerja tidak beraturan bahasa inggris",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "tr",
+    "keywords": [
+      "ingilizce kelime testi",
+      "ingilizce düzensiz fiiller testi",
+      "ingilizce düzensiz fiiller listesi",
+      "ingilizce çalışma kağıtları"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "sa",
+    "keywords": [
+      "اختبار مفردات انجليزي",
+      "الأفعال الشاذة في اللغة الإنجليزية",
+      "تمارين الأفعال الشاذة",
+      "اوراق عمل انجليزي"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "تمارين الأفعال الشاذة",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "اوراق عمل انجليزي",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "الأفعال الشاذة في اللغة الإنجليزية",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "اختبار مفردات انجليزي",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "jp",
+    "keywords": [
+      "英単語 クイズ",
+      "英語 不規則動詞 一覧",
+      "不規則動詞 テスト",
+      "英語 ワークシート"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "tw",
+    "keywords": [
+      "英文單字測驗",
+      "英文不規則動詞表",
+      "不規則動詞 測驗",
+      "英文學習單"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "英文學習單",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英文單字測驗",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英文不規則動詞表",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "不規則動詞 測驗",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "ru",
+    "keywords": [
+      "тест на знание английских слов",
+      "неправильные глаголы английского языка таблица",
+      "тест неправильные глаголы",
+      "упражнения английский распечатать"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "тест на знание английских слов",
+        "volume": 480,
+        "difficulty": 8,
+        "dataFound": true
+      },
+      {
+        "keyword": "тест неправильные глаголы",
+        "volume": 70,
+        "difficulty": 6,
+        "dataFound": true
+      },
+      {
+        "keyword": "неправильные глаголы английского языка таблица",
+        "volume": 20,
+        "difficulty": 56,
+        "dataFound": true
+      },
+      {
+        "keyword": "упражнения английский распечатать",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "kr",
+    "keywords": [
+      "영단어 퀴즈",
+      "영어 불규칙 동사표",
+      "불규칙 동사 테스트",
+      "영어 학습지"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "fi",
+    "keywords": [
+      "englannin sanastotesti",
+      "englannin epäsäännölliset verbit",
+      "englannin tehtävät tulostettavat"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "englannin epäsäännölliset verbit",
+        "volume": 390,
+        "difficulty": 18,
+        "dataFound": true
+      },
+      {
+        "keyword": "englannin tehtävät tulostettavat",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "englannin sanastotesti",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "ph",
+    "keywords": [
+      "english vocabulary quiz",
+      "irregular verbs quiz",
+      "english worksheets printable"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "english vocabulary quiz",
+        "volume": 40,
+        "difficulty": 62,
+        "dataFound": true
+      },
+      {
+        "keyword": "irregular verbs quiz",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "english worksheets printable",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  }
+]

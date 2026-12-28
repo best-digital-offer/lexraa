@@ -1,0 +1,76 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {createHash} from 'node:crypto';
+import {academyPaths,academySearch} from '../content/academy-pages.mjs';
+import {academyCopy,verbTips} from '../content/academy-local.mjs';
+import {vocabulary,verbs,verbQuestions,spellingRows} from '../content/academy-data.mjs';
+import {locales} from '../content/locales.mjs';
+const code=fs.readFileSync('assets/academy.js','utf8'),langs=Object.keys(locales);
+const read=(l,s)=>fs.readFileSync('dist/'+(l==='en'?'':l+'/')+(s?s+'/':'')+'index.html','utf8');
+const data=html=>JSON.parse(html.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+const el=()=>({textContent:'',children:[],hidden:false,disabled:false,value:'0',checked:false,dataset:{},listeners:{},append(...e){this.children.push(...e)},replaceChildren(...e){this.children=e;this.textContent=''},addEventListener(k,f){this.listeners[k]=f},removeAttribute(k){delete this[k]},focus(){}});
+function run(d,l,date='2026-12-28T08:00:00Z'){
+ const map=new Map(),get=id=>{if(!map.has(id))map.set(id,el());return map.get(id)},$=id=>get('academy-'+id);
+ get('page-data').textContent=JSON.stringify(d);let prints=0;
+ class TestDate extends Date{constructor(...args){super(...(args.length?args:[date]))}}
+ vm.runInNewContext(code,{document:{getElementById:get,createElement:el,documentElement:{lang:l}},Date:TestDate,Intl,Math,window:{print(){prints++}}});
+ return {$,click:id=>$(id).listeners.click(),change:id=>$(id).listeners.change(),get prints(){return prints}};
+}
+function checkQuiz(x,qs,length,wrongFirst=false){
+ const prompts=[];
+ for(let i=0;i<length;i++){
+  const prompt=x.$('prompt').textContent,q=qs.find(q=>q.sentence===prompt);assert(q,prompt);prompts.push(prompt);
+  assert.equal(x.$('options').children.length,4);
+  const correct=q.options[0],choice=x.$('options').children.find(b=>wrongFirst&&i===0?b.textContent!==correct:b.textContent===correct);assert(choice);choice.listeners.click();assert.equal(choice.dataset.result,wrongFirst&&i===0?'wrong':'correct');assert(!x.$('feedback').hidden);assert(x.$('feedback').children[1].textContent.includes(correct));x.click('next');
+ }
+ assert.equal(x.$('prompt').textContent,(length-(wrongFirst?1:0))+' / '+length);assert(!x.$('restart').hidden);assert.equal(new Set(prompts).size,length);
+ return prompts;
+}
+let pageCount=0;
+assert.equal(verbs.length,28);assert.equal(verbQuestions().length,56);assert.equal(spellingRows.length,18);
+for(const l of langs){
+ const c=academyCopy[l],v=vocabulary(l),qv=verbQuestions(),pre=l==='en'?'':'/'+l;
+ assert(c.titles.length===6&&c.descs.length===6&&c.tips.length===4&&c.games.length===4);assert(verbTips[l]);
+ assert.equal(v.length,30);assert.equal(new Set(v.map(x=>x.word)).size,30);
+ for(const q of [...v,...qv]){assert(q.meaning&&q.sentence.includes('___')&&q.options.length===4);assert.equal(new Set(q.options).size,4);}
+ for(let i=0;i<3;i++)assert.equal(v.filter(q=>q.level===i).length,10);
+ const search=data(read(l,'search')).entries,links=academySearch(l,(lang,s)=>pre+'/'+s+'/');
+ for(const [i,slug] of academyPaths.entries()){
+  const html=read(l,slug),url=pre+'/'+slug+'/';assert(html.includes('rel="canonical" href="https://lexraa.com'+url+'"'));
+  for(const alt of langs)assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'':'/'+alt)+'/'+slug+'/"'));
+  assert(read(l,'').includes('href="'+url+'"'));assert(read(l,'tools').includes('href="'+url+'"'));assert(read(l,'guides').includes('href="'+url+'"'));
+  const entry=search.find(e=>e.path===url);assert(entry);for(const alias of links[i].aliases)assert(entry.aliases.includes(alias));
+  assert(fs.readFileSync('dist/sitemap-'+l+'.xml','utf8').includes('<loc>https://lexraa.com'+url+'</loc>'));
+  const hash=createHash('sha256').update(fs.readFileSync('assets/academy.css')).digest('hex').slice(0,16);assert(html.includes('/assets/academy.'+hash+'.css'));
+  if(i<4){
+   assert(html.includes('WebApplication'));const d=data(html),x=run(d,l);
+   if(i===0){
+    for(let level=0;level<3;level++){
+     x.$('mode').value=String(level);x.click('start');checkQuiz(x,v.filter(q=>q.level===level),10,level===0);
+     if(level===0){assert(!x.$('review').hidden);x.click('review');checkQuiz(x,v,1);}
+     x.click('restart');
+    }
+   }else if(i===1){
+    const prompts=checkQuiz(x,v,6);const same=checkQuiz(run(d,l),v,6);
+    assert.deepEqual(prompts,same);const tomorrow=checkQuiz(run(d,l,'2026-12-29T08:00:00Z'),v,6);assert.notDeepEqual(prompts,tomorrow);
+   }else if(i===2){
+    for(let mode=0;mode<3;mode++){
+     x.$('mode').value=String(mode);x.click('start');const prompts=checkQuiz(x,mode?qv.filter(q=>q.form===mode):qv,10);
+     if(!mode)assert.equal(new Set(prompts.map(p=>qv.find(q=>q.sentence===p).word)).size,10);x.click('restart');
+    }
+    assert(html.includes('was / were')&&html.includes('got / gotten'));
+   }else{
+    for(let mode=0;mode<5;mode++){x.$('sheet').value=String(mode);x.change('sheet');assert.equal(x.$('sheet-items').children.length,mode===4?12:10);assert.equal(x.$('sheet-answer-list').children.length,mode===4?12:10);assert(x.$('sheet-answers').hidden);}
+    x.$('key').checked=true;x.change('key');assert(!x.$('sheet-answers').hidden);x.click('print');assert.equal(x.prints,1);
+   }
+  }else{
+   assert(html.includes('"@type":"Article"'));assert(!html.includes('/assets/academy.'+createHash('sha256').update(code).digest('hex').slice(0,16)+'.js'));
+   if(i===4)for(const [word] of spellingRows)assert(html.includes(word));
+   else assert.equal((html.match(/class="academy-activity"/g)||[]).length,4);
+  }
+  pageCount++;
+ }
+}
+assert.equal(pageCount,102);
+console.log('PASS: 102 learning pages across 17 languages, 30 vocabulary items, 56 verb forms, deterministic daily practice, five printable worksheets, 18 spellings, four activities, canonicals, local search aliases, links and sitemaps.');
