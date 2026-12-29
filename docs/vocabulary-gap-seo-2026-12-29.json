@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-29",
+  "source": "ai-citations-2026-12-28.json: grammarThat.gapRows",
+  "freshResearch": "SE Ranking exact metrics request unavailable: API credits exhausted, no new data returned.",
+  "notes": "Estimated monthly search demand for displayed queries, not actual traffic or new synonym volume.",
+  "newEnglishHeadwords": 5,
+  "newRoutes": 101,
+  "existingPageImproved": 1,
+  "languageEditions": 17,
+  "rows": [
+    {
+      "source": "in",
+      "keyword": "anywhere meaning",
+      "volume": 660,
+      "difficulty": 27,
+      "position": 20,
+      "url": "https://grammarthat.com/anywhere-or-any-where/",
+      "target": "/thesaurus/anywhere/"
+    },
+    {
+      "source": "au",
+      "keyword": "deregister",
+      "volume": 590,
+      "difficulty": 14,
+      "position": 16,
+      "url": "https://grammarthat.com/unregister-vs-deregister/",
+      "target": "/thesaurus/deregister/"
+    },
+    {
+      "source": "ph",
+      "keyword": "rescheduled",
+      "volume": 880,
+      "difficulty": 10,
+      "position": 18,
+      "url": "https://grammarthat.com/reschedule-to-or-reschedule-for/",
+      "target": "/thesaurus/reschedule/"
+    },
+    {
+      "source": "ph",
+      "keyword": "forgo",
+      "volume": 880,
+      "difficulty": 19,
+      "position": 19,
+      "url": "https://grammarthat.com/forgo-vs-forego/",
+      "target": "/thesaurus/forgo/"
+    },
+    {
+      "source": "sa",
+      "keyword": "envision meaning",
+      "volume": 110,
+      "difficulty": 27,
+      "position": 16,
+      "url": "https://grammarthat.com/invision-or-envision/",
+      "target": "/thesaurus/envision/"
+    },
+    {
+      "source": "fi",
+      "keyword": "savor",
+      "volume": 140,
+      "difficulty": 9,
+      "position": 58,
+      "url": "https://grammarthat.com/savor-vs-saver/",
+      "target": "/thesaurus/savor/"
+    }
+  ]
+}

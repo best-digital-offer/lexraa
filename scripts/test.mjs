@@ -56,7 +56,7 @@ for (const l of Object.keys(locales)) {
  assert.equal(grammarQuestions[l].length,6);
  assert(grammarQuestions[l].every(q=>q.note&&q.options[q.correct]));
  const vocabulary=l==='en'?words:words.filter(w=>localizedWords[l]?.[w.word]);
- assert.equal(vocabulary.length,l==='en'?26:18);
+ assert.equal(vocabulary.length,l==='en'?31:24);
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
@@ -290,14 +290,16 @@ console.log('PASS: 68 conversation lessons, 408 bilingual lines, practice answer
 
 // Enriched thesaurus entries and independent alternative-expression lessons.
 import {synonymKeys,synonymEnglish,synonymLocalized} from '../content/synonym-enrichment.mjs';
+import {gapVocabularyKeys,gapVocabularyEnglish} from '../content/gap-vocabulary.mjs';
+import {gapVocabularyLocalized} from '../content/gap-vocabulary-local.mjs';
 import {expressionGuides,expressionLocalGuides,expressionLabels} from '../content/expression-guides.mjs';
 import {synonymAliases,expressionAliases} from '../content/word-expression-search.mjs';
 let wordPages=0,expressionPages=0;
 for(const l of Object.keys(locales)){
  const prefix=l==='en'?'/':'/'+l+'/';
  const gs=l==='en'?expressionGuides:expressionLocalGuides[l];
- const enriched=l==='en'?synonymEnglish:synonymLocalized[l];
- assert.equal(Object.keys(enriched).length,6);
+ const enriched=l==='en'?{...synonymEnglish,...gapVocabularyEnglish}:{...synonymLocalized[l],...gapVocabularyLocalized[l]};
+ assert.equal(Object.keys(enriched).length,12);
  assert.equal(gs.length,3);
  const directory=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8');
  const home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
@@ -305,7 +307,7 @@ for(const l of Object.keys(locales)){
  assert(home.includes('href="'+prefix+'guides/#alternative-expressions"'));
  const searchHtml=readFileSync(path.join(root,prefix,'search/index.html'),'utf8');
  const data=JSON.parse(searchHtml.match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
- for(const word of synonymKeys){
+ for(const word of [...synonymKeys,...gapVocabularyKeys]){
   const page=prefix+'thesaurus/'+word+'/';
   const html=readFileSync(path.join(root,page,'index.html'),'utf8'), e=enriched[word];
   assert(html.includes('class="word-example-set"'));
@@ -314,6 +316,13 @@ for(const l of Object.keys(locales)){
   assert(e.sources.every(([name,url])=>html.includes(htmlEsc(url))&&name));
   assert(data.entries.some(x=>x.path===page&&synonymAliases[l][word].every(a=>x.aliases.includes(a))));
   for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'thesaurus/'+word+'/"'));
+  if(gapVocabularyKeys.includes(word)){
+   const thesaurus=readFileSync(path.join(root,prefix,'thesaurus/index.html'),'utf8');
+   assert(thesaurus.includes('href="'+page+'"'),l+' vocabulary directory link '+word);
+   assert(e.synonyms.length>=3&&e.antonyms.length>=2);
+   for(const value of [...e.synonyms,...e.antonyms])assert(html.includes(htmlEsc(value)),l+' '+word+' missing alternative '+value);
+   assert(html.includes(htmlEsc(l==='en'?'meaning, synonyms and antonyms':locales[l].meaning)));
+  }
   if(l==='ar')assert(html.includes('<html lang="ar" dir="rtl">'));
   wordPages++;
  }
@@ -341,8 +350,8 @@ for(const l of Object.keys(locales)){
   expressionPages++;
  }
 }
-assert.equal(wordPages,102);assert.equal(expressionPages,51);
-console.log('PASS: 102 enriched word pages and 51 expression guides; full examples, local meanings, references, alternates and reciprocal word/guide links.');
+assert.equal(wordPages,204);assert.equal(expressionPages,51);
+console.log('PASS: 204 enriched word pages and 51 expression guides; full examples, local meanings, references, alternates and reciprocal word/guide links.');
 
 import {practiceCopy} from '../content/practice-local.mjs';
 import {guides as allGuides,localGuides as allLocalGuides} from '../content/guides.mjs';

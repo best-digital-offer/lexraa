@@ -1,3 +1,4 @@
+import {gapVocabularyAliases} from "./gap-vocabulary-search.mjs";
 import {synonymKeys} from "./synonym-enrichment.mjs";
 import {expressionTopics} from "./expression-topics.mjs";
 // Research queries retained as useful search aliases; not keyword-stuffed titles or extra indexable pages.
@@ -20,5 +21,5 @@ ko:["kr","happy 유의어","beautiful 유의어","calm 유의어","quick 유의�
 fi:["fi","happy synonyymit","beautiful synonyymit","calm synonyymit","quick synonyymit","kind synonyymit","clear synonyymit","kiittäminen englanniksi","anteeksipyyntö englanniksi","hyvää huomenta englanniksi"],
 fil:["ph","synonyms for happy","synonyms for beautiful","synonyms for calm","synonyms for quick","synonyms for kind","synonyms for clear","other ways to say thank you","other ways to say sorry","other ways to say good morning"]
 };
-export const synonymAliases=Object.fromEntries(Object.entries(researchQueries).map(([l,[source,...qs]])=>[l,Object.fromEntries(synonymKeys.map((word,i)=>[word,[...new Set([qs[i],"synonyms for "+word,"synonym for "+word,word+" synonyms","antonyms for "+word,...(l==="zh"?[word+" 同义词"]:[])])]]))]));
+export const synonymAliases=Object.fromEntries(Object.entries(researchQueries).map(([l,[source,...qs]])=>[l,{...Object.fromEntries(synonymKeys.map((word,i)=>[word,[...new Set([qs[i],"synonyms for "+word,"synonym for "+word,word+" synonyms","antonyms for "+word,...(l==="zh"?[word+" 同义词"]:[])])]])),...gapVocabularyAliases[l]}]));
 export const expressionAliases=Object.fromEntries(Object.entries(researchQueries).map(([l,[source,...qs]])=>[l,Object.fromEntries(expressionTopics.map((t,i)=>[t.slug,[...new Set([qs[i+6],researchQueries.en[i+7],...(l==="zh"?[["英文 感谢 用语","英文 道歉 用语","早上好 英语"][i]]:[])])]]))]));
