@@ -96,7 +96,8 @@ console.log('PASS: localized search queries resolve to native-language entries a
 
 import {languageLearningAliases} from '../content/language-learning-search.mjs';
 import {phraseTopics} from '../content/phrase-expansion.mjs';
-const learningSearchPaths={...Object.fromEntries(phraseTopics.map(t=>[t.term,t.slug])),"Break the ice":"break-the-ice-meaning","Spill the beans":"spill-the-beans-meaning","Give up":"give-up-meaning","Put off":"put-off-meaning","borrow-vs-lend":"guides/borrow-vs-lend","phrasal-verbs-with-examples":"guides/phrasal-verbs-with-examples","start":"thesaurus/start","finish":"thesaurus/finish"};
+import {workplaceTopics} from "../content/workplace-topics.mjs";
+const learningSearchPaths={...Object.fromEntries(workplaceTopics.map(t=>[t.term,t.slug])),...Object.fromEntries(phraseTopics.map(t=>[t.term,t.slug])),"Break the ice":"break-the-ice-meaning","Spill the beans":"spill-the-beans-meaning","Give up":"give-up-meaning","Put off":"put-off-meaning","borrow-vs-lend":"guides/borrow-vs-lend","phrasal-verbs-with-examples":"guides/phrasal-verbs-with-examples","start":"thesaurus/start","finish":"thesaurus/finish"};
 let languageQueries=0;
 for(const [l,aliases] of Object.entries(languageLearningAliases))for(const [id,queries] of Object.entries(aliases))for(const query of queries){
  const href=(l==='en'?'/':'/'+l+'/')+learningSearchPaths[id]+'/';

@@ -1,3 +1,6 @@
+import {workplaceTopics} from "../content/workplace-topics.mjs";
+import {workplaceCopy,workplaceTranslations} from "../content/workplace-local.mjs";
+import {workplaceGuideModels} from "../content/workplace-guides.mjs";
 import {phraseTopics} from "../content/phrase-expansion.mjs";
 import {phraseCopy,phraseTranslations,phraseLabels} from "../content/phrase-expansion-local.mjs";
 import {citationRemaining,citationRemainingAliases} from "../content/citation-remaining.mjs";
@@ -62,7 +65,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -136,6 +139,35 @@ for(const l of Object.keys(locales)){
 }
 assert.equal(phrasePages,136);
 console.log('PASS: 136 phrase reference pages; contextual examples, local self-check feedback, sources, aliases, hreflang and reciprocal learning guide links.');
+// Workplace reference pages retain their English routes and have complete locale editions.
+let workplacePages=0,workplaceGuidePages=0;
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const read=slug=>readFileSync(path.join(root,prefix,slug,'index.html'),'utf8');
+ const ehtml=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const searchData=JSON.parse(read('search').match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const t of workplaceTopics){
+  const route=prefix+t.slug+'/',html=read(t.slug),copy=workplaceCopy[l][t.term];
+  for(const str of [copy.title,copy.meaning,copy.interpretation,copy.note,t.example,t.extra,copy.extraGloss,t.question,...t.options,copy.feedback])assert(html.includes(ehtml(str)),l+' missing workplace copy '+t.term+' '+str.slice(0,40));
+  assert(html.includes('<details class="comparison-answer"><summary>'));
+  assert(t.refs.every(([name,url])=>name&&html.includes(ehtml(url))));
+  assert(html.includes('href="'+prefix+'guides/professional-email-phrases/"'));
+  assert(searchData.entries.some(x=>x.path===route&&languageLearningAliases[l][t.term].every(a=>x.aliases.includes(a))));
+  assert(read('guides/professional-email-phrases').includes('href="'+route+'"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+t.slug+'/"'));
+  workplacePages++;
+ }
+ for(const [slug,lines] of Object.entries(workplaceGuideModels)){
+  const html=read('guides/'+slug),other=Object.keys(workplaceGuideModels).find(x=>x!==slug);
+  assert(html.includes('class="entry-reading workplace-email"'));
+  for(const line of lines)assert(html.includes(ehtml(line)),l+' model '+slug);
+  assert(html.includes('href="'+prefix+'guides/'+other+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+slug+'/"'));
+  workplaceGuidePages++;
+ }
+}
+assert.equal(workplacePages,102);assert.equal(workplaceGuidePages,34);
+console.log('PASS: 102 workplace reference pages and 34 email guide pages, localized examples and feedback, model emails, search aliases, sources and hreflang.');
 function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(d=>d.isDirectory()?files(path.join(dir,d.name)):[path.join(dir,d.name)]);}
 let pages=0,links=0;const failures=[];
 for(const f of files(root).filter(x=>x.endsWith('/index.html')||x.endsWith('/404.html'))){
