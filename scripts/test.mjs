@@ -535,3 +535,25 @@ for(const [,url] of cowboyGuide.sources)assert(western.includes(url));
 assert(masterSitemap.includes('<loc>https://lexraa.com/cowboy-slang/</loc>'));
 assert(!existsSync(path.join(root,'cranker-meaning-in-slang/index.html')));
 console.log('PASS: 68 sourced text/slang entries, two exact historical paths, local titles and aliases, hreflang and BBL review flags.');
+
+// Public search discoveries: exact historical slugs and localized regional hub navigation.
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const slugs=['australian-slang','slang-words-meanings','cowboy-slang'];
+ const directory=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8');
+ const searchData=JSON.parse(readFileSync(path.join(root,prefix,'search/index.html'),'utf8').match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ const sitemap=readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8');
+ for(const slug of slugs){
+  const route=prefix+slug+'/';
+  const html=readFileSync(path.join(root,route,'index.html'),'utf8');
+  assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+  assert(directory.includes('href="'+route+'"'));
+  assert(sitemap.includes('<loc>https://lexraa.com'+route+'</loc>'));
+  assert(searchData.entries.some(e=>e.path===route&&e.aliases.length>=3));
+  for(const other of slugs.filter(x=>x!==slug))assert(html.includes('href="'+prefix+other+'/"'),l+' crosslink '+slug+' → '+other);
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
+ }
+ assert(readFileSync(path.join(root,prefix,'australian-slang/index.html'),'utf8').includes('https://study.uq.edu.au/stories/your-aussie-slang-dictionary-talk-local'));
+ assert(readFileSync(path.join(root,prefix,'slang-words-meanings/index.html'),'utf8').includes('https://dictionary.cambridge.org/dictionary/english/slang'));
+}
+console.log('PASS: two exact historic slang hubs, 48 localized pages, full hreflang, sitemaps, search aliases, crosslinks and source references.');

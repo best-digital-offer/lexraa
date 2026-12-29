@@ -58,11 +58,6 @@
       "permanent": true
     },
     {
-      "source": "/slang-words-meanings/",
-      "destination": "/dictionary/slang/",
-      "permanent": true
-    },
-    {
       "source": "/bil-meaning-slang-explained/",
       "destination": "/bil-meaning/",
       "permanent": true

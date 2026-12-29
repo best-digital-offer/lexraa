@@ -1,0 +1,12 @@
+{
+  "asOf": "2026-12-29",
+  "source": "Public indexed search results; historical paths, not AI citations",
+  "newHistoricalPaths": [
+    {"path": "/australian-slang/", "status": "page", "reference": "https://study.uq.edu.au/stories/your-aussie-slang-dictionary-talk-local"},
+    {"path": "/slang-words-meanings/", "status": "page", "reference": "https://dictionary.cambridge.org/dictionary/english/slang?topic=forms-of-languages-and-specialist-dialects"}
+  ],
+  "localizedExisting": ["/cowboy-slang/"],
+  "newRoutes": 50,
+  "historicalInventory": {"identified": 129, "resolved": 119, "exactPages": 106, "redirects": 13, "deferred": 10},
+  "aiCitations": {"newVerifiedPaths": 0, "identified": 67, "resolved": 59, "deferred": 8, "semrushFullExportAvailable": false}
+}

@@ -1,4 +1,5 @@
-import {cowboyGuide} from "./public-search-recovery.mjs";
+import {hubTemplates,hubAliases} from "./regional-hubs.mjs";
+import {regionalHubLocalGuides} from "./regional-hubs-local.mjs";
 import {usageGuides,usageLocalGuides} from "./usage-guides.mjs";
 import {expressionGuides,expressionLocalGuides} from "./expression-guides.mjs";
 import {conversationGuides,conversationLocalGuides} from "./conversation-guides.mjs";
@@ -39,7 +40,7 @@ const launchGuides=[
 ["Learn where not to use slang","An interview, school assignment or a customer support message often needs plain English. Keep slang for situations where the reader will recognize it and where it won't obscure the information."],
 ["Practise with a quick quiz","Try a few questions, then read the explanations for any missed answers. Revisit difficult terms another day instead of cramming a list."]],terms:["BRB","AFK","WBU","FYI","LMK"]}
 ];
-export const guides=[...launchGuides,...regionalGuides,cowboyGuide,...contextGuides, ...learningGuides,...competitorGuides,...aiGuides,...priorityGuides,planningGuide,...languageLearningGuides,...comparisonGuides,...conversationGuides,...expressionGuides,...usageGuides];
+export const guides=[...launchGuides,...regionalGuides,...hubTemplates.map(g=>({...g,aliases:hubAliases[g.slug]})),...contextGuides, ...learningGuides,...competitorGuides,...aiGuides,...priorityGuides,planningGuide,...languageLearningGuides,...comparisonGuides,...conversationGuides,...expressionGuides,...usageGuides];
 // One distinct local primer per locale; it uses localized examples, not copied English prose.
 const localRows={
 fr:"Comprendre les abréviations des messages|Une méthode simple pour lire les messages courts.|Lisez d’abord la phrase complète : un sigle peut avoir plusieurs sens. Dans « BRB, je reviens », BRB annonce une absence temporaire. WBU renvoie une question à l’autre personne.|Utilisez une question claire si vous hésitez. Les abréviations sont utiles entre amis, mais écrivez les mots entiers pour fixer une heure ou une consigne importante.",
@@ -59,4 +60,4 @@ ko:"채팅 줄임말 이해하는 방법|짧은 메시지를 읽는 실용적인
 fi:"Kuinka ymmärtää chat-lyhenteitä|Käytännöllinen tapa lukea lyhyitä viestejä.|Lue koko lause ensin. BRB kertoo lyhyestä poissaolosta ja WBU palauttaa kysymyksen toiselle. Lyhenteellä voi olla useita merkityksiä.|Kysy, jos olet epävarma. Kirjoita kellonajat, ohjeet ja tärkeät tiedot kokonaisin sanoin.",
 fil:"Paano unawain ang mga chat abbreviation|Praktikal na paraan ng pagbasa ng maiikling mensahe.|Basahin muna ang buong sentence. Ang BRB ay maikling pag-alis; ibinabalik ng WBU ang tanong sa kausap. Maaaring mag-iba ang kahulugan ng abbreviation depende sa usapan.|Magtanong kung hindi sigurado. Sa oras, instruction at mahalagang usapan, isulat ang buong salita."
 };
-export const localGuides=Object.fromEntries(Object.entries(localRows).map(([l,r])=>{const [title,desc,p1,p2]=r.split("|");return [l,[{slug:"how-to-read-texting-abbreviations",title,desc,sections:[[title,p1],["",p2]],terms:["BRB","WBU","BW","JS"]},...(localizedCompetitorGuides[l]||[]),...(marketGuides[l]||[]),...(aiLocalGuides[l]||[]),...(priorityLocalGuides[l]||[]),...(localizedPlanningGuides[l]||[]),...(languageLearningLocalGuides[l]||[]),...(comparisonLocalGuides[l]||[]),...(conversationLocalGuides[l]||[]),...(expressionLocalGuides[l]||[]),...(usageLocalGuides[l]||[])]]}));
+export const localGuides=Object.fromEntries(Object.entries(localRows).map(([l,r])=>{const [title,desc,p1,p2]=r.split("|");return [l,[{slug:"how-to-read-texting-abbreviations",title,desc,sections:[[title,p1],["",p2]],terms:["BRB","WBU","BW","JS"]},...(localizedCompetitorGuides[l]||[]),...(marketGuides[l]||[]),...(aiLocalGuides[l]||[]),...(priorityLocalGuides[l]||[]),...(localizedPlanningGuides[l]||[]),...(languageLearningLocalGuides[l]||[]),...(comparisonLocalGuides[l]||[]),...(conversationLocalGuides[l]||[]),...(expressionLocalGuides[l]||[]),...(usageLocalGuides[l]||[]),...(regionalHubLocalGuides[l]||[])]]}));
