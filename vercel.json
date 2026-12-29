@@ -29,6 +29,21 @@
           "value": "SAMEORIGIN"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app$"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -205,6 +220,16 @@
     {
       "source": "/torta-slang-meaning/",
       "destination": "/torta-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/304-meaning/",
+      "destination": "/304-slang-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/gmfu-meaning-in-text/",
+      "destination": "/gmfu-mean-in-slang/",
       "permanent": true
     }
   ]

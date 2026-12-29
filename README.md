@@ -57,3 +57,7 @@ The English vocabulary and register release adds three original lessons (common 
 ### Learning games and classroom tools
 
 The three game URLs in each locale are `/tools/picker-wheel/`, `/tools/grammar-fireworks/`, and `/tools/english-idioms-quiz/`, with a companion `/guides/english-idioms-with-meanings/` guide. The picker wheel supports weighted entries, presets, automatic removal, sorting, duration, color themes, mystery mode, a central spin button and results history in a single tab. The grammar game uses five suggested levels, 8-question rounds, feedback and retry of missed answers; no actual ages are collected. English examples stay English, while instructions, meaning choices and feedback are localized. Game JS/CSS are content-versioned and loaded only where needed. Reduced motion is honored. See `docs/games-idioms-seo-2026-12-28.md` for demand data and scope.
+
+### Historical AI visibility and free evidence tracking
+
+The [December 29 follow-up](docs/ai-citation-followup-2026-12-29.md) verifies 67 historical citation paths, restores two independently attested definitions, adds 19 canonical routes and two separately verified public-search redirects. Run `npm run build && npm run audit:citations` for the local inventory reconciliation. See the report for the free Google/Bing owner-data and limited third-party reporting workflow, evidence JSON format, and launch protections. Do not count search-result URLs or provider mentions as citations.

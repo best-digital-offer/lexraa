@@ -1,0 +1,29 @@
+{
+  "asOf": "2026-12-29",
+  "source": "Existing SE Ranking historical citation inventory; independent educational and dictionary references; public search results are NOT AI citations",
+  "previous": {"identified":67,"exactPages":54,"redirects":7,"deferred":6,"historicalAppearances":189,"resolvedAppearances":181},
+  "recovered": [
+    {"path":"/304-slang-meaning/","status":"page","reason":"DCU Anti-Bullying Centre report and an independent internet-culture guide attest the numeric insult. Restore an original neutral media-literacy definition, ordinary number and HTTP distinction, English and Spanish. Review required."},
+    {"path":"/swass-mean-in-slang/","status":"page","reason":"Dated lexicographic attestations and independent published colloquial usage support the meaning. Restore original non-graphic register guidance, English only. Review required."}
+  ],
+  "deferred": [
+    {"path":"/eiffel-tower-slang/","reason":"Explicit adult intent outside the educational launch scope."},
+    {"path":"/what-does-carts-mean-in-slang/","reason":"Historic prompts include drug procurement; unrelated redirection would not satisfy the original intent."},
+    {"path":"/new-slang-lyrics/","reason":"Lyrics intent is unrelated to the site's reference scope. No lyrics or speculative redirect."},
+    {"path":"/pnp-meaning-slang/","reason":"Ambiguous and potentially adult or drug-related citation prompt; the original safe editorial intent is not sufficiently established."}
+  ],
+  "current": {"identified":67,"exactPages":56,"redirects":7,"deferred":4,"historicalAppearances":189,"resolvedAppearances":183},
+  "publicSearchObservations": [
+    {"url":"https://lexraa.com/304-meaning/","path":"/304-meaning/","status":"redirect","destination":"/304-slang-meaning/","evidence":"Public search indexed title: What Does 304 Mean? The Hidden Slang Explained. Same topic; not a confirmed new AI citation."},
+    {"url":"https://lexraa.com/gmfu-meaning-in-text/","path":"/gmfu-meaning-in-text/","status":"redirect","destination":"/gmfu-mean-in-slang/","evidence":"Public search indexed title: GMFU Meaning in Text: What Does It Really Mean? Same topic; existing canonical is marked for review."},
+    {"url":"https://lexraa.com/tlc-meaning-in-text/","path":"/tlc-meaning-in-text/","status":"page","evidence":"Public search indexed title: TLC Meaning in Text: What Does TLC Stand For? Exact route already in rebuild; now improved and localized."},
+    {"url":"https://lexraa.com/syau-meaning-slang/","path":"/syau-meaning-slang/","status":"page","evidence":"Public search indexed title: SYAU Meaning Slang: What Does SYAU Mean in Text? Exact route already in rebuild."},
+    {"url":"https://lexraa.com/cranker-meaning-in-slang/","path":"/cranker-meaning-in-slang/","status":"deferred","evidence":"Prior public-search path confirmed again. Historic article describes excited behavior, but independent lexical evidence remains insufficient."}
+  ],
+  "newEnglishRoutes":2,
+  "newLocalizedRoutes":17,
+  "newExactCitationURLsObserved":0,
+  "semrushFullExportAvailable":false,
+  "freeToolAttempts":{"ahrefs":"Human-verification challenge before report; no visible cited-page data","gscWizard":"list_sites and list_bing_sites returned INVALID_ARGUMENT; no property data","semrush":"Earlier attempt rejected verification; user-provided screenshot only"},
+  "launchStatus":"Preview remains noindex; no domain, billing, ads, analytics or index settings changed."
+}

@@ -250,3 +250,18 @@ for(const l of Object.keys(publicRecoveryTranslations).concat('en')){
  }
 }
 console.log('PASS: '+publicQueryCount+' new dictionary query forms lead to intended first internal search result.');
+
+import {followupEntries,followupAliases} from "../content/citation-followup.mjs";
+import {followupTranslations} from "../content/citation-followup-local.mjs";
+let followupQueries=0;
+for(const l of Object.keys(followupTranslations).concat("en")){
+ const prefix=l==="en"?"/":"/"+l+"/";
+ for(const [term,slug] of [...followupEntries.map(e=>e.slice(0,2)),["TLC","tlc-meaning-in-text"]]){
+  if(l!=="en"&&!followupTranslations[l]?.[term])continue;
+  for(const query of [...followupAliases[term],...(l==="en"?[]:[followupTranslations[l][term].title])]){
+   const hits=runReference(l,query,"search");
+   assert(hits.startsWith('<li><a href="'+prefix+slug+'/">'),l+" "+query+" expected "+slug+" got "+hits.slice(0,180));followupQueries++;
+  }
+ }
+}
+console.log("PASS: "+followupQueries+" citation follow-up search forms resolve to their canonical reference.");

@@ -1,3 +1,4 @@
+import {followupTranslations} from "./citation-followup-local.mjs";
 import {workplaceTranslations} from "./workplace-local.mjs";
 import {phraseTranslations} from "./phrase-expansion-local.mjs";
 import {citationRemainingTranslations} from "./citation-remaining-local.mjs";
@@ -211,4 +212,4 @@ AFK|Ang AFK ay away from keyboard, o pansamantalang wala sa device.|Aalis muna a
 };
 const launchTranslations=Object.fromEntries(Object.entries(raw).map(([locale,lines])=>[locale,Object.fromEntries(lines.split("\n").map(line=>{const [term,meaning,interpretation,note]=line.split("|");return [term,{meaning,interpretation,note}]}))]));
 
-export const translations=Object.fromEntries(Object.entries(launchTranslations).map(([locale,initial])=>[locale,{...initial,...batch2[locale],...batch3[locale],...batch4[locale],...batch5[locale],...batch6[locale],...researchTranslations[locale],...aiTranslations[locale],...priorityTranslations[locale],...regionalTranslations[locale],...learningEntryTranslations[locale],...publicRecoveryTranslations[locale],...citationPriorityTranslations[locale],...citationRemainingTranslations[locale],...phraseTranslations[locale],...workplaceTranslations[locale]}]));
+export const translations=Object.fromEntries(Object.entries(launchTranslations).map(([locale,initial])=>[locale,{...initial,...batch2[locale],...batch3[locale],...batch4[locale],...batch5[locale],...batch6[locale],...researchTranslations[locale],...aiTranslations[locale],...priorityTranslations[locale],...regionalTranslations[locale],...learningEntryTranslations[locale],...publicRecoveryTranslations[locale],...citationPriorityTranslations[locale],...citationRemainingTranslations[locale],...phraseTranslations[locale],...workplaceTranslations[locale],...followupTranslations[locale]}]));

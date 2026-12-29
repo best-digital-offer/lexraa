@@ -1,3 +1,6 @@
+import {citationInventory,auditBuiltRoutes,inventorySummary,normalizeLexraaPath,validateObservations,observationSummary} from "./citation-audit.mjs";
+import {followupTranslations} from "../content/citation-followup-local.mjs";
+import {followupPriority,followupEntries,followupAliases} from "../content/citation-followup.mjs";
 import {workplaceTopics} from "../content/workplace-topics.mjs";
 import {workplaceCopy,workplaceTranslations} from "../content/workplace-local.mjs";
 import {workplaceGuideModels} from "../content/workplace-guides.mjs";
@@ -65,7 +68,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -194,6 +197,21 @@ for(const f of files(root).filter(x=>x.endsWith('/index.html'))){
   const reciprocal=readFileSync(target,'utf8');assert(reciprocal.includes('href="'+canonical+'"'),f+' reciprocal alternate');
  }
 }
+const indexable=process.env.LEXRAA_INDEXABLE==='true';
+const robots=readFileSync(path.join(root,'robots.txt'),'utf8');
+assert.equal(robots.includes('Sitemap: https://lexraa.com/sitemap.xml'),indexable);
+for(const f of files(root).filter(f=>f.endsWith('.html'))){
+ const html=readFileSync(f,'utf8'),isSearch=path.basename(f)==='index.html'&&path.basename(path.dirname(f))==='search',is404=path.basename(f)==='404.html';
+ const expected=indexable&&!isSearch&&!is404?'index, follow':'noindex, follow';
+ assert(html.includes('<meta name="robots" content="'+expected+'">'),f+' robots directive');
+}
+const vercelHeaders=JSON.parse(readFileSync('vercel.json','utf8')).headers;
+const guard=vercelHeaders.find(h=>h.headers.some(x=>x.key.toLowerCase()==='x-robots-tag'));
+assert(guard?.headers.some(x=>x.value==='noindex, follow'));
+const hostGuard=new RegExp(guard.has.find(x=>x.type==='host').value);
+assert(hostGuard.test('lexraa.vercel.app')&&hostGuard.test('lexraa-test.vercel.app'));
+assert(!hostGuard.test('lexraa.com')&&!hostGuard.test('www.lexraa.com'));
+console.log('PASS: every HTML robots directive, sitemap advertisement and Vercel-only noindex safeguard configuration.');
 const manifest=JSON.parse(readFileSync(path.join(root,'ad-review.json'),'utf8'));
 for(const l of Object.keys(locales)){
  const prefix=l==='en'?'/':'/'+l+'/';
@@ -216,7 +234,7 @@ console.log('PASS', pages,'HTML pages; checked',links,'internal href/src/action 
 // Verify exact historical citations, redirects, and live-only discovery directory.
 const remainingAudit=JSON.parse(readFileSync('docs/ai-citation-remaining-2026-12-29.json','utf8'));
 const initialAudit=JSON.parse(readFileSync('docs/ai-citation-recovery-2026-12-29.json','utf8')).lexraa.audit;
-const audit=initialAudit.map(a=>({...a,...(remainingAudit.recovered.find(r=>r.path===a.path)||{})}));
+const audit=citationInventory;
 const redirectConfig=JSON.parse(readFileSync('vercel.json','utf8')).redirects;
 const masterSitemap=readFileSync(path.join(root,'sitemap-en.xml'),'utf8');
 for(const a of audit){
@@ -230,15 +248,59 @@ assert.equal(existsSync(llms),process.env.LEXRAA_INDEXABLE==='true');
 if(existsSync(llms)) for(const m of readFileSync(llms,'utf8').matchAll(/https:\/\/lexraa\.com(\/[^) ]+)/g)){
  const f=path.join(root,m[1]);assert(existsSync(f),m[1]+' llms.txt path');
 }
+if(existsSync(llms)){
+ const directory=readFileSync(llms,'utf8');
+ for(const row of audit.filter(a=>a.status!=='deferred')){
+  const target=row.destination||row.path,term=entries.find(e=>'/'+e[1]+'/'===target)?.[0];
+  if(term&&!reviewTerms.has(term))assert(directory.includes('https://lexraa.com'+target+')'),'safe recovered reference missing from directory '+target);
+ }
+ assert(!directory.includes('https://lexraa.com/304-slang-meaning/'));
+ assert(!directory.includes('https://lexraa.com/swass-mean-in-slang/'));
+}
 assert.equal(audit.length,67);
-assert.equal(audit.filter(a=>a.status==='page').length,54);
-assert.equal(audit.filter(a=>a.status==='deferred').length,6);
+assert.equal(audit.filter(a=>a.status==='page').length,56);
+assert.equal(audit.filter(a=>a.status==='deferred').length,4);
 assert.equal(audit.filter(a=>a.status==='redirect').length,7);
 for(const [slug,reference] of [['imao-on-tiktok','dictionary.com/culture/acronyms/imao'],['ema-meaning-slang','slang.net/meaning/ema'],['cyc-mean-in-slang','dictionary.com/browse/cyc'],['fmp-meaning-in-slang','ifma.org/credentials'],['what-does-fn-mean','support.apple.com'],['ssa-meaning','collinsdictionary.com/dictionary/english/ssa'],['bev-meaning','afdc.energy.gov/vehicles/electric'],['tldr-meaning-in-text','dictionary.cambridge.org/dictionary/english/tldr'],['what-does-qty-mean','collinsdictionary.com/dictionary/english/qty']]){
  const html=readFileSync(path.join(root,slug,'index.html'),'utf8');
  assert(html.includes(reference),slug+' reference');
 }
-console.log('PASS: all 67 AI-cited paths reconciled; canonical sitemap, reference links and live-only editorial directory verified.');
+assert.deepEqual(inventorySummary(),{identified:67,exactPages:56,redirects:7,deferred:4,historicalAppearances:189,resolvedAppearances:183});
+const checkAudit=auditBuiltRoutes(root);assert.deepEqual(checkAudit.failures,[]);assert.equal(checkAudit.citationRows.length,67);assert.equal(checkAudit.publicRows.length,5);
+assert.equal(normalizeLexraaPath('https://www.lexraa.com/tlc-meaning-in-text?utm_source=example#ref'),'/tlc-meaning-in-text/');
+assert.throws(()=>normalizeLexraaPath('https://lexraa.com.evil.invalid/test/'));
+assert.throws(()=>normalizeLexraaPath('https://lexraa.com/a%2fb/'));
+const fixture={kind:'ai-citation',provider:'TEST ONLY',observedAt:'2026-12-29',url:'https://lexraa.com/tlc-meaning-in-text/',evidence:'Synthetic test; not a real observation'};
+const fixtureRows=validateObservations([fixture,{...fixture,url:'https://www.lexraa.com/tlc-meaning-in-text?x=1'},{...fixture,kind:'public-search'}]);
+assert.equal(fixtureRows.length,2);
+assert.equal(observationSummary(fixtureRows)['ai-citation'].distinctPaths,1);
+assert.equal(observationSummary(fixtureRows)['public-search'].distinctPaths,1);
+assert.throws(()=>validateObservations([{...fixture,observedAt:'2026-02-30'}]));
+assert.throws(()=>validateObservations([{...fixture,evidence:''}]));
+console.log('PASS: all 67 historical AI citation paths, five independently observed public-search paths, exact canonical/redirect reconciliation and local evidence deduplication.');
+let followupPages=0;
+const escFollow=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const search=JSON.parse(readFileSync(path.join(root,prefix,'search/index.html'),'utf8').match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const [term,slug] of [...followupEntries.map(e=>e.slice(0,2)),['TLC','tlc-meaning-in-text']]){
+  if(l!=='en'&&!followupTranslations[l]?.[term])continue;
+  const route=prefix+slug+'/',html=readFileSync(path.join(root,route,'index.html'),'utf8'),data=followupPriority[term];
+  for(const [,url] of data.refs)assert(html.includes(escFollow(url)),term+' missing source '+url);
+  if(l==='en'){
+   for(const [example,meaning] of data.contexts){assert(html.includes(escFollow(example)));assert(html.includes(escFollow(meaning)));}
+   for(const x of data.answer)assert(html.includes(escFollow(x)));
+  }else for(const x of Object.values(followupTranslations[l][term]))assert(html.includes(escFollow(x)),l+' '+term);
+  assert(search.entries.some(e=>e.path===route&&followupAliases[term].every(q=>e.aliases.includes(q))));
+  if(reviewTerms.has(term))assert(html.includes('class="usage-notice"'));
+  followupPages++;
+ }
+}
+assert.equal(followupPages,20);
+assert(!reviewTerms.has('TLC')&&reviewTerms.has('304')&&reviewTerms.has('Swass'));
+assert(!readFileSync(path.join(root,'tlc-meaning-in-text/index.html'),'utf8').includes('href="/swass-mean-in-slang/"'));
+console.log('PASS: 20 follow-up reference pages, neutral context examples, translated meanings, editorial references, search aliases and safe recommendations.');
+
 
 // Search and topic links must lead to the real translated release pages.
 for(const l of Object.keys(locales)){
