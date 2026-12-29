@@ -1,3 +1,4 @@
+import {citationPriorityTranslations} from "../content/citation-priority-local.mjs";
 import {publicRecoveryEntries,publicRecoveryRefs,publicRecoveryEnglish,publicRecoveryAliases,cowboyGuide} from "../content/public-search-recovery.mjs";
 import {publicRecoveryTranslations} from "../content/public-search-local.mjs";
 import {learningEntries,learningEntryTranslations} from "../content/language-learning-entries.mjs";
@@ -57,7 +58,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -557,3 +558,39 @@ for(const l of Object.keys(locales)){
  assert(readFileSync(path.join(root,prefix,'slang-words-meanings/index.html'),'utf8').includes('https://dictionary.cambridge.org/dictionary/english/slang'));
 }
 console.log('PASS: two exact historic slang hubs, 48 localized pages, full hreflang, sitemaps, search aliases, crosslinks and source references.');
+
+// Highest historical AI-citation appearance cohort. English context answers are
+// static and visible; translations retain actual English examples and local copy.
+const {citationPriority,citationPriorityAliases}=await import('../content/citation-priority.mjs');
+const citationCohort=JSON.parse(readFileSync('docs/ai-citation-recovery-2026-12-29.json','utf8')).lexraa.audit.slice(0,16);
+assert.equal(citationCohort.reduce((sum,row)=>sum+row.appearances,0),106);
+const escapeHtml=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const a of citationCohort){
+ const route=a.destination||a.path;
+ const term=entries.find(e=>'/'+e[1]+'/'===route)[0],priority=citationPriority[term];
+ assert(priority,term+' in priority cohort');
+ const html=readFileSync(path.join(root,route,'index.html'),'utf8');
+ assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+ assert(html.includes('citation-context'));
+ for(const [example,meaning] of priority.contexts){assert(html.includes(escapeHtml(example)));assert(html.includes(escapeHtml(meaning)));}
+ for(const copy of priority.answer)assert(html.includes(escapeHtml(copy)));
+ for(const [,url] of priority.refs)assert(html.includes(escapeHtml(url)));
+ assert(html.includes('class="sources"'));
+ if(reviewTerms.has(term))assert(html.includes('class="usage-notice"'));
+ assert(priority.related.some(t=>{const e=entries.find(e=>e[0]===t);return e&&html.includes('href="/'+e[1]+'/"');}));
+}
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const data=JSON.parse(readFileSync(path.join(root,prefix,'search/index.html'),'utf8').match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const term of ['HN','Bev','DT','NTN']){
+  const slug=entries.find(e=>e[0]===term)[1],route=prefix+slug+'/';
+  const html=readFileSync(path.join(root,route,'index.html'),'utf8');
+  assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://lexraa.com'+route+'</loc>'));
+  assert(data.entries.some(e=>e.path===route&&citationPriorityAliases[term].every(x=>e.aliases.includes(x))));
+  if(l!=='en'){const tr=citationPriorityTranslations[l][term];for(const val of Object.values(tr))assert(html.includes(escapeHtml(val)));assert(data.entries.some(e=>e.path===route&&e.aliases.includes(tr.title)));}
+  for(const [,url] of citationPriority[term].refs)assert(html.includes(escapeHtml(url)));
+ }
+}
+console.log('PASS: 16 citation-priority entries covering 106 historical appearances, original context answers, references, review flags and 64 localized additions with search aliases, hreflang and sitemaps.');

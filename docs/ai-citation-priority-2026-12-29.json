@@ -1,0 +1,13 @@
+{
+  "asOf": "2026-12-29",
+  "basis": "Existing SE Ranking citation-report snapshot, not current measured visibility",
+  "historicalCitationPathsPrioritized": 16,
+  "historicalAppearancesPrioritized": 106,
+  "historicalAppearancesTotal": 189,
+  "newLocalizedTerms": ["HN", "Bev", "DT", "NTN"],
+  "newLocalizedRoutes": 64,
+  "newVerifiedCitationPaths": 0,
+  "citationInventory": {"identified": 67, "resolved": 59, "deferred": 8},
+  "historicalInventory": {"identified": 129, "resolved": 119, "deferred": 10},
+  "semrushFullExportAvailable": false
+}
