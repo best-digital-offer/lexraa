@@ -4,6 +4,7 @@ import {vocabulary,verbs,verbQuestions,spellingRows} from './academy-data.mjs';
 import {locales} from './locales.mjs';
 import {gameCopy} from './game-local.mjs';
 import {studyCopy} from './study-local.mjs';
+import {comparisonGuides,comparisonLocalGuides,comparisonLabels} from './comparison-guides.mjs';
 export const academyPaths=['tools/english-vocabulary-quiz','tools/daily-vocabulary-challenge','tools/irregular-verbs-quiz','tools/printable-english-worksheets','guides/commonly-misspelled-english-words','guides/classroom-word-games'];
 export const academyMetadata=l=>academyCopy[l].titles.map((title,i)=>[title,academyCopy[l].descs[i]]);
 const queries={
@@ -40,7 +41,9 @@ export function academyPage(r,h){
   if(i===0)main+='<section class="academy-reference"><h2>'+esc(c.vocab)+'</h2><div class="academy-levels">'+[c.starter,c.developing,c.challenge].map((label,k)=>'<div><h3>'+esc(label)+'</h3><ul class="academy-samples">'+vocab.filter(q=>q.level===k).map(sample).join('')+'</ul></div>').join('')+'</div></section>';
  }else if(i===3)main=worksheets(c,l,esc)+'<p class="academy-print-settings">'+grammarWorksheets(l).map(w=>target('tools/'+w.slug,w.title)).join(' · ')+'</p>';
  else if(i===4){
-  main='<article class="academy-lesson"><div class="academy-table-scroll"><table class="academy-table"><thead><tr>'+[c.correct,c.error,c.chunks,t.example].map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody lang="en" dir="ltr">'+spellingRows.map(([word,bad,chunk,example])=>'<tr><th scope="row">'+esc(word)+'</th><td class="academy-error">'+esc(bad)+'</td><td>'+esc(chunk)+'</td><td>'+esc(example)+'</td></tr>').join('')+'</tbody></table></div><h2>'+esc(c.practice)+'</h2><ol>'+c.tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p>'+target('tools/spelling-quiz',st.titles[3])+' · '+target(academyPaths[3],c.titles[3])+'</p></article>';
+  main='<article class="academy-lesson"><div class="academy-table-scroll"><table class="academy-table"><thead><tr>'+[c.correct,c.error,c.chunks,t.example].map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody lang="en" dir="ltr">'+spellingRows.map(([word,bad,chunk,example])=>'<tr><th scope="row">'+esc(word)+'</th><td class="academy-error">'+esc(bad)+'</td><td>'+esc(chunk)+'</td><td>'+esc(example)+'</td></tr>').join('')+'</tbody></table></div><h2>'+esc(c.practice)+'</h2><ol>'+c.tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p>'+target('tools/spelling-quiz',st.titles[3])+' · '+target(academyPaths[3],c.titles[3])+'</p>';
+  const comparisons=(l==='en'?comparisonGuides:comparisonLocalGuides[l]).filter(g=>g.comparison.related.includes('commonly-misspelled-english-words'));
+  main+='<section class="entry-reading"><h2>'+esc(comparisonLabels[l].category)+'</h2><ul>'+comparisons.map(g=>'<li>'+target('guides/'+g.slug,g.title)+'</li>').join('')+'</ul></section></article>';
  }else{
   const examples=['happy — She was happy with the result.','borrow — May I borrow your pen?','go → went → gone; eat → ate → eaten; write → wrote → written','necessary — A ticket is necessary to enter.'];
   main='<article class="academy-lesson"><div class="academy-activity-grid">'+c.games.map(([name,materials,instruction],k)=>'<section class="academy-activity"><h2>'+esc(name)+'</h2><p class="academy-kicker">'+esc(materials)+'</p><p>'+esc(instruction)+'</p><div class="academy-activity-example" lang="en" dir="ltr">'+esc(examples[k])+'</div><p>'+[target('tools/random-team-generator',st.titles[4]),target('tools/vocabulary-flashcards',st.titles[1]),target(academyPaths[2],c.titles[2]),target(academyPaths[3],c.titles[3])][k]+'</p></section>').join('')+'</div><p>'+target('tools/picker-wheel',games.wheelTitle)+' · '+target('tools/grammar-fireworks',games.grammarTitle)+'</p></article>';

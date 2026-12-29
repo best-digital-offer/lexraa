@@ -113,6 +113,12 @@ for(const [l,topics] of Object.entries(comparisonAliases))for(const [slug,querie
  comparisonQueries++;
 }
 console.log('PASS: '+comparisonQueries+' local and English comparison-query forms return the intended first site-search result.');
+for(const query of ['hm','hm meaning in text','hm vs hmm','hmm meaning in text']){
+ const hits=runReference('en',query,'search');
+ assert(hits.startsWith('<li><a href="/hmm-meaning-in-chat/">'),'HM alias: '+query+' '+hits.slice(0,170));
+}
+console.log('PASS: four historical HM search phrases lead to the consolidated HMM entry.');
+
 
 import {conversationAliases} from '../content/conversation-guides.mjs';
 let conversationQueries=0;

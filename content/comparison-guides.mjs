@@ -1,7 +1,10 @@
 import {comparisonTopics as originalComparisonTopics} from "./comparison-topics.mjs";
 import {extraComparisonTopics} from "./comparison-topics-extra.mjs";
 import {extraComparisonLocal} from "./comparison-local-extra.mjs";
-const comparisonTopics=[...originalComparisonTopics,...extraComparisonTopics];
+import {spellingComparisonTopics} from "./spelling-comparison-topics.mjs";
+import {spellingComparisonLocal} from "./spelling-comparison-local.mjs";
+const additionalLocal=l=>[...extraComparisonLocal[l],...spellingComparisonLocal[l]];
+const comparisonTopics=[...originalComparisonTopics,...extraComparisonTopics,...spellingComparisonTopics];
 import {comparisonLocalA} from "./comparison-local-a.mjs";
 import {comparisonLocalB} from "./comparison-local-b.mjs";
 // Category and accessible self-check labels, written in each edition's language.
@@ -200,10 +203,13 @@ const queryRows={
 const extraEnglishAliases={
  "when-can-i-vs-when-i-can":["when I can or when can I","when can I or when I can"],
  "might-as-well-vs-mine-as-well":["mine as well or might as well","might as well or mine as well"],
- "welcome-vs-welcomed":["you are always welcomed vs welcome","you are always welcome or welcomed"]
+ "welcome-vs-welcomed":["you are always welcomed vs welcome","you are always welcome or welcomed"],
+ "input-or-imput":["input or imput","imput or input","correct spelling of input"],
+ "passerby-vs-passersby":["passersby or passerbys","passerby plural","passersby vs passerbys"],
+ "spelled-vs-spelt":["spelt or spelled","spelled or spelt","spelt vs spelled"]
 };
 export const comparisonAliases=Object.fromEntries(Object.entries(queryRows).map(([l,queries])=>[l,Object.fromEntries(comparisonTopics.map((topic,i)=>{
- const fallback=queries[i]||(l==="en"?topic.english[0]:extraComparisonLocal[l][i-originalComparisonTopics.length].split("|")[0]);
+ const fallback=queries[i]||(l==="en"?topic.english[0]:additionalLocal(l)[i-originalComparisonTopics.length].split("|")[0]);
  return [topic.slug,[...new Set([queries[i]||fallback,topic.words.join(" vs "),...(l==="en"?(extraEnglishAliases[topic.slug]||[]):[])])]];
 }))]));
 function createGuide(l,topic,row){
@@ -213,7 +219,7 @@ function createGuide(l,topic,row){
 }
 export const comparisonGuides=comparisonTopics.map(topic=>createGuide("en",topic,topic.english));
 export const comparisonLocalGuides=Object.fromEntries(Object.keys(comparisonLabels).filter(l=>l!=="en").map(l=>{
- const rows=[...(comparisonLocalA[l]||[]),...(comparisonLocalB[l]||[]),...(extraComparisonLocal[l]||[])];
+ const rows=[...(comparisonLocalA[l]||[]),...(comparisonLocalB[l]||[]),...additionalLocal(l)];
  if(rows.length!==comparisonTopics.length)throw Error("Missing comparison translations: "+l);
  return [l,comparisonTopics.map((topic,i)=>createGuide(l,topic,rows[i].split("|")))];
 }));

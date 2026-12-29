@@ -194,8 +194,8 @@ import {comparisonGuides,comparisonLocalGuides,comparisonLabels,comparisonAliase
 for(const l of Object.keys(locales)){
  const prefix=l==='en'?'/':'/'+l+'/';
  const gs=l==='en'?comparisonGuides:comparisonLocalGuides[l];
- assert.equal(gs.length,11);
- assert.equal(new Set(gs.map(g=>g.slug)).size,11);
+ assert.equal(gs.length,14);
+ assert.equal(new Set(gs.map(g=>g.slug)).size,14);
  const directory=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8');
  const home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
  assert(directory.includes('id="confused-words"'));
@@ -222,12 +222,19 @@ for(const l of Object.keys(locales)){
   assert(d.entries.some(e=>e.path===route&&comparisonAliases[l][g.slug].every(a=>e.aliases.includes(a))));
   for(const other of gs.filter(x=>x.slug!==g.slug))assert(html.includes('href="'+prefix+'guides/'+other.slug+'/"'),l+' comparison cross-link '+other.slug);
  }
+ const spelling=readFileSync(path.join(root,prefix,'guides/commonly-misspelled-english-words/index.html'),'utf8');
+ for(const slug of ['input-or-imput','passerby-vs-passersby','spelled-vs-spelt']){
+  const route=prefix+'guides/'+slug+'/';
+  const lesson=readFileSync(path.join(root,route,'index.html'),'utf8');
+  assert(spelling.includes('href="'+route+'"'),l+' spelling hub backlink '+slug);
+  assert(lesson.includes('href="'+prefix+'guides/commonly-misspelled-english-words/"'),l+' spelling hub link '+slug);
+ }
  const quantity=readFileSync(path.join(root,prefix,'guides/too-many-or-to-many/index.html'),'utf8');
  const comparison=readFileSync(path.join(root,prefix,'guides/much-vs-many/index.html'),'utf8');
  assert(quantity.includes('href="'+prefix+'guides/much-vs-many/"'));
  assert(comparison.includes('href="'+prefix+'guides/too-many-or-to-many/"'));
 }
-console.log('PASS: 187 localized comparison pages, two-question disclosures, native navigation, references and reciprocal quantity links.');
+console.log('PASS: 238 localized comparison pages, two-question disclosures, native navigation, references and reciprocal quantity/spelling hub links.');
 
 // Conversational English: six original English lines, fully localized meanings,
 // model answers, useful cross-links and matched locale alternatives for each lesson.
@@ -482,6 +489,14 @@ for(const l of Object.keys(locales)){
 assert(existsSync(path.join(root,'fr','ema-meaning-slang','index.html')));
 for(const term of ['DFD','PML','DMY'])assert(reviewTerms.has(term));
 console.log('PASS: 123 historical organic/backlink paths; 4 new exact routes, 33 translations, citation sources, review flags, canonicals and locale sitemaps.');
+const hmRedirect=redirectConfig.find(r=>r.source==='/hm-meaning-in-text/');
+assert(hmRedirect?.permanent&&hmRedirect.destination==='/hmm-meaning-in-chat/');
+const hmPage=readFileSync(path.join(root,'hmm-meaning-in-chat','index.html'),'utf8');
+assert(hmPage.includes('hm is an alternative spelling of hmm'));
+assert(hmPage.includes('https://dictionary.cambridge.org/dictionary/english/hmm?q=Hmm'));
+assert(!masterSitemap.includes('<loc>https://lexraa.com/hm-meaning-in-text/</loc>'));
+console.log('PASS: separately discovered historical HM URL has a same-intent redirect, qualified definition and dictionary reference.');
+
 const arabicMukbang=readFileSync(path.join(root,'ar','mukbang-meaning','index.html'),'utf8');
 assert(arabicMukbang.includes('<strong lang="ar" dir="rtl">'));
 const frenchEMA=readFileSync(path.join(root,'fr','ema-meaning-slang','index.html'),'utf8');

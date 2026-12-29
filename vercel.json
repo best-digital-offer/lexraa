@@ -201,6 +201,11 @@
       "source": "/what-does-pu-mean-on-snapchat/",
       "destination": "/pu-mean-on-snapchat/",
       "permanent": true
+    },
+    {
+      "source": "/hm-meaning-in-text/",
+      "destination": "/hmm-meaning-in-chat/",
+      "permanent": true
     }
   ]
 }
