@@ -225,3 +225,9 @@ const extra={
 en:["Not quite.","5 questions","Question","Correct answers"],fr:["Pas tout à fait.","5 questions","Question","Bonnes réponses"],de:["Nicht ganz.","5 Fragen","Frage","Richtige Antworten"],es:["No del todo.","5 preguntas","Pregunta","Aciertos"],pt:["Não exatamente.","5 questões","Questão","Acertos"],nl:["Niet helemaal.","5 vragen","Vraag","Goede antwoorden"],it:["Non proprio.","5 domande","Domanda","Risposte corrette"],hi:["यह सही नहीं है।","5 प्रश्न","प्रश्न","सही उत्तर"],id:["Belum tepat.","5 soal","Soal","Jawaban benar"],tr:["Tam doğru değil.","5 soru","Soru","Doğru cevaplar"],ar:["ليست الإجابة الصحيحة.","5 أسئلة","السؤال","الإجابات الصحيحة"],ja:["不正解です。","5問","問題","正解数"],zh:["还不正确。","5 道题","题目","答对题数"],ru:["Не совсем.","5 вопросов","Вопрос","Верные ответы"],ko:["오답입니다.","5문항","문항","정답 수"],fi:["Ei aivan.","5 kysymystä","Kysymys","Oikeat vastaukset"],fil:["Hindi pa tama.","5 tanong","Tanong","Tamang sagot"]
 };
 for(const [l,[wrong,length,question,correctCount]] of Object.entries(extra))Object.assign(practiceCopy[l],{wrong,length,question,correctCount});
+
+// Focused time and conditional practice, using the existing accessible quiz engine.
+import {localizedGrammarTopics} from './grammar-expansion.mjs';
+for(const [l,c] of Object.entries(practiceCopy)){
+ const added=localizedGrammarTopics(l);c.topics.push(...added);c.aliases.push(...added.map(t=>t.aliases));
+}

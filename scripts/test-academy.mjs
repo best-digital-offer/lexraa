@@ -61,7 +61,7 @@ for(const l of langs){
     }
     assert(html.includes('was / were')&&html.includes('got / gotten'));
    }else{
-    for(let mode=0;mode<5;mode++){x.$('sheet').value=String(mode);x.change('sheet');assert.equal(x.$('sheet-items').children.length,mode===4?12:10);assert.equal(x.$('sheet-answer-list').children.length,mode===4?12:10);assert(x.$('sheet-answers').hidden);}
+    for(let mode=0;mode<7;mode++){x.$('sheet').value=String(mode);x.change('sheet');assert.equal(x.$('sheet-items').children.length,mode===4?12:10);assert.equal(x.$('sheet-answer-list').children.length,mode===4?12:10);assert(x.$('sheet-answers').hidden);if(mode===3)assert(x.$('sheet-answer-list').children.some(n=>n.textContent==='got / gotten'));if(mode>=5){const sheet=d.academy.grammarSheets[mode-5];assert.equal(x.$('sheet-title').textContent,sheet.title);assert.deepEqual(x.$('sheet-answer-list').children.map(n=>n.textContent),sheet.questions.map(q=>q.options[q.correct]));}}
     x.$('key').checked=true;x.change('key');assert(!x.$('sheet-answers').hidden);x.click('print');assert.equal(x.prints,1);
    }
   }else{
@@ -73,4 +73,4 @@ for(const l of langs){
  }
 }
 assert.equal(pageCount,102);
-console.log('PASS: 102 learning pages across 17 languages, 30 vocabulary items, 56 verb forms, deterministic daily practice, five printable worksheets, 18 spellings, four activities, canonicals, local search aliases, links and sitemaps.');
+console.log('PASS: 102 learning pages across 17 languages, 30 vocabulary items, 56 verb forms, deterministic daily practice, seven printable worksheets, 18 spellings, four activities, canonicals, local search aliases, links and sitemaps.');

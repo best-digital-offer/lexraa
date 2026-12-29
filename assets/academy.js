@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const page=JSON.parse(document.getElementById('page-data').textContent),d=page.academy;if(!d)return;
-const {kind,copy:c,vocab,verbs,spelling,study:st}=d,t=page.ui,$=id=>document.getElementById('academy-'+id);
+const {kind,copy:c,vocab,verbs,spelling,grammarSheets,study:st}=d,t=page.ui,$=id=>document.getElementById('academy-'+id);
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
 const on=(id,fn)=>$(id).addEventListener('click',fn);
 const show=(id,yes=true)=>{$(id).hidden=!yes;};
@@ -16,10 +16,14 @@ if(kind===3){
    qs=vocab.filter(q=>q.level===mode).map((q,i)=>({prompt:q.sentence,clue:rotate(q.options,i).join(' / '),answer:q.word}));
   }else if(mode===3){
    $('sheet-title').textContent=c.verbs;$('sheet-instruction').textContent=c.verbInstruction;
-   qs=Array.from({length:10},(_,i)=>verbs[(i*4)+(i%2)]).map(q=>({prompt:q.sentence,clue:q.word+' · '+(q.form===1?c.past:c.participle),answer:q.options[0]}));
-  }else{
+   qs=Array.from({length:10},(_,i)=>verbs[(i*4)+(i%2)]).map(q=>({prompt:q.sentence,clue:q.word+' · '+(q.form===1?c.past:c.participle),answer:q.word==='get'&&q.form===2?'got / gotten':q.options[0]}));
+  }else if(mode===4){
    $('sheet-title').textContent=c.spelling;$('sheet-instruction').textContent=c.spellingInstruction;
    qs=spelling.slice(0,12).map(([word,bad])=>({prompt:bad.split(' / ')[0]+' → ____________________',answer:word}));
+  }else{
+   const sheet=grammarSheets[mode-5];
+   $('sheet-title').textContent=sheet.title;$('sheet-instruction').textContent=c.verbInstruction;
+   qs=sheet.questions.map((q,i)=>({prompt:q.sentence,clue:rotate(q.options,i).join(' / '),answer:q.options[q.correct]}));
   }
   qs.forEach(q=>{const li=node('li',q.prompt);if(q.clue){li.append(document.createElement('br'),node('small',q.clue));}items.append(li);answers.append(node('li',q.answer));});
   show('sheet-answers',$('key').checked);

@@ -40,3 +40,25 @@ ko:'끝난 과거 사건에는 과거형을 씁니다: “We went yesterday.” 
 fi:'Käytä imperfektiä päättyneestä menneestä tapahtumasta: “We went yesterday.” Partisiippi seuraa verbejä have, has tai had: “She has gone home.” Be-verbin tavallisessa menneessä muodossa I/he/she/it saa muodon was ja you/we/they muodon were. Got ja gotten vaihtelevat englannin variantin ja merkityksen mukaan.',
 fil:'Gamitin ang simple past para sa natapos na pangyayari sa nakaraan: “We went yesterday.” Gamitin ang past participle pagkatapos ng have, has o had: “She has gone home.” Sa karaniwang past tense ng be, was ang kasama ng I/he/she/it at were ang kasama ng you/we/they. Nag-iiba ang got at gotten ayon sa uri ng English at kahulugan.'
 };
+
+// The worksheet collection now includes tense and conditional exercises in addition to vocabulary and spelling.
+const worksheetCopy={
+en:['Printable English grammar and vocabulary worksheets','Print seven original English worksheets for vocabulary, spelling, irregular verbs, tenses and conditionals, with optional answer keys.'],
+fr:['Exercices de grammaire et de vocabulaire anglais à imprimer','Imprimez sept fiches originales de vocabulaire, orthographe, verbes irréguliers, temps et conditionnels, avec corrigé facultatif.'],
+de:['Englisch Grammatik- und Vokabel-Arbeitsblätter zum Ausdrucken','Drucke sieben Übungen zu Wortschatz, Rechtschreibung, unregelmäßigen Verben, Zeiten und If-Sätzen mit optionalen Lösungen.'],
+es:['Fichas de gramática y vocabulario inglés para imprimir','Imprime siete fichas originales de vocabulario, ortografía, verbos irregulares, tiempos y condicionales con soluciones opcionales.'],
+pt:['Atividades de gramática e vocabulário inglês para imprimir','Imprima sete atividades originais de vocabulário, ortografia, verbos irregulares, tempos verbais e condicionais com gabarito opcional.'],
+it:['Schede di grammatica e vocaboli inglese da stampare','Stampa sette schede originali su vocaboli, ortografia, verbi irregolari, tempi verbali e periodo ipotetico con soluzioni facoltative.'],
+nl:['Engelse grammatica- en woordenschatwerkbladen printen','Print zeven eigen werkbladen voor woordenschat, spelling, onregelmatige werkwoorden, tijden en conditionals met optionele antwoorden.'],
+hi:['अंग्रेज़ी व्याकरण और शब्दावली की प्रिंट करने योग्य वर्कशीट','शब्दावली, वर्तनी, अनियमित क्रियाएँ, काल और conditional के सात मौलिक अभ्यास छापें; उत्तर कुंजी वैकल्पिक है।'],
+id:['Lembar kerja grammar dan kosakata bahasa Inggris untuk dicetak','Cetak tujuh lembar latihan kosakata, ejaan, irregular verbs, tenses dan conditional dengan kunci jawaban opsional.'],
+tr:['Yazdırılabilir İngilizce gramer ve kelime çalışma kağıtları','Kelime, yazım, düzensiz fiiller, zamanlar ve koşul cümleleri için yedi özgün çalışma kağıdını isteğe bağlı cevap anahtarıyla yazdırın.'],
+ar:['أوراق عمل قواعد ومفردات إنجليزية للطباعة','اطبع سبع أوراق عمل أصلية للمفردات والتهجئة والأفعال الشاذة والأزمنة والجمل الشرطية مع إجابات اختيارية.'],
+ja:['印刷できる英文法・英単語ワークシート','語彙、スペル、不規則動詞、時制、条件文のオリジナル練習用紙7種類を印刷できます。解答も選べます。'],
+zh:['可打印英语语法与词汇练习单','打印七种原创英语练习单：词汇、拼写、不规则动词、时态与条件句，可选附答案。'],
+ru:['Распечатываемые задания по английской грамматике и лексике','Распечатайте семь оригинальных заданий по лексике, правописанию, неправильным глаголам, временам и условным предложениям с ключом по желанию.'],
+ko:['인쇄 가능한 영어 문법·어휘 학습지','어휘, 철자, 불규칙 동사, 시제, 조건문에 관한 일곱 가지 문제지를 인쇄하세요. 정답지도 선택할 수 있습니다.'],
+fi:['Tulostettavat englannin kielioppi- ja sanastotehtävät','Tulosta seitsemän omaa tehtäväpohjaa sanastoon, oikeinkirjoitukseen, epäsäännöllisiin verbeihin, aikamuotoihin ja ehtolauseisiin. Vastaukset voi sisällyttää.'],
+fil:['Printable English grammar at vocabulary worksheets','I-print ang pitong orihinal na worksheet sa vocabulary, spelling, irregular verbs, tenses at conditional sentences, na may opsyonal na answer key.']
+};
+for(const [l,[title,desc]] of Object.entries(worksheetCopy)){academyCopy[l].titles[3]=title;academyCopy[l].descs[3]=desc;}

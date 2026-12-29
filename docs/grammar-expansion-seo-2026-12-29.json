@@ -1,0 +1,433 @@
+[
+  {
+    "source": "us",
+    "keywords": [
+      "english tenses quiz",
+      "english tense exercises",
+      "present simple vs present continuous exercises",
+      "past simple vs present perfect exercises",
+      "english conditionals exercises",
+      "english grammar worksheets",
+      "learn english grammar"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "learn english grammar",
+        "volume": 480,
+        "difficulty": 49,
+        "dataFound": true
+      },
+      {
+        "keyword": "english grammar worksheets",
+        "volume": 170,
+        "difficulty": 35,
+        "dataFound": true
+      },
+      {
+        "keyword": "present simple vs present continuous exercises",
+        "volume": 110,
+        "difficulty": 33,
+        "dataFound": true
+      },
+      {
+        "keyword": "english tenses quiz",
+        "volume": 10,
+        "difficulty": 14,
+        "dataFound": true
+      },
+      {
+        "keyword": "english tense exercises",
+        "volume": 10,
+        "difficulty": 40,
+        "dataFound": true
+      },
+      {
+        "keyword": "english conditionals exercises",
+        "volume": 10,
+        "difficulty": 40,
+        "dataFound": true
+      },
+      {
+        "keyword": "past simple vs present perfect exercises",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "de",
+    "keywords": [
+      "englisch zeiten übungen",
+      "simple present present progressive übungen",
+      "simple past present perfect übungen",
+      "if sätze englisch übungen",
+      "englisch grammatik arbeitsblätter"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "fr",
+    "keywords": [
+      "exercices temps anglais",
+      "exercice présent simple présent continu anglais",
+      "prétérit present perfect exercices",
+      "exercices conditionnel anglais",
+      "exercices grammaire anglais"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "exercices temps anglais",
+        "volume": 590,
+        "difficulty": 7,
+        "dataFound": true
+      },
+      {
+        "keyword": "exercices grammaire anglais",
+        "volume": 480,
+        "difficulty": 8,
+        "dataFound": true
+      },
+      {
+        "keyword": "exercices conditionnel anglais",
+        "volume": 260,
+        "difficulty": 7,
+        "dataFound": true
+      },
+      {
+        "keyword": "prétérit present perfect exercices",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "exercice présent simple présent continu anglais",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "es",
+    "keywords": [
+      "ejercicios tiempos verbales inglés",
+      "present simple present continuous ejercicios",
+      "past simple present perfect ejercicios",
+      "ejercicios condicionales inglés",
+      "fichas gramática inglés"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "present simple present continuous ejercicios",
+        "volume": 70,
+        "difficulty": 23,
+        "dataFound": true
+      },
+      {
+        "keyword": "past simple present perfect ejercicios",
+        "volume": 10,
+        "difficulty": 27,
+        "dataFound": true
+      },
+      {
+        "keyword": "fichas gramática inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "ejercicios tiempos verbales inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "ejercicios condicionales inglés",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "br",
+    "keywords": [
+      "exercícios tempos verbais inglês",
+      "simple present present continuous exercícios",
+      "simple past present perfect exercícios",
+      "exercícios condicionais inglês",
+      "exercícios gramática inglês"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "simple present present continuous exercícios",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "simple past present perfect exercícios",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "exercícios tempos verbais inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "exercícios gramática inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "exercícios condicionais inglês",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "ru",
+    "keywords": [
+      "тест времена английского языка",
+      "present simple present continuous упражнения",
+      "past simple present perfect упражнения",
+      "условные предложения английский упражнения",
+      "упражнения грамматика английского"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "it",
+    "keywords": [
+      "esercizi tempi verbali inglese",
+      "present simple present continuous esercizi",
+      "past simple present perfect esercizi",
+      "periodo ipotetico inglese esercizi",
+      "schede grammatica inglese"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "esercizi tempi verbali inglese",
+        "volume": 480,
+        "difficulty": 4,
+        "dataFound": true
+      },
+      {
+        "keyword": "periodo ipotetico inglese esercizi",
+        "volume": 320,
+        "difficulty": 6,
+        "dataFound": true
+      },
+      {
+        "keyword": "present simple present continuous esercizi",
+        "volume": 50,
+        "difficulty": 15,
+        "dataFound": true
+      },
+      {
+        "keyword": "schede grammatica inglese",
+        "volume": 30,
+        "difficulty": 0,
+        "dataFound": true
+      },
+      {
+        "keyword": "past simple present perfect esercizi",
+        "volume": 30,
+        "difficulty": 14,
+        "dataFound": true
+      }
+    ]
+  },
+  {
+    "source": "fi",
+    "keywords": [
+      "englannin aikamuodot harjoituksia",
+      "englannin kielioppitehtävät",
+      "englannin konditionaali"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "id",
+    "keywords": [
+      "latihan tenses bahasa inggris",
+      "soal simple present dan present continuous",
+      "latihan conditional sentence"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "tr",
+    "keywords": [
+      "ingilizce zamanlar test",
+      "present simple present continuous test",
+      "past simple present perfect test",
+      "ingilizce koşul cümleleri"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "in",
+    "keywords": [
+      "english tenses quiz",
+      "english grammar worksheets",
+      "tenses exercises",
+      "conditional sentences exercises"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "jp",
+    "keywords": [
+      "英語 時制 練習問題",
+      "英語 現在形 現在進行形",
+      "英語 仮定法 練習問題"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "英語 現在形 現在進行形",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英語 時制 練習問題",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英語 仮定法 練習問題",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "kr",
+    "keywords": [
+      "영어 시제 연습",
+      "현재완료 과거형 문제",
+      "영어 가정법 문제"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "현재완료 과거형 문제",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "영어 시제 연습",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "영어 가정법 문제",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "nl",
+    "keywords": [
+      "engelse tijden oefenen",
+      "present simple present continuous oefeningen",
+      "engelse grammatica werkbladen"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "sa",
+    "keywords": [
+      "تمارين ازمنة اللغة الانجليزية",
+      "تمارين المضارع البسيط والمستمر",
+      "تمارين الجمل الشرطية"
+    ],
+    "status": "UNAVAILABLE",
+    "rows": []
+  },
+  {
+    "source": "tw",
+    "keywords": [
+      "英文時態練習",
+      "英文現在式現在進行式",
+      "英文假設語氣練習"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "英文現在式現在進行式",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英文時態練習",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      },
+      {
+        "keyword": "英文假設語氣練習",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  },
+  {
+    "source": "ph",
+    "keywords": [
+      "english tenses quiz",
+      "english grammar worksheets",
+      "conditional sentences exercises"
+    ],
+    "status": "ok",
+    "rows": [
+      {
+        "keyword": "english grammar worksheets",
+        "volume": 70,
+        "difficulty": 63,
+        "dataFound": true
+      },
+      {
+        "keyword": "english tenses quiz",
+        "volume": 20,
+        "difficulty": 43,
+        "dataFound": true
+      },
+      {
+        "keyword": "conditional sentences exercises",
+        "volume": null,
+        "difficulty": null,
+        "dataFound": false
+      }
+    ]
+  }
+]
