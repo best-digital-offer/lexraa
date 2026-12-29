@@ -112,7 +112,7 @@ for(const [l,topics] of Object.entries(comparisonAliases))for(const [slug,querie
  assert(hits.startsWith('<li><a href="'+href+'">'),l+' query '+query+' expected '+href+' first, got '+hits.slice(0,160));
  comparisonQueries++;
 }
-console.log('PASS: '+comparisonQueries+' researched and English comparison-query forms return the intended first site-search result.');
+console.log('PASS: '+comparisonQueries+' local and English comparison-query forms return the intended first site-search result.');
 
 import {conversationAliases} from '../content/conversation-guides.mjs';
 let conversationQueries=0;

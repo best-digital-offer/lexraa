@@ -1,4 +1,7 @@
-import {comparisonTopics} from "./comparison-topics.mjs";
+import {comparisonTopics as originalComparisonTopics} from "./comparison-topics.mjs";
+import {extraComparisonTopics} from "./comparison-topics-extra.mjs";
+import {extraComparisonLocal} from "./comparison-local-extra.mjs";
+const comparisonTopics=[...originalComparisonTopics,...extraComparisonTopics];
 import {comparisonLocalA} from "./comparison-local-a.mjs";
 import {comparisonLocalB} from "./comparison-local-b.mjs";
 // Category and accessible self-check labels, written in each edition's language.
@@ -194,7 +197,15 @@ const queryRows={
   "further vs farther"
  ]
 };
-export const comparisonAliases=Object.fromEntries(Object.entries(queryRows).map(([l,queries])=>[l,Object.fromEntries(comparisonTopics.map((topic,i)=>[topic.slug,[...new Set([queries[i],topic.words.join(" vs ")])]]))]));
+const extraEnglishAliases={
+ "when-can-i-vs-when-i-can":["when I can or when can I","when can I or when I can"],
+ "might-as-well-vs-mine-as-well":["mine as well or might as well","might as well or mine as well"],
+ "welcome-vs-welcomed":["you are always welcomed vs welcome","you are always welcome or welcomed"]
+};
+export const comparisonAliases=Object.fromEntries(Object.entries(queryRows).map(([l,queries])=>[l,Object.fromEntries(comparisonTopics.map((topic,i)=>{
+ const fallback=queries[i]||(l==="en"?topic.english[0]:extraComparisonLocal[l][i-originalComparisonTopics.length].split("|")[0]);
+ return [topic.slug,[...new Set([queries[i]||fallback,topic.words.join(" vs "),...(l==="en"?(extraEnglishAliases[topic.slug]||[]):[])])]];
+}))]));
 function createGuide(l,topic,row){
  const [title,desc,left,right,distinction,feedback]=row;const copy=comparisonLabels[l];
  if(row.length!==6||row.some(x=>!x))throw Error("Incomplete comparison: "+l+" "+topic.slug);
@@ -202,7 +213,7 @@ function createGuide(l,topic,row){
 }
 export const comparisonGuides=comparisonTopics.map(topic=>createGuide("en",topic,topic.english));
 export const comparisonLocalGuides=Object.fromEntries(Object.keys(comparisonLabels).filter(l=>l!=="en").map(l=>{
- const rows=[...(comparisonLocalA[l]||[]),...(comparisonLocalB[l]||[])];
+ const rows=[...(comparisonLocalA[l]||[]),...(comparisonLocalB[l]||[]),...(extraComparisonLocal[l]||[])];
  if(rows.length!==comparisonTopics.length)throw Error("Missing comparison translations: "+l);
  return [l,comparisonTopics.map((topic,i)=>createGuide(l,topic,rows[i].split("|")))];
 }));

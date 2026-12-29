@@ -194,8 +194,8 @@ import {comparisonGuides,comparisonLocalGuides,comparisonLabels,comparisonAliase
 for(const l of Object.keys(locales)){
  const prefix=l==='en'?'/':'/'+l+'/';
  const gs=l==='en'?comparisonGuides:comparisonLocalGuides[l];
- assert.equal(gs.length,8);
- assert.equal(new Set(gs.map(g=>g.slug)).size,8);
+ assert.equal(gs.length,11);
+ assert.equal(new Set(gs.map(g=>g.slug)).size,11);
  const directory=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8');
  const home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
  assert(directory.includes('id="confused-words"'));
@@ -227,7 +227,7 @@ for(const l of Object.keys(locales)){
  assert(quantity.includes('href="'+prefix+'guides/much-vs-many/"'));
  assert(comparison.includes('href="'+prefix+'guides/too-many-or-to-many/"'));
 }
-console.log('PASS: 136 localized comparison pages, two-question disclosures, native navigation, references and reciprocal quantity links.');
+console.log('PASS: 187 localized comparison pages, two-question disclosures, native navigation, references and reciprocal quantity links.');
 
 // Conversational English: six original English lines, fully localized meanings,
 // model answers, useful cross-links and matched locale alternatives for each lesson.
