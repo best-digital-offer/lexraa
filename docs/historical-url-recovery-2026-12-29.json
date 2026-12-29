@@ -1,0 +1,1650 @@
+{
+  "date": "2026-12-29",
+  "source": "Saved SE Ranking report in docs/seo-research-2026-12-28.json; fresh connector attempts returned UNAVAILABLE. Organic and backlinks are NOT AI-citation evidence.",
+  "scope": {
+    "rankingRows": 159,
+    "backlinkRows": 12,
+    "uniquePaths": 123
+  },
+  "before": {
+    "page": 98,
+    "redirect": 12,
+    "deferred": 13
+  },
+  "after": {
+    "page": 102,
+    "deferred": 9,
+    "redirect": 12
+  },
+  "restored": [
+    "/dfd-meaning-in-slang-explained/",
+    "/pml-meaning/",
+    "/dmy-meaning-slang/",
+    "/mukbang-meaning/"
+  ],
+  "localizedAdditions": {
+    "Mukbang": 16,
+    "IMAO": 16,
+    "EMA": 1
+  },
+  "audit": [
+    {
+      "path": "/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-12-09",
+        "last_visited": "2026-12-09"
+      }
+    },
+    {
+      "path": "/atob-meaning-slang/",
+      "status": "deferred",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "reason": "No adequate independent evidence for historical slang expansion; do not guess."
+    },
+    {
+      "path": "/bay-area-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/bed-wench-meaning-slang/",
+      "status": "deferred",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "reason": "Derogatory historical slang requiring additional context and review."
+    },
+    {
+      "path": "/bet-slang-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 4,
+          "estimatedTraffic": 0
+        }
+      ],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-12-06",
+        "last_visited": "2026-12-22"
+      }
+    },
+    {
+      "path": "/bev-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 7
+        }
+      ]
+    },
+    {
+      "path": "/bil-meaning-slang-explained/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 3
+        }
+      ],
+      "destination": "/bil-meaning/"
+    },
+    {
+      "path": "/bil-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/brb-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/bw-meaning-explained/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 40,
+          "estimatedTraffic": 8
+        },
+        {
+          "source": "ca",
+          "keywords": 4,
+          "estimatedTraffic": 20
+        },
+        {
+          "source": "in",
+          "keywords": 4,
+          "estimatedTraffic": 3
+        }
+      ]
+    },
+    {
+      "path": "/coi-meaning-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/contact/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/dfd-meaning-in-slang-explained/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 4
+        },
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "action": "new-original-page"
+    },
+    {
+      "path": "/dlt-slang-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 5,
+          "estimatedTraffic": 2
+        },
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 4
+        }
+      ]
+    },
+    {
+      "path": "/dmy-meaning-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ],
+      "action": "new-original-page"
+    },
+    {
+      "path": "/dp-meaning-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 28,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/dsl-meaning-in-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 5,
+          "estimatedTraffic": 1
+        },
+        {
+          "source": "ca",
+          "keywords": 7,
+          "estimatedTraffic": 2
+        }
+      ],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-12-18",
+        "last_visited": "2026-12-18"
+      }
+    },
+    {
+      "path": "/dsl-meaning-slang/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 4,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "in",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/dsl-meaning-in-slang/"
+    },
+    {
+      "path": "/dt-mean-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 8,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/dttm-mean-in-text-slang/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/dttm-mean-in-text/"
+    },
+    {
+      "path": "/dttm-mean-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/dw-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 6,
+          "estimatedTraffic": 2
+        }
+      ]
+    },
+    {
+      "path": "/eiffel-tower-slang/",
+      "status": "deferred",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 12,
+          "estimatedTraffic": 5
+        }
+      ],
+      "reason": "Explicit query outside general language education launch scope."
+    },
+    {
+      "path": "/ema-meaning-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/emoji-meanings/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/tools/emoji-dictionary/"
+    },
+    {
+      "path": "/fml-meaning/",
+      "status": "page",
+      "rankings": [],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-11-11",
+        "last_visited": "2026-11-11"
+      }
+    },
+    {
+      "path": "/fmp-meaning-in-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/foid-mean-in-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/fs-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/ftf-mean-in-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 23,
+          "estimatedTraffic": 5
+        },
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/fupa-meaning-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/fym-mean/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 1
+        },
+        {
+          "source": "in",
+          "keywords": 1,
+          "estimatedTraffic": 9
+        }
+      ]
+    },
+    {
+      "path": "/galosh-meaning-slang-in-english/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/green-tea-meaning-in-chinese-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/hmb-meaning-in-text-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/hy-meaning-in-text/",
+      "status": "page",
+      "rankings": [],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-12-06",
+        "last_visited": "2026-12-19"
+      }
+    },
+    {
+      "path": "/hyd-meaning/",
+      "status": "page",
+      "rankings": [],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-11-09",
+        "last_visited": "2026-12-23"
+      }
+    },
+    {
+      "path": "/idc-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 6,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/idk-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/if-time-permits-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/ily-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 3,
+          "estimatedTraffic": 2
+        }
+      ]
+    },
+    {
+      "path": "/ims-text-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/istg-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/jfc-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 8,
+          "estimatedTraffic": 6
+        }
+      ]
+    },
+    {
+      "path": "/jit-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 10,
+          "estimatedTraffic": 4
+        }
+      ]
+    },
+    {
+      "path": "/js-text-meaning-explained/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 7
+        },
+        {
+          "source": "ca",
+          "keywords": 4,
+          "estimatedTraffic": 2
+        }
+      ],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-12-19",
+        "last_visited": "2026-12-19"
+      }
+    },
+    {
+      "path": "/jsp-mean-on-instagram/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/lmss-meaning-text-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/lol-meaning-in-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 31,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/low-key-meaning-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 38,
+          "estimatedTraffic": 1
+        },
+        {
+          "source": "in",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/meaning-of-asf-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/meaning-of-tbh-in-instagram/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 1
+        },
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/milf-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/mk-mean-in-text-from-a-girl/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "in",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/mk-meaning-in-text/"
+    },
+    {
+      "path": "/mk-mean-on-snapchat/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "in",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/mk-meaning-in-text/"
+    },
+    {
+      "path": "/mk-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 9,
+          "estimatedTraffic": 3
+        }
+      ]
+    },
+    {
+      "path": "/mms-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 9,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/moots-mean-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 5,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/mukbang-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "action": "new-original-page"
+    },
+    {
+      "path": "/my-roman-empire-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/new-slang-lyrics/",
+      "status": "deferred",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ],
+      "reason": "Lyrics-search intent; no copyrighted lyrics reconstructed."
+    },
+    {
+      "path": "/new-york-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 5,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/nm-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 5,
+          "estimatedTraffic": 2
+        }
+      ]
+    },
+    {
+      "path": "/noob-meaning-in-gaming/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 5,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "in",
+          "keywords": 1,
+          "estimatedTraffic": 93
+        }
+      ]
+    },
+    {
+      "path": "/ntm-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/ntn-meaning-slang/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 8,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/what-does-ntn-mean-in-text-slang/"
+    },
+    {
+      "path": "/oms-text-mean/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/op-meaning-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 18,
+          "estimatedTraffic": 9
+        },
+        {
+          "source": "in",
+          "keywords": 2,
+          "estimatedTraffic": 57
+        }
+      ]
+    },
+    {
+      "path": "/opp-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 25,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/otp-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 3,
+          "estimatedTraffic": 399
+        }
+      ]
+    },
+    {
+      "path": "/owo-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 6,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/pda-meaning-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 8,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/ph-mean-in-slang/",
+      "status": "page",
+      "rankings": [],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-12-20",
+        "last_visited": "2026-12-20"
+      }
+    },
+    {
+      "path": "/philly-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/pink-roses-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 74,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 9,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/pml-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ],
+      "action": "new-original-page"
+    },
+    {
+      "path": "/pnp-meaning-slang/",
+      "status": "deferred",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "reason": "Ambiguous drug/sexual context; separate editorial review."
+    },
+    {
+      "path": "/pyo-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/scuba-meaning-in-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/smexy-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/sorry-for-the-inconvenience-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 10,
+          "estimatedTraffic": 4
+        },
+        {
+          "source": "in",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/ssa-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/ssbbw-meaning/",
+      "status": "deferred",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "reason": "Adult-oriented and sensitive body-related terminology outside launch scope."
+    },
+    {
+      "path": "/stop-the-cap-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/syd-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/tbr-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 6,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/tbt-mean-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 5,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/thank-you-for-the-update-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/thank-you-for-your-concern-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/tht-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/tldr-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 23,
+          "estimatedTraffic": 39
+        },
+        {
+          "source": "in",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/toc-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/token-of-appreciation-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/ttyl-mean-in-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "in",
+          "keywords": 2,
+          "estimatedTraffic": 86
+        }
+      ]
+    },
+    {
+      "path": "/tyt-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 4,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/wdym-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/what-does-ama-mean/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/ama-meaning/"
+    },
+    {
+      "path": "/what-does-carts-mean-in-slang/",
+      "status": "deferred",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 3,
+          "estimatedTraffic": 18
+        },
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 4
+        }
+      ],
+      "reason": "Citation query involves drug procurement; outside scope."
+    },
+    {
+      "path": "/what-does-cm-mean-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-11-11",
+        "last_visited": "2026-12-18"
+      }
+    },
+    {
+      "path": "/what-does-cmp-mean-in-text-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/what-does-fyi-mean-in-text/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/fyi-meaning-in-text/"
+    },
+    {
+      "path": "/what-does-getting-baptized-mean/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 10,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/what-does-gm-mean-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 6,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/what-does-ight-mean/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 12,
+          "estimatedTraffic": 7
+        }
+      ]
+    },
+    {
+      "path": "/what-does-ntn-mean-in-text-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/what-does-opt-mean-in-text-slang/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 7,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 4,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/what-does-ppl-stand-for/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 7,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/what-does-qty-mean/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 16,
+          "estimatedTraffic": 12
+        }
+      ]
+    },
+    {
+      "path": "/what-does-tbt-mean-in-text/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "in",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ],
+      "destination": "/tbt-mean-in-text/"
+    },
+    {
+      "path": "/what-does-thot-mean/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 3,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/what-does-wbu-mean-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 7,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/what-does-ytp-mean/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/what-dose-nfs-mean/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 21,
+          "estimatedTraffic": 46
+        }
+      ]
+    },
+    {
+      "path": "/white-rose-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 136,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/wish-you-the-best-meaning/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 2,
+          "estimatedTraffic": 1
+        }
+      ],
+      "destination": "/i-wish-you-the-best-meaning/"
+    },
+    {
+      "path": "/wp-content/uploads/2026/09/slang-words-meanings-1-1024x536.webp",
+      "status": "deferred",
+      "rankings": [],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-12-23",
+        "last_visited": "2026-12-23"
+      },
+      "reason": "Original historical image not provided; no replacement or misleading redirect."
+    },
+    {
+      "path": "/wp-content/uploads/2026/10/mms-meaning-150x150.webp",
+      "status": "deferred",
+      "rankings": [],
+      "backlinkEvidence": {
+        "backlinks": 1,
+        "refdomains": 1,
+        "first_seen": "2026-12-23",
+        "last_visited": "2026-12-23"
+      },
+      "reason": "Original historical image not provided; no replacement or misleading redirect."
+    },
+    {
+      "path": "/wtv-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 3,
+          "estimatedTraffic": 41
+        }
+      ]
+    },
+    {
+      "path": "/wyd-meaning-in-text/",
+      "status": "redirect",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 3,
+          "estimatedTraffic": 1
+        }
+      ],
+      "destination": "/what-does-wyd-mean-in-text/"
+    },
+    {
+      "path": "/wyt-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/xo-mean-in-chat/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        },
+        {
+          "source": "ca",
+          "keywords": 6,
+          "estimatedTraffic": 1
+        }
+      ]
+    },
+    {
+      "path": "/yellow-flag-meaning/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "ca",
+          "keywords": 2,
+          "estimatedTraffic": 0
+        }
+      ]
+    },
+    {
+      "path": "/yh-meaning-in-text/",
+      "status": "page",
+      "rankings": [
+        {
+          "source": "us",
+          "keywords": 7,
+          "estimatedTraffic": 3
+        },
+        {
+          "source": "ca",
+          "keywords": 1,
+          "estimatedTraffic": 0
+        }
+      ]
+    }
+  ]
+}

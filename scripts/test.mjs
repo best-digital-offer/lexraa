@@ -452,3 +452,38 @@ for(const l of Object.keys(locales)){
 }
 assert.equal(gamePageCount,68);
 console.log('PASS: 68 game and idiom pages; locale-specific UI, feedback, search aliases, sitemap, cross-links and hreflang.');
+
+
+// Historical organic/backlink recovery is tested separately from AI citations.
+const recovery4Audit=JSON.parse(readFileSync('docs/historical-url-recovery-2026-12-29.json','utf8'));
+assert.equal(recovery4Audit.audit.length,123);
+assert.equal(recovery4Audit.audit.filter(a=>a.status==='page').length,102);
+assert.equal(recovery4Audit.audit.filter(a=>a.status==='redirect').length,12);
+for(const a of recovery4Audit.audit){
+ const file=path.join(root,a.path,'index.html');
+ if(a.status==='page')assert(existsSync(file),a.path);
+ else if(a.status==='redirect'){const r=redirectConfig.find(r=>r.source===a.path);assert(r?.permanent&&r.destination===a.destination,a.path);assert(existsSync(path.join(root,r.destination,'index.html')));}
+ else assert(!existsSync(file)&&!redirectConfig.some(r=>r.source===a.path),a.path);
+}
+for(const [slug,ref] of [['mukbang-meaning','folkency.nfm.go.kr'],['dfd-meaning-in-slang-explained','ibm.com/think/topics/data-flow-diagram'],['pml-meaning','netlingo.com/word/pml.php'],['dmy-meaning-slang','slang.net/meaning/dmy']]){
+ const html=readFileSync(path.join(root,slug,'index.html'),'utf8');
+ assert(html.includes(ref),slug+' has independent source');
+ assert(masterSitemap.includes('<loc>https://lexraa.com/'+slug+'/</loc>'));
+}
+for(const l of Object.keys(locales)){
+ for(const slug of ['mukbang-meaning','imao-on-tiktok']){
+  const prefix=l==='en'?'':l+'/';
+  const h=readFileSync(path.join(root,prefix,slug,'index.html'),'utf8');
+  assert(h.includes('hreflang="en"')&&h.includes('hreflang="ko"'));
+  assert(h.includes('rel="canonical" href="https://lexraa.com/'+prefix+slug+'/'));
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('https://lexraa.com/'+prefix+slug+'/'));
+ }
+}
+assert(existsSync(path.join(root,'fr','ema-meaning-slang','index.html')));
+for(const term of ['DFD','PML','DMY'])assert(reviewTerms.has(term));
+console.log('PASS: 123 historical organic/backlink paths; 4 new exact routes, 33 translations, citation sources, review flags, canonicals and locale sitemaps.');
+const arabicMukbang=readFileSync(path.join(root,'ar','mukbang-meaning','index.html'),'utf8');
+assert(arabicMukbang.includes('<strong lang="ar" dir="rtl">'));
+const frenchEMA=readFileSync(path.join(root,'fr','ema-meaning-slang','index.html'),'utf8');
+assert(frenchEMA.includes('<strong lang="fr" dir="ltr">'));
+assert(frenchEMA.includes('que signifie ce sigle dans un SMS'));

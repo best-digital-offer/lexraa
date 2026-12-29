@@ -1,6 +1,8 @@
+import {recovery4Entries,recovery4Refs,recovery4English,recovery4Review,recovery4Translations} from "./historical-recovery-4.mjs";
 // Independently written definitions and examples. Historic URLs are kept only
 // when their search intent is supported; no competitor prose is imported.
 export const aiEntries=[
+...recovery4Entries,
 ["ION","ion-meaning-in-text","text","I don't (informal spelling); in other news","In informal English messages, ion can represent I don't, especially in writing influenced by Black English. It is a sound-based spelling, not an ordinary initialism in that sense. ION can also introduce a change of topic as in other news.","Ion remember where I left my notebook.","The sender says they don't remember the location of the notebook.","In chemistry, an ion is a charged atom or molecule. The words after ion tell you whether a conversational or scientific meaning fits."],
 ["YW","yw-meaning-in-text","text","You're welcome","YW is a brief reply to a thank-you. It acknowledges the other person's gratitude without beginning a new conversation.","Thanks for sending the recipe. — YW, hope it turns out well!","The sender accepts the thanks and adds a friendly wish.","A short YW is fine among friends. For a formal message, write you're welcome or glad I could help."],
 ["MBN","mbn-meaning-in-text","text","Must be nice","MBN is a reaction to someone else's good fortune or enjoyable experience. It can express genuine pleasure, playful envy, or mild frustration depending on the exchange.","You have tomorrow off? MBN, enjoy your day!","The reply sounds friendly because it includes a good wish.","Don't assume that MBN means resentment. A short reply can be ambiguous; consider the relationship and any extra words."],
@@ -22,6 +24,7 @@ export const aiEntries=[
 const webopedia=["Webopedia — texting abbreviations","https://www.webopedia.com/reference/text-abbreviations/"];
 const snapchat=["Dexerto — Snapchat terminology","https://www.dexerto.com/entertainment/snapchat-slang-terms-explained-1948196/"];
 export const aiReferences={
+...recovery4Refs,
  ION:[["Dictionary.com — ion in slang","https://www.dictionary.com/culture/slang/ion"]],
  YW:[webopedia],MBN:[["Slang.net — MBN","https://slang.net/meaning/mbn"]],SB:[snapchat],
  GTS:[snapchat],PU:[snapchat],CFS:[["Remote Tools — CFS on Instagram","https://www.remote.tools/instagram/what-does-cfs-mean-on-instagram"]],
@@ -38,8 +41,9 @@ export const aiReferences={
  QTY:[["Collins Dictionary — qty","https://www.collinsdictionary.com/dictionary/english/qty"]],
  HRU:[["Cambridge — texting abbreviations reference","https://www.cambridge.org/core/services/aop-file-manager/file/5bd884d86431f1de07115e65/130-Texting-abbreviations.pdf"]]
 };
-export const aiReviewTerms=new Set(["FFS","FN","FMP"]);
+export const aiReviewTerms=new Set(["FFS","FN","FMP",...recovery4Review]);
 export const aiExtraEnglish={
+...recovery4English,
  IMAO:{title:"What does IMAO mean on TikTok? IMAO vs LMAO",sections:[["IMAO, IMHO and LMAO are different","IMAO introduces a deliberately confident or joking opinion; IMHO softens an opinion with humility. LMAO is an informal, vulgar way to express intense laughter. The first letter can be hard to distinguish on a small screen."],["Read the surrounding comment","A rating or comparison points toward an opinion. A reaction to a joke points toward laughter. If neither interpretation fits, ask the commenter rather than treating a possible typing mistake as a new platform-specific acronym."]]},
  EMA:{title:"EMA meaning in text and chat: email address?",sections:[["When the reading fits","A request to send an invoice, attachment or invitation outside a chat can make email address a reasonable interpretation. A greeting or discussion unrelated to email does not provide that evidence."],["How to respond clearly","You can reply, ‘Do you mean my email address?’ If you decide to share it, use a private conversation with a trusted recipient. In a professional message, write email address instead of EMA."]]},
  CYC:{title:"CYC meaning in text and slang: context matters",sections:[["Chat versus photography","A message such as ‘I sent the address earlier — CYC’ could ask you to check the chat. In a studio, ‘We need a white cyc for the shoot’ refers to a backdrop, not an instruction to read messages."],["How reliable is the slang expansion?","Check your chat is reported by online slang glossaries, but those sources are not evidence that all English speakers use it. Use the subject, nearby words and sender's clarification to distinguish it from other initials."]]},
@@ -138,4 +142,4 @@ fil:[
 ["YW","Ang YW ay you're welcome, maikling sagot sa thank you gaya ng «walang anuman».","Tinatanggap ng kausap ang pasasalamat at umaasang magiging maayos ang recipe.","Sa trabaho, mas malinaw na baybayin nang buo ang you're welcome."],
 ["HYB","Ang HYB ay maaaring how have you been?, tanong kung kumusta ang tao nitong nakaraang panahon.","Gustong makipagkuwentuhan muli ng sender matapos ang course.","Ang HBY naman ay madalas how about you?, panumbalik na tanong."]
 ]};
-export const aiTranslations=Object.fromEntries(Object.entries(local).map(([l,rows])=>[l,Object.fromEntries(rows.map(([t,meaning,interpretation,note])=>[t,{meaning,interpretation,note}]))]));
+export const aiTranslations=Object.fromEntries(Object.entries(local).map(([l,rows])=>[l,{...Object.fromEntries(rows.map(([t,meaning,interpretation,note])=>[t,{meaning,interpretation,note}])),...recovery4Translations[l]}]));
