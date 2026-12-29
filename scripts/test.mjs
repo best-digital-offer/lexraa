@@ -1,3 +1,5 @@
+import {publicRecoveryEntries,publicRecoveryRefs,publicRecoveryEnglish,publicRecoveryAliases,cowboyGuide} from "../content/public-search-recovery.mjs";
+import {publicRecoveryTranslations} from "../content/public-search-local.mjs";
 import {learningEntries,learningEntryTranslations} from "../content/language-learning-entries.mjs";
 import {learningLocalizedWords} from "../content/language-learning-thesaurus.mjs";
 import {languageLearningGuides,languageLearningLocalGuides} from "../content/language-learning-guides.mjs";
@@ -55,7 +57,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -502,3 +504,34 @@ assert(arabicMukbang.includes('<strong lang="ar" dir="rtl">'));
 const frenchEMA=readFileSync(path.join(root,'fr','ema-meaning-slang','index.html'),'utf8');
 assert(frenchEMA.includes('<strong lang="fr" dir="ltr">'));
 assert(frenchEMA.includes('que signifie ce sigle dans un SMS'));
+
+// Separately discovered historic BBL and cowboy routes plus three new dictionary topics.
+for(const l of Object.keys(locales)){
+ const localePrefix=l==='en'?'/':'/'+l+'/';
+ const searchHtml=readFileSync(path.join(root,localePrefix,'search/index.html'),'utf8');
+ const searchData=JSON.parse(searchHtml.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const [term,slug] of publicRecoveryEntries){
+  const route=localePrefix+slug+'/';
+  const html=readFileSync(path.join(root,route,'index.html'),'utf8');
+  assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+  assert(html.includes('hreflang="en"')&&html.includes('hreflang="ko"'));
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('https://lexraa.com'+route));
+  for(const [,url] of publicRecoveryRefs[term])assert(html.includes(url),term+' source in '+l);
+  if(l==='en')for(const [heading] of publicRecoveryEnglish[term].sections)assert(html.includes(heading));
+  else {
+   assert(publicRecoveryTranslations[l][term].meaning!==publicRecoveryEntries.find(e=>e[0]===term)[4]);
+   assert(searchData.entries.some(e=>e.path===route&&e.aliases.includes(publicRecoveryTranslations[l][term].title)));
+  }
+  assert(searchData.entries.some(e=>e.path===route&&publicRecoveryAliases[term].every(q=>e.aliases.includes(q))));
+ }
+ const bbl=readFileSync(path.join(root,localePrefix,'what-is-bbl-slang/index.html'),'utf8');
+ assert(bbl.includes('class="usage-notice"')&&manifest.paths.includes(localePrefix+'what-is-bbl-slang/'));
+ for(const t of ['BRB','TTYL']){const slug=entries.find(e=>e[0]===t)[1];assert(bbl.includes('href="'+localePrefix+slug+'/"'));}
+}
+const western=readFileSync(path.join(root,'cowboy-slang/index.html'),'utf8');
+assert(western.includes('rel="canonical" href="https://lexraa.com/cowboy-slang/"'));
+for(const [heading] of cowboyGuide.sections)assert(western.includes(heading));
+for(const [,url] of cowboyGuide.sources)assert(western.includes(url));
+assert(masterSitemap.includes('<loc>https://lexraa.com/cowboy-slang/</loc>'));
+assert(!existsSync(path.join(root,'cranker-meaning-in-slang/index.html')));
+console.log('PASS: 68 sourced text/slang entries, two exact historical paths, local titles and aliases, hreflang and BBL review flags.');

@@ -1,0 +1,18 @@
+{
+  "asOf": "2026-12-29",
+  "source": "Public web search indexed titles and snippets",
+  "scope": "Additional paths, not a complete domain crawl or AI citation inventory",
+  "priorHistoricalInventory": {"identified": 124, "resolved": 115, "deferred": 9},
+  "newHistoricalPaths": [
+    {"path": "/what-is-bbl-slang/", "evidenceUrl": "https://lexraa.com/what-is-bbl-slang/", "status": "page", "term": "BBL"},
+    {"path": "/cowboy-slang/", "evidenceUrl": "https://lexraa.com/cowboy-slang/", "status": "page", "term": "Cowboy slang"},
+    {"path": "/cranker-meaning-in-slang/", "evidenceUrl": "https://lexraa.com/cranker-meaning-in-slang/", "status": "deferred", "reason": "Conflicting community definitions; insufficient independent evidence for historic search intent"}
+  ],
+  "historicalInventory": {"identified": 127, "resolved": 117, "exactPages": 104, "redirects": 13, "deferred": 10},
+  "newTopics": [
+    {"path": "/feral-meaning-in-slang/", "basis": "Historical homepage headline; exact former article path not verified"},
+    {"path": "/jp-meaning-in-text/", "basis": "Saved competitor report and independent slang dictionary"},
+    {"path": "/bb-meaning-in-text/", "basis": "Saved competitor report and independent slang dictionary"}
+  ],
+  "aiCitations": {"newVerifiedPaths": 0, "identified": 67, "resolved": 59, "deferred": 8, "semrushFullExportAvailable": false}
+}

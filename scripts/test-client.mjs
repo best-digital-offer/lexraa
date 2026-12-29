@@ -231,3 +231,19 @@ for(const l of Object.keys(gameAliases)){
  }
 }
 console.log('PASS: '+gameQueryCount+' localized game search forms; picker removal/history/presets, quiz scoring and missed-only retry across all 17 locales (mock DOM).');
+
+import {publicRecoveryEntries,publicRecoveryAliases} from '../content/public-search-recovery.mjs';
+import {publicRecoveryTranslations} from '../content/public-search-local.mjs';
+let publicQueryCount=0;
+for(const l of Object.keys(publicRecoveryTranslations).concat('en')){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ for(const [term,slug] of publicRecoveryEntries){
+  const queries=[...publicRecoveryAliases[term],...(l==='en'?[]:[publicRecoveryTranslations[l][term].title])];
+  for(const query of queries){
+   const hits=runReference(l,query,'search');
+   assert(hits.startsWith('<li><a href="'+prefix+slug+'/">'),l+' '+query+' expected '+slug+' got '+hits.slice(0,180));
+   publicQueryCount++;
+  }
+ }
+}
+console.log('PASS: '+publicQueryCount+' new dictionary query forms lead to intended first internal search result.');
