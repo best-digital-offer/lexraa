@@ -4,19 +4,20 @@ const data=JSON.parse(q("#page-data")?.textContent||"{}"), ui=data.ui||{}, tool=
 const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/\u0307/g,"").replace(/ı/g,"i").trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tidy=s=>normalize(s).replace(/[?¿!¡？。！؟"“”‘’]+/gu," ").trim().replace(/\s+/gu," ");
+// Specific wrappers first, so a short generic phrase cannot consume a longer localized query.
+const queryWrappers=[...(ui.queryTitles||[]),ui.title||""].map(template=>String(template).split("{term}")).filter(p=>p.length===2).map(p=>p.map(tidy)).filter(([a,b])=>a||b).sort((a,b)=>(b[0].length+b[1].length)-(a[0].length+a[1].length));
+let lastQuery,lastCore;
 function queryCore(query){
+ if(query===lastQuery&&lastCore!==undefined)return lastCore;
  let value=tidy(query);
- for(const template of [...(ui.queryTitles||[]),ui.title||""]){
-  const pattern=String(template).split("{term}");
-  if(pattern.length!==2)continue;
-  const prefix=tidy(pattern[0]),suffix=tidy(pattern[1]);
+ for(const [prefix,suffix] of queryWrappers){
   if((!prefix||value.startsWith(prefix))&&(!suffix||value.endsWith(suffix))){
    const candidate=value.slice(prefix.length,suffix?value.length-suffix.length:undefined).trim();
    if(candidate){value=candidate;break;}
   }
  }
  value=value.replace(/^(?:synonyms? (?:for|of)\s+|antonyms? (?:for|of)\s+|what does\s+|what is\s+|meaning of\s+)/i,"").replace(/\s+(?:meaning(?: in text(?:ing)?| in chat| in slang)?|mean(?: in text(?:ing)?| in chat| in slang)?|full form|stands for|synonyms?|antonyms?)$/i,"").trim();
- return value;
+ lastQuery=query;lastCore=value;return value;
 }
 function rank(x,query){
  const raw=tidy(query),core=queryCore(query),term=tidy(x.term),full=tidy(x.full),body=tidy((x.meaning||"")+" "+(x.search||""));

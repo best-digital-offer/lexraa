@@ -1,3 +1,4 @@
+import {internationalTranslations} from "./international-local.mjs";
 import {followupTranslations} from "./citation-followup-local.mjs";
 import {workplaceTranslations} from "./workplace-local.mjs";
 import {phraseTranslations} from "./phrase-expansion-local.mjs";
@@ -213,3 +214,6 @@ AFK|Ang AFK ay away from keyboard, o pansamantalang wala sa device.|Aalis muna a
 const launchTranslations=Object.fromEntries(Object.entries(raw).map(([locale,lines])=>[locale,Object.fromEntries(lines.split("\n").map(line=>{const [term,meaning,interpretation,note]=line.split("|");return [term,{meaning,interpretation,note}]}))]));
 
 export const translations=Object.fromEntries(Object.entries(launchTranslations).map(([locale,initial])=>[locale,{...initial,...batch2[locale],...batch3[locale],...batch4[locale],...batch5[locale],...batch6[locale],...researchTranslations[locale],...aiTranslations[locale],...priorityTranslations[locale],...regionalTranslations[locale],...learningEntryTranslations[locale],...publicRecoveryTranslations[locale],...citationPriorityTranslations[locale],...citationRemainingTranslations[locale],...phraseTranslations[locale],...workplaceTranslations[locale],...followupTranslations[locale]}]));
+
+// Fill only missing translations; never overwrite established localized entries.
+for(const [locale,items] of Object.entries(internationalTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("International translation collision: "+locale+" "+term);translations[locale][term]=copy;}
