@@ -1,0 +1,39 @@
+{
+  "scope": "Local generated Lexraa dictionary pages. Baseline rebuilt from a5cc369008977d78bdaae3ae209d284ffb16f668, instrumenting only the existing reading-guide section class to count it; prior preview content otherwise unchanged.",
+  "before": {
+    "dictionaryEntries": 1871,
+    "englishEntries": 252,
+    "localizedEntries": 1619,
+    "entriesWithGuideLinks": 765,
+    "englishWithGuideLinks": 85,
+    "englishWithoutExternalRefs": 102,
+    "englishSingleExample": 177,
+    "historicCanonicalDestinations": 60,
+    "historicWithGuideLinks": 11,
+    "contextualEntryPages": 0,
+    "contextualLinks": 0,
+    "englishEnriched": 0,
+    "additionalExamples": 0,
+    "guideRoutesWithCuratedTerms": 0,
+    "reciprocalGuideLinks": 0
+  },
+  "after": {
+    "dictionaryEntries": 1871,
+    "englishEntries": 252,
+    "localizedEntries": 1619,
+    "entriesWithGuideLinks": 1195,
+    "englishWithGuideLinks": 150,
+    "englishWithoutExternalRefs": 91,
+    "englishSingleExample": 157,
+    "historicCanonicalDestinations": 60,
+    "historicWithContextLinks": 60,
+    "historicWithGuideLinks": 60,
+    "contextualEntryPages": 520,
+    "contextualLinks": 914,
+    "englishEnriched": 20,
+    "additionalExamples": 40,
+    "guideRoutesWithCuratedTerms": 57,
+    "reciprocalGuideLinks": 164,
+    "errors": []
+  }
+}
