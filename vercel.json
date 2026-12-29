@@ -201,6 +201,11 @@
       "source": "/hm-meaning-in-text/",
       "destination": "/hmm-meaning-in-chat/",
       "permanent": true
+    },
+    {
+      "source": "/torta-slang-meaning/",
+      "destination": "/torta-meaning-slang/",
+      "permanent": true
     }
   ]
 }

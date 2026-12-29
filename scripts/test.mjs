@@ -1,3 +1,5 @@
+import {citationRemaining,citationRemainingAliases} from "../content/citation-remaining.mjs";
+import {citationRemainingTranslations} from "../content/citation-remaining-local.mjs";
 import {citationPriorityTranslations} from "../content/citation-priority-local.mjs";
 import {publicRecoveryEntries,publicRecoveryRefs,publicRecoveryEnglish,publicRecoveryAliases,cowboyGuide} from "../content/public-search-recovery.mjs";
 import {publicRecoveryTranslations} from "../content/public-search-local.mjs";
@@ -58,7 +60,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -154,7 +156,9 @@ for(const l of Object.keys(locales)){
 console.log('PASS', pages,'HTML pages; checked',links,'internal href/src/action links; all locale and tool data valid.');
 
 // Verify exact historical citations, redirects, and live-only discovery directory.
-const audit=JSON.parse(readFileSync('docs/ai-citation-recovery-2026-12-29.json','utf8')).lexraa.audit;
+const remainingAudit=JSON.parse(readFileSync('docs/ai-citation-remaining-2026-12-29.json','utf8'));
+const initialAudit=JSON.parse(readFileSync('docs/ai-citation-recovery-2026-12-29.json','utf8')).lexraa.audit;
+const audit=initialAudit.map(a=>({...a,...(remainingAudit.recovered.find(r=>r.path===a.path)||{})}));
 const redirectConfig=JSON.parse(readFileSync('vercel.json','utf8')).redirects;
 const masterSitemap=readFileSync(path.join(root,'sitemap-en.xml'),'utf8');
 for(const a of audit){
@@ -169,7 +173,8 @@ if(existsSync(llms)) for(const m of readFileSync(llms,'utf8').matchAll(/https:\/
  const f=path.join(root,m[1]);assert(existsSync(f),m[1]+' llms.txt path');
 }
 assert.equal(audit.length,67);
-assert.equal(audit.filter(a=>a.status==='page').length,52);
+assert.equal(audit.filter(a=>a.status==='page').length,54);
+assert.equal(audit.filter(a=>a.status==='deferred').length,6);
 assert.equal(audit.filter(a=>a.status==='redirect').length,7);
 for(const [slug,reference] of [['imao-on-tiktok','dictionary.com/culture/acronyms/imao'],['ema-meaning-slang','slang.net/meaning/ema'],['cyc-mean-in-slang','dictionary.com/browse/cyc'],['fmp-meaning-in-slang','ifma.org/credentials'],['what-does-fn-mean','support.apple.com'],['ssa-meaning','collinsdictionary.com/dictionary/english/ssa'],['bev-meaning','afdc.energy.gov/vehicles/electric'],['tldr-meaning-in-text','dictionary.cambridge.org/dictionary/english/tldr'],['what-does-qty-mean','collinsdictionary.com/dictionary/english/qty']]){
  const html=readFileSync(path.join(root,slug,'index.html'),'utf8');
@@ -594,3 +599,40 @@ for(const l of Object.keys(locales)){
  }
 }
 console.log('PASS: 16 citation-priority entries covering 106 historical appearances, original context answers, references, review flags and 64 localized additions with search aliases, hreflang and sitemaps.');
+
+// Remaining 43 historical URLs point to 40 distinct previously restored pages.
+// New independent evidence permits STTM and Torta, without modifying the original snapshot.
+const subsequent=initialAudit.slice(16).filter(a=>a.status!=='deferred');
+assert.equal(subsequent.length,43);
+assert.equal(subsequent.reduce((n,a)=>n+a.appearances,0),73);
+const finalTargets=new Set([...subsequent.map(a=>a.destination||a.path),...remainingAudit.recovered.map(a=>a.path)]);
+assert.equal(finalTargets.size,42);
+for(const route of finalTargets){
+ const term=entries.find(e=>'/'+e[1]+'/'===route)[0],priority=citationRemaining[term];
+ assert(priority,term+' remaining cohort');
+ const html=readFileSync(path.join(root,route,'index.html'),'utf8');
+ assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+ assert(html.includes('citation-context'));
+ for(const [example,meaning] of priority.contexts){assert(html.includes(escapeHtml(example)),term+' example');assert(html.includes(escapeHtml(meaning)),term+' explanation');}
+ for(const copy of priority.answer)assert(html.includes(escapeHtml(copy)),term+' answer');
+ for(const [,url] of priority.refs)assert(html.includes(escapeHtml(url)),term+' source '+url);
+ assert(html.includes('class="sources"'));
+ if(reviewTerms.has(term))assert(html.includes('class="usage-notice"'));
+}
+assert(redirectConfig.some(r=>r.source==='/torta-slang-meaning/'&&r.destination==='/torta-meaning-slang/'&&r.permanent));
+assert(reviewTerms.has('Torta')&&reviewTerms.has('DWS'));
+for(const [l,terms] of Object.entries(citationRemainingTranslations)){
+ const prefix='/'+l+'/';
+ const data=JSON.parse(readFileSync(path.join(root,prefix,'search/index.html'),'utf8').match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const [term,tr] of Object.entries(terms)){
+  const slug=entries.find(e=>e[0]===term)[1],route=prefix+slug+'/';
+  const html=readFileSync(path.join(root,route,'index.html'),'utf8');
+  assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+  for(const val of Object.values(tr))assert(html.includes(escapeHtml(val)),l+' translation '+term);
+  for(const alt of term==='Torta'?['en','es']:Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://lexraa.com'+route+'</loc>'));
+  assert(data.entries.some(e=>e.path===route&&citationRemainingAliases[term].every(x=>e.aliases.includes(x))));
+  for(const [,url] of citationRemaining[term].refs)assert(html.includes(escapeHtml(url)));
+ }
+}
+console.log('PASS: 43 remaining historical citation paths, 40 improved canonical destinations, two new exact recoveries, Torta alias and 97 genuine localized additions.');

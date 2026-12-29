@@ -1,4 +1,7 @@
-import {citationPriority,citationPriorityAliases} from "../content/citation-priority.mjs";
+import {citationPriority as firstCitationPriority,citationPriorityAliases as firstCitationAliases} from "../content/citation-priority.mjs";
+import {citationRemaining,citationRemainingAliases} from "../content/citation-remaining.mjs";
+const citationPriority={...firstCitationPriority,...citationRemaining};
+const citationPriorityAliases={...firstCitationAliases,...citationRemainingAliases};
 import {publicRecoveryRefs,publicRecoveryEnglish,publicRecoveryAliases} from "../content/public-search-recovery.mjs";
 import {academyPaths,academyMetadata,academySearch,academyCards,academyPage} from '../content/academy-pages.mjs';
 import {studySlugs,studyMetadata,studySearch,studyCards,studyPage} from '../content/study-tools.mjs';

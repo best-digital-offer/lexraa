@@ -1,0 +1,17 @@
+{
+  "asOf": "2026-12-29",
+  "basis": "Existing SE Ranking snapshot and independent public dictionary/source verification",
+  "remainingResolvedHistoricalURLsImproved": 43,
+  "distinctExistingCanonicalEntriesImproved": 40,
+  "historicalAppearancesImproved": 73,
+  "recovered": [
+    {"path": "/sttm-meaning-slang/", "status": "page", "reason": "Two independent sources support STTM as stop talking to me. This does not establish STM as an identical spelling."},
+    {"path": "/torta-meaning-slang/", "status": "page", "reason": "Independent Spanish and English dictionaries support food senses and a disparaging online use. Respectful explanatory definition with manual advertising review."}
+  ],
+  "newHistoricalPublicSearchPaths": [{"path": "/torta-slang-meaning/", "status": "redirect", "destination": "/torta-meaning-slang/"}],
+  "newLocalizedRoutes": 97,
+  "newEnglishRoutes": 2,
+  "citationInventory": {"identified": 67, "resolved": 61, "exactPages": 54, "redirects": 7, "deferred": 6},
+  "historicalInventory": {"identified": 130, "resolved": 120, "exactPages": 106, "redirects": 14, "deferred": 10},
+  "semrushFullExportAvailable": false
+}
