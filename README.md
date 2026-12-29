@@ -61,3 +61,5 @@ The three game URLs in each locale are `/tools/picker-wheel/`, `/tools/grammar-f
 ### Historical AI visibility and free evidence tracking
 
 The [December 29 follow-up](docs/ai-citation-followup-2026-12-29.md) verifies 67 historical citation paths, restores two independently attested definitions, adds 19 canonical routes and two separately verified public-search redirects. Run `npm run build && npm run audit:citations` for the local inventory reconciliation. See the report for the free Google/Bing owner-data and limited third-party reporting workflow, evidence JSON format, and launch protections. Do not count search-result URLs or provider mentions as citations.
+
+The [technical SEO audit](docs/technical-seo-2026-12-29.md) checks all 4,022 generated routes for distinct metadata, crawl depth, sitemap inventory, structured breadcrumbs and embedded payload size. Run `npm run build && npm run audit:seo` to see the latest local measurements; the SEO assertions also run with `npm test`.

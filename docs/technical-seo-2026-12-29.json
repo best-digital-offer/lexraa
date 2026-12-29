@@ -1,0 +1,136 @@
+{
+  "scope": "Local generated preview HTML (canonical routes only), 2026-12-29; no external ranking or real-user performance measurements.",
+  "before": {
+    "routes": 4022,
+    "languages": 17,
+    "titleDuplicates": {
+      "groups": 15,
+      "pages": 33,
+      "examples": [
+        [
+          "/de/dictionary/gaming/",
+          "/dictionary/gaming/",
+          "/fil/dictionary/gaming/",
+          "/nl/dictionary/gaming/"
+        ],
+        [
+          "/dictionary/slang/",
+          "/fil/dictionary/slang/"
+        ],
+        [
+          "/dictionary/social/",
+          "/fil/dictionary/social/",
+          "/it/dictionary/social/"
+        ]
+      ]
+    },
+    "descriptionDuplicates": {
+      "groups": 34,
+      "pages": 204,
+      "examples": [
+        [
+          "/ar/dictionary/gaming/",
+          "/ar/dictionary/",
+          "/ar/dictionary/phrases/",
+          "/ar/dictionary/slang/",
+          "/ar/dictionary/social/",
+          "/ar/dictionary/text/",
+          "/ar/dictionary/work/",
+          "/ar/guides/",
+          "/ar/",
+          "/ar/search/"
+        ],
+        [
+          "/ar/guides/english-idioms-with-meanings/",
+          "/ar/tools/english-idioms-quiz/"
+        ],
+        [
+          "/de/dictionary/gaming/",
+          "/de/dictionary/",
+          "/de/dictionary/phrases/",
+          "/de/dictionary/slang/",
+          "/de/dictionary/social/",
+          "/de/dictionary/text/",
+          "/de/dictionary/work/",
+          "/de/guides/",
+          "/de/",
+          "/de/search/"
+        ]
+      ]
+    },
+    "invalidMetadata": 0,
+    "orphanPages": 0,
+    "crawlDepth": {
+      "0": 1,
+      "1": 109,
+      "2": 1981,
+      "3": 1931
+    },
+    "sitemapUrls": 4005,
+    "sitemapErrors": 0,
+    "breadcrumbPages": 0,
+    "breadcrumbErrors": 4005,
+    "htmlBytes": 60038523,
+    "gzipBytes": 16926444,
+    "dataBytes": 13604929,
+    "staticDataBytes": 5223160,
+    "largestGzip": [
+      {
+        "url": "/search/",
+        "bytes": 42705
+      },
+      {
+        "url": "/dictionary/",
+        "bytes": 32421
+      },
+      {
+        "url": "/tools/reverse-dictionary/",
+        "bytes": 27123
+      }
+    ]
+  },
+  "after": {
+    "routes": 4022,
+    "languages": 17,
+    "titleDuplicates": {
+      "groups": 0,
+      "pages": 0,
+      "examples": []
+    },
+    "descriptionDuplicates": {
+      "groups": 0,
+      "pages": 0,
+      "examples": []
+    },
+    "invalidMetadata": 0,
+    "orphanPages": 0,
+    "crawlDepth": {
+      "0": 1,
+      "1": 109,
+      "2": 1981,
+      "3": 1931
+    },
+    "sitemapUrls": 4005,
+    "sitemapErrors": 0,
+    "breadcrumbPages": 4005,
+    "breadcrumbErrors": 0,
+    "htmlBytes": 56631401,
+    "gzipBytes": 15036387,
+    "dataBytes": 8388147,
+    "staticDataBytes": 6378,
+    "largestGzip": [
+      {
+        "url": "/search/",
+        "bytes": 42811
+      },
+      {
+        "url": "/dictionary/",
+        "bytes": 32523
+      },
+      {
+        "url": "/tools/reverse-dictionary/",
+        "bytes": 27194
+      }
+    ]
+  }
+}
