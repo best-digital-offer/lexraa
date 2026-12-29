@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-29",
+  "provider": "SE Ranking exact keyword metrics",
+  "markets": [
+    "us",
+    "uk",
+    "fr",
+    "es",
+    "it",
+    "br",
+    "ph",
+    "de",
+    "in"
+  ],
+  "rows": [
+    {
+      "market": "us",
+      "keyword": "modal verbs exercises",
+      "found": true,
+      "volume": 210,
+      "difficulty": 27
+    },
+    {
+      "market": "us",
+      "keyword": "reported speech quiz",
+      "found": true,
+      "volume": 10,
+      "difficulty": 24
+    },
+    {
+      "market": "us",
+      "keyword": "reported speech exercises",
+      "found": true,
+      "volume": 170,
+      "difficulty": 34
+    },
+    {
+      "market": "us",
+      "keyword": "reported questions exercises",
+      "found": true,
+      "volume": 10,
+      "difficulty": 22
+    },
+    {
+      "market": "us",
+      "keyword": "modal verbs quiz",
+      "found": true,
+      "volume": 30,
+      "difficulty": 17
+    },
+    {
+      "market": "us",
+      "keyword": "direct and indirect speech exercises",
+      "found": true,
+      "volume": 40,
+      "difficulty": 20
+    },
+    {
+      "market": "us",
+      "keyword": "active passive voice quiz",
+      "found": true,
+      "volume": 110,
+      "difficulty": 12
+    },
+    {
+      "market": "us",
+      "keyword": "active and passive voice exercises",
+      "found": true,
+      "volume": 170,
+      "difficulty": 32
+    },
+    {
+      "market": "uk",
+      "keyword": "modal verbs exercises",
+      "found": true,
+      "volume": 140,
+      "difficulty": 27
+    },
+    {
+      "market": "uk",
+      "keyword": "reported speech exercises",
+      "found": true,
+      "volume": 110,
+      "difficulty": 38
+    },
+    {
+      "market": "uk",
+      "keyword": "reported questions exercises",
+      "found": true,
+      "volume": 10,
+      "difficulty": 20
+    },
+    {
+      "market": "uk",
+      "keyword": "direct and indirect speech exercises",
+      "found": true,
+      "volume": 10,
+      "difficulty": 24
+    },
+    {
+      "market": "uk",
+      "keyword": "active and passive voice exercises",
+      "found": true,
+      "volume": 50,
+      "difficulty": 29
+    },
+    {
+      "market": "fr",
+      "keyword": "exercices modaux anglais",
+      "found": true,
+      "volume": 480,
+      "difficulty": 8
+    },
+    {
+      "market": "fr",
+      "keyword": "exercices voix passive anglais",
+      "found": true,
+      "volume": 10,
+      "difficulty": 8
+    },
+    {
+      "market": "fr",
+      "keyword": "discours indirect anglais exercices",
+      "found": true,
+      "volume": 30,
+      "difficulty": 7
+    },
+    {
+      "market": "fr",
+      "keyword": "discours direct indirect anglais exercices",
+      "found": true,
+      "volume": 10,
+      "difficulty": 10
+    },
+    {
+      "market": "es",
+      "keyword": "voz pasiva inglés ejercicios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "es",
+      "keyword": "verbos modales inglés ejercicios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "es",
+      "keyword": "reported speech ejercicios",
+      "found": true,
+      "volume": 50,
+      "difficulty": 16
+    },
+    {
+      "market": "es",
+      "keyword": "estilo directo indirecto inglés ejercicios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "it",
+      "keyword": "verbi modali inglese esercizi",
+      "found": true,
+      "volume": 480,
+      "difficulty": 5
+    },
+    {
+      "market": "it",
+      "keyword": "reported speech esercizi",
+      "found": true,
+      "volume": 260,
+      "difficulty": 8
+    },
+    {
+      "market": "it",
+      "keyword": "forma passiva inglese esercizi",
+      "found": true,
+      "volume": 320,
+      "difficulty": 8
+    },
+    {
+      "market": "it",
+      "keyword": "discorso diretto indiretto inglese esercizi",
+      "found": true,
+      "volume": 140,
+      "difficulty": 7
+    },
+    {
+      "market": "br",
+      "keyword": "voz passiva inglês exercícios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "br",
+      "keyword": "exercícios verbos modais inglês",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "br",
+      "keyword": "discurso direto indireto inglês exercícios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "ph",
+      "keyword": "reported speech quiz",
+      "found": true,
+      "volume": 10,
+      "difficulty": 27
+    },
+    {
+      "market": "ph",
+      "keyword": "modal verbs exercises",
+      "found": true,
+      "volume": 70,
+      "difficulty": 45
+    },
+    {
+      "market": "ph",
+      "keyword": "direct and indirect speech exercises",
+      "found": true,
+      "volume": 20,
+      "difficulty": 32
+    },
+    {
+      "market": "ph",
+      "keyword": "active and passive voice exercises",
+      "found": true,
+      "volume": 170,
+      "difficulty": 25
+    },
+    {
+      "market": "de",
+      "keyword": "indirekte rede englisch übungen",
+      "found": true,
+      "volume": 10,
+      "difficulty": 19
+    },
+    {
+      "market": "de",
+      "keyword": "modalverben englisch übungen",
+      "found": true,
+      "volume": 10,
+      "difficulty": 7
+    },
+    {
+      "market": "de",
+      "keyword": "passiv englisch übungen",
+      "found": true,
+      "volume": 20,
+      "difficulty": 14
+    },
+    {
+      "market": "in",
+      "keyword": "reported speech quiz",
+      "found": true,
+      "volume": 480,
+      "difficulty": 18
+    },
+    {
+      "market": "in",
+      "keyword": "direct and indirect speech exercises",
+      "found": true,
+      "volume": 2400,
+      "difficulty": 82
+    },
+    {
+      "market": "in",
+      "keyword": "active and passive voice exercises",
+      "found": true,
+      "volume": 12100,
+      "difficulty": 86
+    },
+    {
+      "market": "in",
+      "keyword": "modal verbs exercises",
+      "found": true,
+      "volume": 20,
+      "difficulty": 41
+    }
+  ]
+}

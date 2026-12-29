@@ -43,22 +43,22 @@ fil:'Gamitin ang simple past para sa natapos na pangyayari sa nakaraan: “We we
 
 // The worksheet collection now includes tense and conditional exercises in addition to vocabulary and spelling.
 const worksheetCopy={
-en:['Printable English grammar and vocabulary worksheets','Print seven original English worksheets for vocabulary, spelling, irregular verbs, tenses and conditionals, with optional answer keys.'],
-fr:['Exercices de grammaire et de vocabulaire anglais à imprimer','Imprimez sept fiches originales de vocabulaire, orthographe, verbes irréguliers, temps et conditionnels, avec corrigé facultatif.'],
-de:['Englisch Grammatik- und Vokabel-Arbeitsblätter zum Ausdrucken','Drucke sieben Übungen zu Wortschatz, Rechtschreibung, unregelmäßigen Verben, Zeiten und If-Sätzen mit optionalen Lösungen.'],
-es:['Fichas de gramática y vocabulario inglés para imprimir','Imprime siete fichas originales de vocabulario, ortografía, verbos irregulares, tiempos y condicionales con soluciones opcionales.'],
-pt:['Atividades de gramática e vocabulário inglês para imprimir','Imprima sete atividades originais de vocabulário, ortografia, verbos irregulares, tempos verbais e condicionais com gabarito opcional.'],
-it:['Schede di grammatica e vocaboli inglese da stampare','Stampa sette schede originali su vocaboli, ortografia, verbi irregolari, tempi verbali e periodo ipotetico con soluzioni facoltative.'],
-nl:['Engelse grammatica- en woordenschatwerkbladen printen','Print zeven eigen werkbladen voor woordenschat, spelling, onregelmatige werkwoorden, tijden en conditionals met optionele antwoorden.'],
-hi:['अंग्रेज़ी व्याकरण और शब्दावली की प्रिंट करने योग्य वर्कशीट','शब्दावली, वर्तनी, अनियमित क्रियाएँ, काल और conditional के सात मौलिक अभ्यास छापें; उत्तर कुंजी वैकल्पिक है।'],
-id:['Lembar kerja grammar dan kosakata bahasa Inggris untuk dicetak','Cetak tujuh lembar latihan kosakata, ejaan, irregular verbs, tenses dan conditional dengan kunci jawaban opsional.'],
-tr:['Yazdırılabilir İngilizce gramer ve kelime çalışma kağıtları','Kelime, yazım, düzensiz fiiller, zamanlar ve koşul cümleleri için yedi özgün çalışma kağıdını isteğe bağlı cevap anahtarıyla yazdırın.'],
-ar:['أوراق عمل قواعد ومفردات إنجليزية للطباعة','اطبع سبع أوراق عمل أصلية للمفردات والتهجئة والأفعال الشاذة والأزمنة والجمل الشرطية مع إجابات اختيارية.'],
-ja:['印刷できる英文法・英単語ワークシート','語彙、スペル、不規則動詞、時制、条件文のオリジナル練習用紙7種類を印刷できます。解答も選べます。'],
-zh:['可打印英语语法与词汇练习单','打印七种原创英语练习单：词汇、拼写、不规则动词、时态与条件句，可选附答案。'],
-ru:['Распечатываемые задания по английской грамматике и лексике','Распечатайте семь оригинальных заданий по лексике, правописанию, неправильным глаголам, временам и условным предложениям с ключом по желанию.'],
-ko:['인쇄 가능한 영어 문법·어휘 학습지','어휘, 철자, 불규칙 동사, 시제, 조건문에 관한 일곱 가지 문제지를 인쇄하세요. 정답지도 선택할 수 있습니다.'],
-fi:['Tulostettavat englannin kielioppi- ja sanastotehtävät','Tulosta seitsemän omaa tehtäväpohjaa sanastoon, oikeinkirjoitukseen, epäsäännöllisiin verbeihin, aikamuotoihin ja ehtolauseisiin. Vastaukset voi sisällyttää.'],
-fil:['Printable English grammar at vocabulary worksheets','I-print ang pitong orihinal na worksheet sa vocabulary, spelling, irregular verbs, tenses at conditional sentences, na may opsyonal na answer key.']
+en:['Printable English grammar and vocabulary worksheets','Print 11 original English worksheets for vocabulary, spelling, irregular verbs, tenses, conditionals, modals, passive voice and reported speech, with optional answer keys.'],
+fr:['Exercices de grammaire et de vocabulaire anglais à imprimer','Imprimez 11 fiches originales de vocabulaire, orthographe, verbes irréguliers, temps, conditionnels, modaux, voix passive et discours indirect, avec corrigé facultatif.'],
+de:['Englisch Grammatik- und Vokabel-Arbeitsblätter zum Ausdrucken','Drucke 11 Übungen zu Wortschatz, Rechtschreibung, unregelmäßigen Verben, Zeiten, If-Sätzen, Modalverben, Passiv und indirekter Rede mit optionalen Lösungen.'],
+es:['Fichas de gramática y vocabulario inglés para imprimir','Imprime 11 fichas originales de vocabulario, ortografía, verbos irregulares, tiempos, condicionales, modales, voz pasiva y estilo indirecto con soluciones opcionales.'],
+pt:['Atividades de gramática e vocabulário inglês para imprimir','Imprima 11 atividades originais de vocabulário, ortografia, verbos irregulares, tempos, condicionais, modais, voz passiva e discurso indireto com gabarito opcional.'],
+it:['Schede di grammatica e vocaboli inglese da stampare','Stampa 11 schede su vocaboli, ortografia, verbi irregolari, tempi, periodo ipotetico, modali, passivo e discorso indiretto con soluzioni facoltative.'],
+nl:['Engelse grammatica- en woordenschatwerkbladen printen','Print 11 werkbladen voor woordenschat, spelling, onregelmatige werkwoorden, tijden, conditionals, modale werkwoorden, passief en indirecte rede met optionele antwoorden.'],
+hi:['अंग्रेज़ी व्याकरण और शब्दावली की प्रिंट करने योग्य वर्कशीट','शब्दावली, वर्तनी, अनियमित क्रियाएँ, काल, conditional, modals, passive voice और reported speech के 11 अभ्यास छापें; उत्तर कुंजी वैकल्पिक है।'],
+id:['Lembar kerja grammar dan kosakata bahasa Inggris untuk dicetak','Cetak 11 lembar latihan kosakata, ejaan, irregular verbs, tenses, conditional, modal verbs, passive voice dan reported speech dengan kunci jawaban opsional.'],
+tr:['Yazdırılabilir İngilizce gramer ve kelime çalışma kağıtları','Kelime, yazım, düzensiz fiiller, zamanlar, koşullar, modal fiiller, edilgen yapı ve dolaylı anlatım için 11 çalışma kağıdını isteğe bağlı cevap anahtarıyla yazdırın.'],
+ar:['أوراق عمل قواعد ومفردات إنجليزية للطباعة','اطبع 11 ورقة عمل للمفردات والتهجئة والأفعال الشاذة والأزمنة والشرط والأفعال الناقصة والمبني للمجهول والكلام المنقول مع إجابات اختيارية.'],
+ja:['印刷できる英文法・英単語ワークシート','語彙、スペル、不規則動詞、時制、条件文、助動詞、受動態、間接話法の練習用紙11種類を印刷できます。解答も選べます。'],
+zh:['可打印英语语法与词汇练习单','打印11种原创英语练习单：词汇、拼写、不规则动词、时态、条件句、情态动词、被动语态及间接引语，可选附答案。'],
+ru:['Распечатываемые задания по английской грамматике и лексике','Распечатайте 11 заданий по лексике, правописанию, неправильным глаголам, временам, условным предложениям, модальным глаголам, пассиву и косвенной речи с ключом по желанию.'],
+ko:['인쇄 가능한 영어 문법·어휘 학습지','어휘, 철자, 불규칙 동사, 시제, 조건문, 조동사, 수동태, 간접화법 문제지 11종을 인쇄하세요. 정답지도 선택할 수 있습니다.'],
+fi:['Tulostettavat englannin kielioppi- ja sanastotehtävät','Tulosta 11 tehtäväpohjaa sanastoon, oikeinkirjoitukseen, epäsäännöllisiin verbeihin, aikamuotoihin, ehtolauseisiin, modaaliverbeihin, passiiviin ja epäsuoraan esitykseen. Vastaukset voi sisällyttää.'],
+fil:['Printable English grammar at vocabulary worksheets','I-print ang 11 worksheet sa vocabulary, spelling, irregular verbs, tenses, conditionals, modals, passive voice at reported speech, na may opsyonal na answer key.']
 };
 for(const [l,[title,desc]] of Object.entries(worksheetCopy)){academyCopy[l].titles[3]=title;academyCopy[l].descs[3]=desc;}

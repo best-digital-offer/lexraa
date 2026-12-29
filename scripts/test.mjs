@@ -352,7 +352,7 @@ for(const [l,c] of Object.entries(practiceCopy)){
   practicePages++;
  }
 }
-assert.equal(practicePages,136);assert.equal(practiceQuestions,680);
+assert.equal(practicePages,204);assert.equal(practiceQuestions,1020);
 console.log('PASS: '+practicePages+' topic pages, '+practiceQuestions+' localized explanations, static answer review, hreflang, sitemap, search and reciprocal links.');
 
 // Every page loads content-versioned assets rather than a stale shared browser cache.
