@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-29",
+  "source": "ai-citations-2026-12-28.json: grammarThat.gapRows",
+  "notes": "Historical keyword volume estimates, not traffic or rankings for Lexraa. Related queries do not establish exact comparison search volume or AI citations.",
+  "newGuides": 6,
+  "languageEditions": 17,
+  "newRoutes": 102,
+  "rows": [
+    {
+      "source": "ca",
+      "keyword": "reciever",
+      "volume": 720,
+      "difficulty": 27,
+      "position": 5,
+      "url": "https://grammarthat.com/receiver-vs-reciever/",
+      "lexraaRoute": "/guides/receiver-or-reciever/",
+      "relatedQuery": false
+    },
+    {
+      "source": "ca",
+      "keyword": "ingrained",
+      "volume": 660,
+      "difficulty": 27,
+      "position": 27,
+      "url": "https://grammarthat.com/engrained-vs-ingrained/",
+      "lexraaRoute": "/guides/ingrained-vs-engrained/",
+      "relatedQuery": true
+    },
+    {
+      "source": "uk",
+      "keyword": "gases or gasses",
+      "volume": 590,
+      "difficulty": 6,
+      "position": 25,
+      "url": "https://grammarthat.com/gases-or-gasses/",
+      "lexraaRoute": "/guides/gases-or-gasses/",
+      "relatedQuery": false
+    },
+    {
+      "source": "uk",
+      "keyword": "impatient or inpatient",
+      "volume": 590,
+      "difficulty": 12,
+      "position": 7,
+      "url": "https://grammarthat.com/impatient-vs-inpatient/",
+      "lexraaRoute": "/guides/impatient-vs-inpatient/",
+      "relatedQuery": false
+    },
+    {
+      "source": "us",
+      "keyword": "gases or gasses",
+      "volume": 1100,
+      "difficulty": 44,
+      "position": 14,
+      "url": "https://grammarthat.com/gases-or-gasses/",
+      "lexraaRoute": "/guides/gases-or-gasses/",
+      "relatedQuery": false
+    },
+    {
+      "source": "au",
+      "keyword": "ingrained",
+      "volume": 660,
+      "difficulty": 27,
+      "position": 27,
+      "url": "https://grammarthat.com/engrained-vs-ingrained/",
+      "lexraaRoute": "/guides/ingrained-vs-engrained/",
+      "relatedQuery": true
+    },
+    {
+      "source": "ph",
+      "keyword": "choir meaning",
+      "volume": 990,
+      "difficulty": 32,
+      "position": 63,
+      "url": "https://grammarthat.com/choir-vs-chorus/",
+      "lexraaRoute": "/guides/choir-vs-chorus/",
+      "relatedQuery": true
+    },
+    {
+      "source": "ph",
+      "keyword": "ingrained",
+      "volume": 810,
+      "difficulty": 11,
+      "position": 28,
+      "url": "https://grammarthat.com/engrained-vs-ingrained/",
+      "lexraaRoute": "/guides/ingrained-vs-engrained/",
+      "relatedQuery": true
+    },
+    {
+      "source": "ph",
+      "keyword": "reciever",
+      "volume": 590,
+      "difficulty": 19,
+      "position": 1,
+      "url": "https://grammarthat.com/receiver-vs-reciever/",
+      "lexraaRoute": "/guides/receiver-or-reciever/",
+      "relatedQuery": false
+    },
+    {
+      "source": "nl",
+      "keyword": "day off",
+      "volume": 660,
+      "difficulty": 28,
+      "position": 28,
+      "url": "https://grammarthat.com/day-off-vs-off-day/",
+      "lexraaRoute": "/guides/day-off-vs-off-day/",
+      "relatedQuery": true
+    }
+  ]
+}

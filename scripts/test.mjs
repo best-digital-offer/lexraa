@@ -202,8 +202,8 @@ import {comparisonGuides,comparisonLocalGuides,comparisonLabels,comparisonAliase
 for(const l of Object.keys(locales)){
  const prefix=l==='en'?'/':'/'+l+'/';
  const gs=l==='en'?comparisonGuides:comparisonLocalGuides[l];
- assert.equal(gs.length,14);
- assert.equal(new Set(gs.map(g=>g.slug)).size,14);
+ assert.equal(gs.length,20);
+ assert.equal(new Set(gs.map(g=>g.slug)).size,20);
  const directory=readFileSync(path.join(root,prefix,'guides/index.html'),'utf8');
  const home=readFileSync(path.join(root,prefix,'index.html'),'utf8');
  assert(directory.includes('id="confused-words"'));
@@ -231,7 +231,7 @@ for(const l of Object.keys(locales)){
   for(const other of gs.filter(x=>x.slug!==g.slug))assert(html.includes('href="'+prefix+'guides/'+other.slug+'/"'),l+' comparison cross-link '+other.slug);
  }
  const spelling=readFileSync(path.join(root,prefix,'guides/commonly-misspelled-english-words/index.html'),'utf8');
- for(const slug of ['input-or-imput','passerby-vs-passersby','spelled-vs-spelt']){
+ for(const slug of ['input-or-imput','passerby-vs-passersby','spelled-vs-spelt','gases-or-gasses','impatient-vs-inpatient','receiver-or-reciever','ingrained-vs-engrained']){
   const route=prefix+'guides/'+slug+'/';
   const lesson=readFileSync(path.join(root,route,'index.html'),'utf8');
   assert(spelling.includes('href="'+route+'"'),l+' spelling hub backlink '+slug);
@@ -242,7 +242,7 @@ for(const l of Object.keys(locales)){
  assert(quantity.includes('href="'+prefix+'guides/much-vs-many/"'));
  assert(comparison.includes('href="'+prefix+'guides/too-many-or-to-many/"'));
 }
-console.log('PASS: 238 localized comparison pages, two-question disclosures, native navigation, references and reciprocal quantity/spelling hub links.');
+console.log('PASS: 340 localized comparison pages, two-question disclosures, native navigation, references and reciprocal quantity/spelling hub links.');
 
 // Conversational English: six original English lines, fully localized meanings,
 // model answers, useful cross-links and matched locale alternatives for each lesson.

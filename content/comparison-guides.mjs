@@ -3,8 +3,10 @@ import {extraComparisonTopics} from "./comparison-topics-extra.mjs";
 import {extraComparisonLocal} from "./comparison-local-extra.mjs";
 import {spellingComparisonTopics} from "./spelling-comparison-topics.mjs";
 import {spellingComparisonLocal} from "./spelling-comparison-local.mjs";
-const additionalLocal=l=>[...extraComparisonLocal[l],...spellingComparisonLocal[l]];
-const comparisonTopics=[...originalComparisonTopics,...extraComparisonTopics,...spellingComparisonTopics];
+import {gapComparisonTopics} from "./gap-comparison-topics.mjs";
+import {gapComparisonLocal} from "./gap-comparison-local.mjs";
+const additionalLocal=l=>[...extraComparisonLocal[l],...spellingComparisonLocal[l],...gapComparisonLocal[l]];
+const comparisonTopics=[...originalComparisonTopics,...extraComparisonTopics,...spellingComparisonTopics,...gapComparisonTopics];
 import {comparisonLocalA} from "./comparison-local-a.mjs";
 import {comparisonLocalB} from "./comparison-local-b.mjs";
 // Category and accessible self-check labels, written in each edition's language.
@@ -206,7 +208,13 @@ const extraEnglishAliases={
  "welcome-vs-welcomed":["you are always welcomed vs welcome","you are always welcome or welcomed"],
  "input-or-imput":["input or imput","imput or input","correct spelling of input"],
  "passerby-vs-passersby":["passersby or passerbys","passerby plural","passersby vs passerbys"],
- "spelled-vs-spelt":["spelt or spelled","spelled or spelt","spelt vs spelled"]
+ "spelled-vs-spelt":["spelt or spelled","spelled or spelt","spelt vs spelled"],
+ "gases-or-gasses":["gases or gasses","plural of gas","gasses or gases"],
+ "impatient-vs-inpatient":["impatient or inpatient","inpatient vs impatient"],
+ "receiver-or-reciever":["reciever","receiver vs reciever","correct spelling of receiver"],
+ "choir-vs-chorus":["choir meaning","choir vs chorus"],
+ "day-off-vs-off-day":["day off meaning","off day meaning","day off vs off day"],
+ "ingrained-vs-engrained":["ingrained meaning","engrained vs ingrained","ingrained or engrained"]
 };
 export const comparisonAliases=Object.fromEntries(Object.entries(queryRows).map(([l,queries])=>[l,Object.fromEntries(comparisonTopics.map((topic,i)=>{
  const fallback=queries[i]||(l==="en"?topic.english[0]:additionalLocal(l)[i-originalComparisonTopics.length].split("|")[0]);
