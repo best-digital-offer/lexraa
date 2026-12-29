@@ -1,3 +1,4 @@
+import {phraseAliases} from "./phrase-expansion-search.mjs";
 // Local query wording for internal navigation, not hidden SEO keywords.
 // These are researched query forms describing actual, available lesson content.
 const queries={
@@ -173,4 +174,4 @@ const queries={
  ]
 };
 const ids=["Break the ice","Spill the beans","Give up","Put off","borrow-vs-lend","phrasal-verbs-with-examples","start","finish"];
-export const languageLearningAliases=Object.fromEntries(Object.entries(queries).map(([l,qs])=>[l,Object.fromEntries(ids.map((id,i)=>[id,[qs[i]]]))]));
+export const languageLearningAliases=Object.fromEntries(Object.entries(queries).map(([l,qs])=>[l,{...Object.fromEntries(ids.map((id,i)=>[id,[qs[i]]])),...phraseAliases[l]}]));

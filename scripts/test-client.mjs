@@ -95,13 +95,15 @@ for(const [l,query,route] of [['es','¿Qué significa TQM en chat?','tqm-signifi
 console.log('PASS: localized search queries resolve to native-language entries and localized social definitions.');
 
 import {languageLearningAliases} from '../content/language-learning-search.mjs';
-const learningSearchPaths={"Break the ice":"break-the-ice-meaning","Spill the beans":"spill-the-beans-meaning","Give up":"give-up-meaning","Put off":"put-off-meaning","borrow-vs-lend":"guides/borrow-vs-lend","phrasal-verbs-with-examples":"guides/phrasal-verbs-with-examples","start":"thesaurus/start","finish":"thesaurus/finish"};
+import {phraseTopics} from '../content/phrase-expansion.mjs';
+const learningSearchPaths={...Object.fromEntries(phraseTopics.map(t=>[t.term,t.slug])),"Break the ice":"break-the-ice-meaning","Spill the beans":"spill-the-beans-meaning","Give up":"give-up-meaning","Put off":"put-off-meaning","borrow-vs-lend":"guides/borrow-vs-lend","phrasal-verbs-with-examples":"guides/phrasal-verbs-with-examples","start":"thesaurus/start","finish":"thesaurus/finish"};
+let languageQueries=0;
 for(const [l,aliases] of Object.entries(languageLearningAliases))for(const [id,queries] of Object.entries(aliases))for(const query of queries){
  const href=(l==='en'?'/':'/'+l+'/')+learningSearchPaths[id]+'/';
  const hits=runReference(l,query,'search');
- assert(hits.startsWith('<li><a href="'+href+'">'),l+' query '+query+' expected '+href+' first, got '+hits.slice(0,160));
+ assert(hits.startsWith('<li><a href="'+href+'">'),l+' query '+query+' expected '+href+' first, got '+hits.slice(0,160));languageQueries++;
 }
-console.log('PASS: 136 researched learning-query forms resolve to the intended first result across all 17 languages.');
+console.log('PASS: '+languageQueries+' researched or editorial learning-query forms resolve to the intended first result across all 17 languages.');
 
 // Both researched local wording and a simple English pair navigate to the intended comparison lesson.
 import {comparisonAliases} from '../content/comparison-guides.mjs';

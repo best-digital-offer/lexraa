@@ -1,3 +1,5 @@
+import {phraseTopics} from "../content/phrase-expansion.mjs";
+import {phraseCopy,phraseTranslations,phraseLabels} from "../content/phrase-expansion-local.mjs";
 import {citationRemaining,citationRemainingAliases} from "../content/citation-remaining.mjs";
 import {citationRemainingTranslations} from "../content/citation-remaining-local.mjs";
 import {citationPriorityTranslations} from "../content/citation-priority-local.mjs";
@@ -60,7 +62,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -110,6 +112,30 @@ for (const l of Object.keys(locales)) {
  }
  for(const s of [...toolSlugs,...learningTools,"reverse-dictionary"])assert(existsSync(path.join(root,l==='en'?'':l,'tools',s,'index.html')),'localized tool '+l+'/'+s);
 }
+// Each distinct phrase has original examples, local feedback, sources, reciprocal lesson links, quiz links and all language alternates.
+let phrasePages=0;
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const searchHtml=readFileSync(path.join(root,prefix,'search/index.html'),'utf8');
+ const searchData=JSON.parse(searchHtml.match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ const escapePhrase=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ for(const topic of phraseTopics){
+  const route=prefix+topic.slug+'/',html=readFileSync(path.join(root,route,'index.html'),'utf8'),copy=phraseCopy[l][topic.term];
+  assert(html.includes('class="entry-reading phrase-lesson"'));
+  for(const str of [copy.title,copy.meaning,copy.interpretation,copy.note,topic.example,topic.extra,copy.extraGloss,topic.question,...topic.options,copy.feedback,phraseLabels[l].reveal])assert(html.includes(escapePhrase(str)),l+' '+topic.term+' missing '+str.slice(0,35));
+  assert(html.includes('<details class="comparison-answer"><summary>'));
+  assert(topic.refs.every(([name,url])=>name&&html.includes(escapePhrase(url))));
+  assert(searchData.entries.some(x=>x.path===route&&languageLearningAliases[l][topic.term].every(a=>x.aliases.includes(a))));
+  const lesson=prefix+'guides/'+(topic.kind==='phrasal'?'phrasal-verbs-with-examples':'english-idioms-with-meanings')+'/';
+  const quiz=prefix+'tools/'+(topic.kind==='phrasal'?'phrasal-verbs-quiz':'english-idioms-quiz')+'/';
+  assert(html.includes('href="'+lesson+'"')&&html.includes('href="'+quiz+'"'));
+  assert(readFileSync(path.join(root,lesson,'index.html'),'utf8').includes('href="'+route+'"'),l+' reciprocal phrase guide '+topic.term);
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+topic.slug+'/"'));
+  phrasePages++;
+ }
+}
+assert.equal(phrasePages,136);
+console.log('PASS: 136 phrase reference pages; contextual examples, local self-check feedback, sources, aliases, hreflang and reciprocal learning guide links.');
 function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(d=>d.isDirectory()?files(path.join(dir,d.name)):[path.join(dir,d.name)]);}
 let pages=0,links=0;const failures=[];
 for(const f of files(root).filter(x=>x.endsWith('/index.html')||x.endsWith('/404.html'))){

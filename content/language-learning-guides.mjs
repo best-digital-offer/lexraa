@@ -1,9 +1,10 @@
+import {phraseTopics} from "./phrase-expansion.mjs";
 // Original mini-lessons, with concrete examples and a self-check for every locale.
 const phrasalSlug="phrasal-verbs-with-examples";
 const borrowSlug="borrow-vs-lend";
 const phrasalSources=[["British Council — phrasal verbs","https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/phrasal-verbs"],["Cambridge Dictionary — give up","https://dictionary.cambridge.org/dictionary/english/give-up"],["Cambridge Dictionary — put off","https://dictionary.cambridge.org/us/dictionary/english/put-off"]];
 const borrowSources=[["Cambridge English Grammar Today — lend or borrow?","https://dictionary.cambridge.org/grammar/british-grammar/borrow-or-lend"]];
-const phrasalTerms=["Give up","Put off","Break the ice","Spill the beans","Keep me posted"];
+const phrasalTerms=["Give up","Put off",...phraseTopics.filter(t=>t.kind==="phrasal").map(t=>t.term),"Break the ice","Spill the beans","Keep me posted"];
 export const languageLearningGuides=[
 {slug:phrasalSlug,cluster:"grammar",title:"English phrasal verbs: meaning, word order and examples",desc:"Learn how phrasal verbs work through everyday examples, including give up, put off, turn down and look after. Practice where to place a pronoun.",terms:phrasalTerms,sources:phrasalSources,sections:[
 ["What is a phrasal verb?","A phrasal verb combines a verb with a particle and often develops a meaning not obvious from the individual words. 'I turned down the offer' means I declined it. An idiom can be a longer fixed expression: 'break the ice' means making a conversation more comfortable. Learn both in context."],
