@@ -1,0 +1,1309 @@
+{
+  "date": "2026-12-29",
+  "semrushScreenshot": {
+    "snapshot": "2026-12-27",
+    "scope": "Worldwide, all AI platforms",
+    "visibility": 20,
+    "mentions": 8,
+    "citations": 254,
+    "citedPages": 131,
+    "performingTopics": 159,
+    "citationDeltaPercent": -24.9,
+    "citedPagesDeltaPercent": -18.6,
+    "source": "User-provided screenshot; exact cited-page report not supplied"
+  },
+  "ahrefsScreenshotLimit": "Two images were only 216 and 233 pixels wide; individual URL rows not reliably legible.",
+  "overviews": [
+    {
+      "country": "nz",
+      "link": 2
+    },
+    {
+      "country": "ie",
+      "link": 0
+    },
+    {
+      "country": "za",
+      "link": 2
+    },
+    {
+      "country": "sg",
+      "link": 3
+    },
+    {
+      "country": "my",
+      "link": null
+    },
+    {
+      "country": "be",
+      "link": null
+    },
+    {
+      "country": "at",
+      "link": 3
+    },
+    {
+      "country": "ch",
+      "link": 1
+    },
+    {
+      "country": "se",
+      "link": null
+    },
+    {
+      "country": "no",
+      "link": null
+    },
+    {
+      "country": "dk",
+      "link": 1
+    },
+    {
+      "country": "pt",
+      "link": null
+    },
+    {
+      "country": "ar",
+      "link": null
+    },
+    {
+      "country": "cl",
+      "link": 1
+    },
+    {
+      "country": "co",
+      "link": null
+    },
+    {
+      "country": "pe",
+      "link": null
+    }
+  ],
+  "additional": [
+    {
+      "source": "nz",
+      "engine": "chatgpt",
+      "prompt": "What does imao mean on tiktok?",
+      "url": "https://lexraa.com/imao-on-tiktok/"
+    },
+    {
+      "source": "nz",
+      "engine": "chatgpt",
+      "prompt": "cfs meaning slang",
+      "url": "https://lexraa.com/what-does-cfs-mean-in-texting/"
+    },
+    {
+      "source": "za",
+      "engine": "ai-overview",
+      "prompt": "abbreviation of quantity",
+      "url": "https://lexraa.com/what-does-qty-mean/"
+    },
+    {
+      "source": "za",
+      "engine": "ai-overview",
+      "prompt": "abbreviation quantity",
+      "url": "https://lexraa.com/what-does-qty-mean/"
+    },
+    {
+      "source": "sg",
+      "engine": "ai-mode",
+      "prompt": "define bev",
+      "url": "https://lexraa.com/bev-meaning/"
+    },
+    {
+      "source": "sg",
+      "engine": "gemini",
+      "prompt": "mms",
+      "url": "https://lexraa.com/mms-meaning/"
+    },
+    {
+      "source": "sg",
+      "engine": "gemini",
+      "prompt": "define bev",
+      "url": "https://lexraa.com/bev-meaning/"
+    },
+    {
+      "source": "at",
+      "engine": "ai-mode",
+      "prompt": "What does tldr mean in a relationship?",
+      "url": "https://lexraa.com/tldr-meaning-in-text/"
+    },
+    {
+      "source": "at",
+      "engine": "ai-mode",
+      "prompt": "What does ttyl mean sexually?",
+      "url": "https://lexraa.com/ttyl-mean-in-slang/"
+    },
+    {
+      "source": "at",
+      "engine": "gemini",
+      "prompt": "What does ttyl mean sexually?",
+      "url": "https://lexraa.com/ttyl-mean-in-slang/"
+    },
+    {
+      "source": "ch",
+      "engine": "ai-mode",
+      "prompt": "What does ttyl mean sexually?",
+      "url": "https://lexraa.com/ttyl-mean-in-slang/"
+    },
+    {
+      "source": "dk",
+      "engine": "perplexity",
+      "prompt": "What does yh mean in a text?",
+      "url": "https://lexraa.com/yh-meaning-in-text/"
+    },
+    {
+      "source": "cl",
+      "engine": "ai-overview",
+      "prompt": "qty",
+      "url": "https://lexraa.com/what-does-qty-mean/"
+    }
+  ],
+  "selectedPromptEvidence": [
+    {
+      "path": "/cyc-mean-in-slang/",
+      "source": "us",
+      "engine": "ai-mode",
+      "total": 1,
+      "prompts": [
+        {
+          "prompt": "What is a cyc?",
+          "links": [
+            "https://lexraa.com/cyc-mean-in-slang/"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/fmp-meaning-in-slang/",
+      "source": "us",
+      "engine": "ai-mode",
+      "total": 1,
+      "prompts": [
+        {
+          "prompt": "What does fmp mean in text?",
+          "links": [
+            "https://lexraa.com/fmp-meaning-in-slang/"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/fmp-meaning-in-slang/",
+      "source": "uk",
+      "engine": "gemini",
+      "total": 1,
+      "prompts": [
+        {
+          "prompt": "What does fmp mean?",
+          "links": [
+            "https://lexraa.com/fmp-meaning-in-slang/"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/ema-meaning-slang/",
+      "source": "fr",
+      "engine": "ai-mode",
+      "total": 1,
+      "prompts": [
+        {
+          "prompt": "What does ema mean in text?",
+          "links": [
+            "https://lexraa.com/ema-meaning-slang/"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/what-does-fn-mean/",
+      "source": "us",
+      "engine": "chatgpt",
+      "total": 1,
+      "prompts": [
+        {
+          "prompt": "What is fn?",
+          "links": [
+            "https://lexraa.com/what-does-fn-mean/"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/ssa-meaning/",
+      "source": "uk",
+      "engine": "ai-mode",
+      "total": 1,
+      "prompts": [
+        {
+          "prompt": "What is ssa stand for?",
+          "links": [
+            "https://lexraa.com/ssa-meaning/"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/sttm-meaning-slang/",
+      "source": "es",
+      "engine": "perplexity",
+      "total": 1,
+      "prompts": [
+        {
+          "prompt": "What does stm mean on snapchat?",
+          "links": [
+            "https://lexraa.com/sttm-meaning-slang/"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/imao-on-tiktok/",
+      "source": "es",
+      "engine": "perplexity",
+      "total": 1,
+      "prompts": [
+        {
+          "prompt": "What does imao mean on tiktok?",
+          "links": [
+            "https://lexraa.com/imao-on-tiktok/"
+          ]
+        }
+      ]
+    }
+  ],
+  "godafe": {
+    "overviews": [
+      {
+        "country": "us",
+        "link": null
+      },
+      {
+        "country": "uk",
+        "link": 1
+      },
+      {
+        "country": "ca",
+        "link": null
+      },
+      {
+        "country": "au",
+        "link": null
+      },
+      {
+        "country": "in",
+        "link": null
+      },
+      {
+        "country": "de",
+        "link": null
+      }
+    ],
+    "prompts": [
+      {
+        "engine": "ai-overview",
+        "total": 1,
+        "prompts": [
+          {
+            "prompt": "dafe com",
+            "links": [
+              "https://godafe.com/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reopened": [
+    "/imao-on-tiktok/",
+    "/ema-meaning-slang/",
+    "/cyc-mean-in-slang/",
+    "/fmp-meaning-in-slang/",
+    "/what-does-fn-mean/",
+    "/ssa-meaning/"
+  ],
+  "lexraa": {
+    "previousUniquePaths": 66,
+    "previousCitationRows": 176,
+    "additionalCitationRows": 13,
+    "uniquePaths": 67,
+    "totalCitationRows": 189,
+    "summary": {
+      "page": 52,
+      "deferred": 8,
+      "redirect": 7
+    },
+    "audit": [
+      {
+        "path": "/bw-meaning-explained/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 14,
+        "markets": [
+          "us",
+          "uk",
+          "de",
+          "fr",
+          "es",
+          "nl"
+        ],
+        "engines": [
+          "ai-mode",
+          "perplexity",
+          "gemini",
+          "chatgpt",
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/hn-meaning-in-text/",
+        "status": "redirect",
+        "destination": "/hn-meaning/",
+        "baseline": "missing",
+        "appearances": 9,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "perplexity",
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/bev-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 8,
+        "markets": [
+          "sg",
+          "us"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/dt-mean-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 8,
+        "markets": [
+          "ca",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/yh-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 8,
+        "markets": [
+          "ca",
+          "dk",
+          "it",
+          "nl",
+          "uk",
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/ttyl-mean-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 7,
+        "markets": [
+          "at",
+          "ca",
+          "ch",
+          "de",
+          "fr"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-ntn-mean-in-text-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 7,
+        "markets": [
+          "us",
+          "uk",
+          "fr"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/dsl-meaning-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 6,
+        "markets": [
+          "us",
+          "au",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini",
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/fmp-meaning-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 6,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ],
+        "previousReason": "Multiple possible expansions; intent not independently verified.",
+        "decision": "Restored original, source-backed disambiguation; uncommon slang meanings qualified."
+      },
+      {
+        "path": "/js-text-meaning-explained/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 5,
+        "markets": [
+          "us",
+          "uk",
+          "ca",
+          "es"
+        ],
+        "engines": [
+          "ai-mode",
+          "ai-overview",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/mk-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 5,
+        "markets": [
+          "us",
+          "uk",
+          "ca",
+          "it"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/mms-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 5,
+        "markets": [
+          "nl",
+          "sg",
+          "us"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/op-meaning-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 5,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-qty-mean/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 5,
+        "markets": [
+          "cl",
+          "mx",
+          "us",
+          "za"
+        ],
+        "engines": [
+          "ai-mode",
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/sb-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 4,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/wyd-meaning-in-text/",
+        "status": "redirect",
+        "destination": "/what-does-wyd-mean-in-text/",
+        "baseline": "redirect",
+        "appearances": 4,
+        "markets": [
+          "fr",
+          "es"
+        ],
+        "engines": [
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/cyc-mean-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "ca",
+          "it"
+        ],
+        "engines": [
+          "ai-mode"
+        ],
+        "previousReason": "Ambiguous acronym; prompt does not establish language or expansion.",
+        "decision": "Restored original, source-backed disambiguation; uncommon slang meanings qualified."
+      },
+      {
+        "path": "/dlt-slang-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/ftf-mean-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/jit-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "ca"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/smexy-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/toc-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "us",
+          "uk",
+          "nl"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/xo-mean-in-chat/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 3,
+        "markets": [
+          "ca"
+        ],
+        "engines": [
+          "ai-mode",
+          "gemini"
+        ]
+      },
+      {
+        "path": "/dw-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "nl"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/eiffel-tower-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "au"
+        ],
+        "engines": [
+          "gemini"
+        ],
+        "reason": "Explicit sexual query; outside launch scope."
+      },
+      {
+        "path": "/gc-meaning-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "es"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/imao-on-tiktok/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "es",
+          "nz"
+        ],
+        "engines": [
+          "chatgpt",
+          "perplexity"
+        ],
+        "previousReason": "Ambiguous (possibly typographic variant); evidence insufficient.",
+        "decision": "Restored original, source-backed disambiguation; uncommon slang meanings qualified."
+      },
+      {
+        "path": "/ims-meaning-text-instagram/",
+        "status": "redirect",
+        "destination": "/ims-text-meaning/",
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "ca",
+          "it"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/ims-text-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/moots-mean-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "ca"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/noob-meaning-in-gaming/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "nl",
+          "it"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/oms-text-mean/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "uk"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/owo-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "ca",
+          "es"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/ph-mean-in-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "uk",
+          "ca"
+        ],
+        "engines": [
+          "perplexity",
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/pu-mean-on-snapchat/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/stop-the-cap-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/syd-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "au"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/what-does-carts-mean-in-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "es"
+        ],
+        "engines": [
+          "gemini",
+          "perplexity"
+        ],
+        "reason": "Citation prompts include drug procurement; no matching safe editorial intent."
+      },
+      {
+        "path": "/what-does-cfs-mean-in-texting/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "nz",
+          "uk"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/wwa-mean-in-text/",
+        "status": "redirect",
+        "destination": "/wwa-meaning-in-text/",
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "us",
+          "au"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/yw-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 2,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/304-slang-meaning/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "es"
+        ],
+        "engines": [
+          "perplexity"
+        ],
+        "reason": "Derogatory and adult-oriented prompt; editorial review before publication."
+      },
+      {
+        "path": "/asl-mean-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "es"
+        ],
+        "engines": [
+          "ai-overview"
+        ]
+      },
+      {
+        "path": "/atp-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      },
+      {
+        "path": "/dws-meaning-in-slang/",
+        "status": "redirect",
+        "destination": "/dws-meaning-slang/",
+        "baseline": "redirect",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/ema-meaning-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "fr"
+        ],
+        "engines": [
+          "ai-mode"
+        ],
+        "previousReason": "Unverified, ambiguous expansion.",
+        "decision": "Restored original, source-backed disambiguation; uncommon slang meanings qualified."
+      },
+      {
+        "path": "/ffs-mean-texting-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/gts-meaning-in-text-2/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/hmb-meaning-in-text-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/hy-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/ion-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/jsp-mean-on-instagram/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "ca"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/mbn-meaning-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/meaning-of-asf-explained/",
+        "status": "redirect",
+        "destination": "/meaning-of-asf-slang/",
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ]
+      },
+      {
+        "path": "/meaning-of-asf-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "it"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/new-slang-lyrics/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "gemini"
+        ],
+        "reason": "Lyrics query outside the dictionary scope; no copyrighted lyrics copied."
+      },
+      {
+        "path": "/pnp-meaning-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "perplexity"
+        ],
+        "reason": "Potentially sexual/drug-related and ambiguous; separate editorial review."
+      },
+      {
+        "path": "/ssa-meaning/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "ai-mode"
+        ],
+        "previousReason": "Multiple institutional and slang meanings; prompt too broad.",
+        "decision": "Restored original, source-backed disambiguation; uncommon slang meanings qualified."
+      },
+      {
+        "path": "/sttm-meaning-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "es"
+        ],
+        "engines": [
+          "perplexity"
+        ],
+        "reason": "Prompt asks about STM, not STTM; no unverified assumption."
+      },
+      {
+        "path": "/swass-mean-in-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "chatgpt"
+        ],
+        "reason": "Vulgar slang, unsuitable without a stronger educational rationale and review."
+      },
+      {
+        "path": "/tldr-meaning-in-text/",
+        "baseline": "page",
+        "status": "page",
+        "destination": null,
+        "appearances": 1,
+        "markets": [
+          "at"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/torta-meaning-slang/",
+        "status": "deferred",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "ca"
+        ],
+        "engines": [
+          "chatgpt"
+        ],
+        "reason": "Regional and potentially derogatory meanings need linguistic review."
+      },
+      {
+        "path": "/what-does-cmp-mean-in-text-slang/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/what-does-fn-mean/",
+        "status": "page",
+        "destination": null,
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "chatgpt"
+        ],
+        "previousReason": "Several incompatible meanings; exact slang intent not verified.",
+        "decision": "Restored original, source-backed disambiguation; uncommon slang meanings qualified."
+      },
+      {
+        "path": "/what-does-ima-mean-in-text/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "us"
+        ],
+        "engines": [
+          "ai-mode"
+        ]
+      },
+      {
+        "path": "/what-does-ppl-stand-for/",
+        "status": "page",
+        "destination": null,
+        "baseline": "page",
+        "appearances": 1,
+        "markets": [
+          "uk"
+        ],
+        "engines": [
+          "gemini"
+        ]
+      },
+      {
+        "path": "/what-does-pu-mean-on-snapchat/",
+        "status": "redirect",
+        "destination": "/pu-mean-on-snapchat/",
+        "baseline": "missing",
+        "appearances": 1,
+        "markets": [
+          "it"
+        ],
+        "engines": [
+          "chatgpt"
+        ]
+      }
+    ]
+  }
+}

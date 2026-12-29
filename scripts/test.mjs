@@ -151,7 +151,7 @@ for(const l of Object.keys(locales)){
 console.log('PASS', pages,'HTML pages; checked',links,'internal href/src/action links; all locale and tool data valid.');
 
 // Verify exact historical citations, redirects, and live-only discovery directory.
-const audit=JSON.parse(readFileSync('docs/ai-citations-2026-12-28.json','utf8')).lexraa.audit;
+const audit=JSON.parse(readFileSync('docs/ai-citation-recovery-2026-12-29.json','utf8')).lexraa.audit;
 const redirectConfig=JSON.parse(readFileSync('vercel.json','utf8')).redirects;
 const masterSitemap=readFileSync(path.join(root,'sitemap-en.xml'),'utf8');
 for(const a of audit){
@@ -165,7 +165,14 @@ assert.equal(existsSync(llms),process.env.LEXRAA_INDEXABLE==='true');
 if(existsSync(llms)) for(const m of readFileSync(llms,'utf8').matchAll(/https:\/\/lexraa\.com(\/[^) ]+)/g)){
  const f=path.join(root,m[1]);assert(existsSync(f),m[1]+' llms.txt path');
 }
-console.log('PASS: all 66 AI-cited paths reconciled; canonical sitemap and live-only editorial directory verified.');
+assert.equal(audit.length,67);
+assert.equal(audit.filter(a=>a.status==='page').length,52);
+assert.equal(audit.filter(a=>a.status==='redirect').length,7);
+for(const [slug,reference] of [['imao-on-tiktok','dictionary.com/culture/acronyms/imao'],['ema-meaning-slang','slang.net/meaning/ema'],['cyc-mean-in-slang','dictionary.com/browse/cyc'],['fmp-meaning-in-slang','ifma.org/credentials'],['what-does-fn-mean','support.apple.com'],['ssa-meaning','collinsdictionary.com/dictionary/english/ssa'],['bev-meaning','afdc.energy.gov/vehicles/electric'],['tldr-meaning-in-text','dictionary.cambridge.org/dictionary/english/tldr'],['what-does-qty-mean','collinsdictionary.com/dictionary/english/qty']]){
+ const html=readFileSync(path.join(root,slug,'index.html'),'utf8');
+ assert(html.includes(reference),slug+' reference');
+}
+console.log('PASS: all 67 AI-cited paths reconciled; canonical sitemap, reference links and live-only editorial directory verified.');
 
 // Search and topic links must lead to the real translated release pages.
 for(const l of Object.keys(locales)){
