@@ -22,7 +22,7 @@ if(kind===3){
    qs=spelling.slice(0,12).map(([word,bad])=>({prompt:bad.split(' / ')[0]+' → ____________________',answer:word}));
   }else{
    const sheet=grammarSheets[mode-5];
-   $('sheet-title').textContent=sheet.title;$('sheet-instruction').textContent=c.verbInstruction;
+   $('sheet-title').textContent=sheet.title;$('sheet-instruction').textContent=c.vocabInstruction;
    qs=sheet.questions.map((q,i)=>({prompt:q.sentence,clue:rotate(q.options,i).join(' / '),answer:q.options[q.correct]}));
   }
   qs.forEach(q=>{const li=node('li',q.prompt);if(q.clue){li.append(document.createElement('br'),node('small',q.clue));}items.append(li);answers.append(node('li',q.answer));});

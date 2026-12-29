@@ -229,6 +229,7 @@ for(const [l,[wrong,length,question,correctCount]] of Object.entries(extra))Obje
 // Focused time and conditional practice, using the existing accessible quiz engine.
 import {localizedGrammarTopics} from './grammar-expansion.mjs';
 import {voiceSpeechTopics} from './grammar-voice-speech.mjs';
+import {syntaxTopics,mixedGrammarTest} from './grammar-syntax.mjs';
 for(const [l,c] of Object.entries(practiceCopy)){
- const added=[...localizedGrammarTopics(l),...voiceSpeechTopics(l)];c.topics.push(...added);c.aliases.push(...added.map(t=>t.aliases));
+ const added=[...localizedGrammarTopics(l),...voiceSpeechTopics(l),...syntaxTopics(l)];c.topics.push(...added);const mixed=mixedGrammarTest(l,c.topics);c.topics.push(mixed);c.aliases.push(...added.map(t=>t.aliases),mixed.aliases);
 }

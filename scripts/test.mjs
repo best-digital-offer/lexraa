@@ -332,7 +332,7 @@ for(const [l,c] of Object.entries(practiceCopy)){
  const searchData=JSON.parse(readFileSync(path.join(root,prefix,'search/index.html'),'utf8').match(/<script id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
  for(const t of c.topics){
   const url=prefix+'tools/'+t.slug+'/', html=readFileSync(path.join(root,url,'index.html'),'utf8');
-  assert(t.questions.length===5);if(t.lesson){assert(html.includes(htmlEsc(t.lesson)));assert(html.includes('href="'+prefix+'tools/printable-english-worksheets/"'));}assert(pages.every(p=>p.includes('href="'+url+'"')),l+' hub links '+url);
+  assert.equal(t.questions.length,t.slug==="english-grammar-test"?20:5);assert.equal(new Set(t.questions.map(q=>q.sentence)).size,t.questions.length);if(t.lesson){assert(html.includes(htmlEsc(t.lesson)));assert(html.includes('href="'+prefix+'tools/printable-english-worksheets/"'));}assert(pages.every(p=>p.includes('href="'+url+'"')),l+' hub links '+url);
   for(const q of t.questions){
    assert(q.options[q.correct]);assert.equal(q.sentence.replace('___',q.options[q.correct]),q.answer);
    for(const v of [q.sentence,q.answer,q.note])assert(html.includes(htmlEsc(v)),l+' missing '+v);
@@ -352,7 +352,7 @@ for(const [l,c] of Object.entries(practiceCopy)){
   practicePages++;
  }
 }
-assert.equal(practicePages,204);assert.equal(practiceQuestions,1020);
+assert.equal(practicePages,306);assert.equal(practiceQuestions,1785);
 console.log('PASS: '+practicePages+' topic pages, '+practiceQuestions+' localized explanations, static answer review, hreflang, sitemap, search and reciprocal links.');
 
 // Every page loads content-versioned assets rather than a stale shared browser cache.

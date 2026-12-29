@@ -1,3 +1,4 @@
+import {syntaxWorksheets} from './grammar-syntax.mjs';
 import {voiceSpeechWorksheets} from './grammar-voice-speech.mjs';
 // Original questions with sentence context; learning references are linked for further reading, not copied.
 const bc='https://learnenglish.britishcouncil.org/free-resources/grammar/';
@@ -155,5 +156,5 @@ export function grammarWorksheets(l){
  ["If you turn off this lamp, the room ___ darker. That is its normal effect.",["gets","would have got","had got"],0],
  ["If we had more free time, we ___ a weekly book club.",["will start","would start","had started"],1]
  ].map(([sentence,options,correct])=>({sentence,options,correct,answer:sentence.replace('___',options[correct])}));
- return [{title:rows[0].title,slug:rows[0].slug,questions:[...rows[1].questions,...rows[2].questions]},{title:rows[3].title,slug:rows[3].slug,questions:[...rows[3].questions,...conditionalExtra]},...voiceSpeechWorksheets(l)];
+ return [{title:rows[0].title,slug:rows[0].slug,questions:[...rows[1].questions,...rows[2].questions]},{title:rows[3].title,slug:rows[3].slug,questions:[...rows[3].questions,...conditionalExtra]},...voiceSpeechWorksheets(l),...syntaxWorksheets(l)];
 }

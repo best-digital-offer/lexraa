@@ -151,7 +151,7 @@ for(const [l,c] of Object.entries(practiceCopy)){
   assert(!next.disabled);
   // Attempting another answer after submitting must not raise the score.
   client.choices[first.correct].handlers.click();
-  assert(m['#practice-score'].textContent.endsWith('0 / 5'));
+  assert(m['#practice-score'].textContent.endsWith('0 / '+t.questions.length));
   next.handlers.click();
   for(const item of t.questions.slice(1)){
    assert.equal(m['#practice-question'].textContent,item.sentence);assert(next.disabled);
@@ -159,12 +159,12 @@ for(const [l,c] of Object.entries(practiceCopy)){
    assert(m['#practice-feedback'].innerHTML.includes(item.note.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));
    next.handlers.click();
   }
-  assert(m['#practice-question'].textContent.endsWith('4 / 5'));assert.equal(m['#practice-progress'].value,5);
+  assert(m['#practice-question'].textContent.endsWith((t.questions.length-1)+' / '+t.questions.length));assert.equal(m['#practice-progress'].value,t.questions.length);
   assert(next.hidden&&!retry.hidden&&!restart.hidden);
   retry.handlers.click();assert.equal(m['#practice-question'].textContent,first.sentence);assert.equal(m['#practice-progress'].max,1);
   client.choices[first.correct].handlers.click();next.handlers.click();
   assert(m['#practice-question'].textContent.endsWith('1 / 1'));assert(retry.hidden);
-  restart.handlers.click();assert.equal(m['#practice-question'].textContent,first.sentence);assert.equal(m['#practice-progress'].max,5);
+  restart.handlers.click();assert.equal(m['#practice-question'].textContent,first.sentence);assert.equal(m['#practice-progress'].max,t.questions.length);
   quizzes++;
   const path=(l==='en'?'/':'/'+l+'/')+'tools/'+t.slug+'/';
   for(const a of [...c.aliases[i+1],practiceCopy.en.topics[i].title]){

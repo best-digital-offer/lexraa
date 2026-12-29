@@ -1,0 +1,590 @@
+{
+  "date": "2026-12-29",
+  "provider": "SE Ranking exact keyword metrics",
+  "markets": [
+    "us",
+    "uk",
+    "in",
+    "ph",
+    "fr",
+    "it",
+    "es",
+    "de",
+    "br"
+  ],
+  "rows": [
+    {
+      "market": "us",
+      "keyword": "subject verb agreement quiz",
+      "found": true,
+      "volume": 390,
+      "difficulty": 13
+    },
+    {
+      "market": "us",
+      "keyword": "english grammar test",
+      "found": true,
+      "volume": 590,
+      "difficulty": 36
+    },
+    {
+      "market": "us",
+      "keyword": "subject verb agreement exercises",
+      "found": true,
+      "volume": 70,
+      "difficulty": 16
+    },
+    {
+      "market": "us",
+      "keyword": "sentence correction exercises",
+      "found": true,
+      "volume": 20,
+      "difficulty": 14
+    },
+    {
+      "market": "us",
+      "keyword": "relative clauses exercises",
+      "found": true,
+      "volume": 70,
+      "difficulty": 31
+    },
+    {
+      "market": "us",
+      "keyword": "gerunds and infinitives exercises",
+      "found": true,
+      "volume": 70,
+      "difficulty": 38
+    },
+    {
+      "market": "us",
+      "keyword": "english grammar proficiency test",
+      "found": true,
+      "volume": 10,
+      "difficulty": 38
+    },
+    {
+      "market": "us",
+      "keyword": "conjunctions quiz",
+      "found": true,
+      "volume": 70,
+      "difficulty": 14
+    },
+    {
+      "market": "us",
+      "keyword": "conjunction exercises",
+      "found": true,
+      "volume": 40,
+      "difficulty": 17
+    },
+    {
+      "market": "uk",
+      "keyword": "english grammar test",
+      "found": true,
+      "volume": 320,
+      "difficulty": 31
+    },
+    {
+      "market": "uk",
+      "keyword": "subject verb agreement exercises",
+      "found": true,
+      "volume": 20,
+      "difficulty": 18
+    },
+    {
+      "market": "uk",
+      "keyword": "sentence correction exercises",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "uk",
+      "keyword": "relative clauses exercises",
+      "found": true,
+      "volume": 90,
+      "difficulty": 26
+    },
+    {
+      "market": "uk",
+      "keyword": "gerund and infinitive exercises",
+      "found": true,
+      "volume": 30,
+      "difficulty": 27
+    },
+    {
+      "market": "uk",
+      "keyword": "conjunctions exercises",
+      "found": true,
+      "volume": 20,
+      "difficulty": 17
+    },
+    {
+      "market": "in",
+      "keyword": "subject verb agreement quiz",
+      "found": true,
+      "volume": 10,
+      "difficulty": 28
+    },
+    {
+      "market": "in",
+      "keyword": "subject verb agreement exercises",
+      "found": true,
+      "volume": 180,
+      "difficulty": 0
+    },
+    {
+      "market": "in",
+      "keyword": "conjunctions exercises",
+      "found": true,
+      "volume": 50,
+      "difficulty": 28
+    },
+    {
+      "market": "in",
+      "keyword": "english grammar test",
+      "found": true,
+      "volume": 1800,
+      "difficulty": 85
+    },
+    {
+      "market": "in",
+      "keyword": "sentence correction exercises",
+      "found": true,
+      "volume": 140,
+      "difficulty": 19
+    },
+    {
+      "market": "in",
+      "keyword": "relative clauses exercises",
+      "found": true,
+      "volume": 390,
+      "difficulty": 39
+    },
+    {
+      "market": "in",
+      "keyword": "gerunds and infinitives exercises",
+      "found": true,
+      "volume": 170,
+      "difficulty": 50
+    },
+    {
+      "market": "ph",
+      "keyword": "english grammar test",
+      "found": true,
+      "volume": 10,
+      "difficulty": 53
+    },
+    {
+      "market": "ph",
+      "keyword": "subject verb agreement exercises",
+      "found": true,
+      "volume": 210,
+      "difficulty": 18
+    },
+    {
+      "market": "ph",
+      "keyword": "sentence correction exercises",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "ph",
+      "keyword": "relative clauses exercises",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "ph",
+      "keyword": "gerunds and infinitives exercises",
+      "found": true,
+      "volume": 10,
+      "difficulty": 60
+    },
+    {
+      "market": "ph",
+      "keyword": "conjunctions exercises",
+      "found": true,
+      "volume": 40,
+      "difficulty": 32
+    },
+    {
+      "market": "fr",
+      "keyword": "test grammaire anglais",
+      "found": true,
+      "volume": 70,
+      "difficulty": 16
+    },
+    {
+      "market": "fr",
+      "keyword": "gérondif infinitif anglais exercices",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "fr",
+      "keyword": "exercices relatives anglais",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "fr",
+      "keyword": "exercices conjonctions anglais",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "fr",
+      "keyword": "exercices accord sujet verbe anglais",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "it",
+      "keyword": "test grammatica inglese",
+      "found": true,
+      "volume": 140,
+      "difficulty": 8
+    },
+    {
+      "market": "it",
+      "keyword": "relative clauses esercizi",
+      "found": true,
+      "volume": 90,
+      "difficulty": 21
+    },
+    {
+      "market": "it",
+      "keyword": "gerundio infinito inglese esercizi",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "it",
+      "keyword": "esercizi concordanza soggetto verbo inglese",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "it",
+      "keyword": "congiunzioni inglese esercizi",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "es",
+      "keyword": "test gramática inglés",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "es",
+      "keyword": "subject verb agreement ejercicios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "es",
+      "keyword": "relative clauses ejercicios",
+      "found": true,
+      "volume": 390,
+      "difficulty": 14
+    },
+    {
+      "market": "es",
+      "keyword": "gerund infinitive ejercicios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "es",
+      "keyword": "conjunctions ejercicios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "de",
+      "keyword": "englisch grammatik test",
+      "found": true,
+      "volume": 70,
+      "difficulty": 34
+    },
+    {
+      "market": "de",
+      "keyword": "subject verb agreement übungen",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "de",
+      "keyword": "relativsätze englisch übungen",
+      "found": true,
+      "volume": 320,
+      "difficulty": 12
+    },
+    {
+      "market": "de",
+      "keyword": "konjunktionen englisch übungen",
+      "found": true,
+      "volume": 20,
+      "difficulty": 7
+    },
+    {
+      "market": "de",
+      "keyword": "gerund infinitiv englisch übungen",
+      "found": true,
+      "volume": 50,
+      "difficulty": 8
+    },
+    {
+      "market": "br",
+      "keyword": "teste gramática inglês",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "br",
+      "keyword": "relative clauses exercícios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "br",
+      "keyword": "gerúndio infinitivo inglês exercícios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "br",
+      "keyword": "exercícios concordância verbal inglês",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    },
+    {
+      "market": "br",
+      "keyword": "conjunções inglês exercícios",
+      "found": false,
+      "volume": null,
+      "difficulty": null
+    }
+  ],
+  "competitorKeywordRows": [
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "all right vs alright",
+      "position": 45,
+      "volume": 920,
+      "url": "https://grammarthat.com/alright-vs-all-right/",
+      "difficulty": 10
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "pursue vs persue",
+      "position": 22,
+      "volume": 590,
+      "url": "https://grammarthat.com/pursue-vs-persue/",
+      "difficulty": 13
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "marquee vs marquis",
+      "position": 14,
+      "volume": 590,
+      "url": "https://grammarthat.com/marquee-vs-marquis/",
+      "difficulty": 13
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "mom vs mum",
+      "position": 26,
+      "volume": 590,
+      "url": "https://grammarthat.com/mom-vs-mum/",
+      "difficulty": 10
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "peace vs piece",
+      "position": 54,
+      "volume": 590,
+      "url": "https://grammarthat.com/say-your-peace-or-say-your-piece/",
+      "difficulty": 7
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "piece vs peace",
+      "position": 56,
+      "volume": 590,
+      "url": "https://grammarthat.com/say-your-peace-or-say-your-piece/",
+      "difficulty": 7
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "woke vs awoke",
+      "position": 11,
+      "volume": 590,
+      "url": "https://grammarthat.com/awoke-vs-woke/",
+      "difficulty": 6
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "imputed vs inputted",
+      "position": 1,
+      "volume": 480,
+      "url": "https://grammarthat.com/input-or-imput/",
+      "difficulty": 10
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "thus far vs so far",
+      "position": 15,
+      "volume": 480,
+      "url": "https://grammarthat.com/thus-far-vs-so-far/",
+      "difficulty": 6
+    },
+    {
+      "market": "us",
+      "domain": "grammarthat.com",
+      "filter": " vs ",
+      "keyword": "thus far vs so far",
+      "position": 1,
+      "volume": 480,
+      "url": "https://grammarthat.com/thus-far-vs-so-far/",
+      "difficulty": 6
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "choir meaning",
+      "position": 63,
+      "volume": 990,
+      "url": "https://grammarthat.com/choir-vs-chorus/",
+      "difficulty": 32
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "so far meaning",
+      "position": 74,
+      "volume": 720,
+      "url": "https://grammarthat.com/thus-far-vs-so-far/",
+      "difficulty": 10
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "wydm meaning in chat",
+      "position": 8,
+      "volume": 590,
+      "url": "https://grammarthat.com/wdym-meaning-in-text/",
+      "difficulty": 20
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "ig in chat meaning",
+      "position": 59,
+      "volume": 590,
+      "url": "https://grammarthat.com/ig-meaning-in-text/",
+      "difficulty": 8
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "always welcome meaning",
+      "position": 18,
+      "volume": 480,
+      "url": "https://grammarthat.com/you-are-always-welcomed-vs-welcome/",
+      "difficulty": 28
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "always welcome meaning",
+      "position": 1,
+      "volume": 480,
+      "url": "https://grammarthat.com/you-are-always-welcomed-vs-welcome/",
+      "difficulty": 28
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "analogue meaning",
+      "position": 14,
+      "volume": 480,
+      "url": "https://grammarthat.com/analog-vs-analogue/",
+      "difficulty": 32
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "what the meaning of ig",
+      "position": 28,
+      "volume": 480,
+      "url": "https://grammarthat.com/ig-meaning-in-text/",
+      "difficulty": 13
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "what the meaning of ig",
+      "position": 16,
+      "volume": 480,
+      "url": "https://grammarthat.com/ig-meaning-in-text/",
+      "difficulty": 13
+    },
+    {
+      "market": "ph",
+      "domain": "grammarthat.com",
+      "filter": "meaning",
+      "keyword": "ax meaning",
+      "position": 30,
+      "volume": 390,
+      "url": "https://grammarthat.com/ax-vs-axe/",
+      "difficulty": 23
+    }
+  ]
+}
