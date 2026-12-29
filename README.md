@@ -65,3 +65,5 @@ The [December 29 follow-up](docs/ai-citation-followup-2026-12-29.md) verifies 67
 The [technical SEO audit](docs/technical-seo-2026-12-29.md) checks all 4,022 generated routes for distinct metadata, crawl depth, sitemap inventory, structured breadcrumbs and embedded payload size. Run `npm run build && npm run audit:seo` to see the latest local measurements; the SEO assertions also run with `npm test`.
 
 The [content quality and contextual linking audit](docs/content-quality-2026-12-29.md) adds editorial examples to 20 short English definitions, contextual article links for 60 distinct historical citation destinations and related entries, and reciprocal reading-guide links. Run `npm run build && npm run audit:content` to validate the current generated dictionary and guide content.
+
+The [dictionary authority audit](docs/dictionary-authority-2026-12-29.md) researches the former 91 unsourced English entries, adds scoped references to 83 of them and explicitly retains uncertainty for eight. Run `npm run build && npm run audit:authority` for the local evidence-placement audit.

@@ -1,0 +1,37 @@
+{
+  "scope": "All 91 English dictionary pages without external references in the prior release c9441e94f6d5bb2cdb61c721a1619173dc36c770; local generated HTML before/after, no ranking measurements.",
+  "before": {
+    "englishEntries": 252,
+    "englishWithReferences": 161,
+    "englishWithoutReferences": 91,
+    "englishCoveragePercent": 63.9
+  },
+  "after": {
+    "englishEntries": 252,
+    "englishWithReferences": 244,
+    "englishWithoutReferences": 8,
+    "englishCoveragePercent": 96.8,
+    "reviewedMissingEntries": 91,
+    "supported": 67,
+    "limited": 16,
+    "unresolved": 8,
+    "unresolvedTerms": [
+      "DIH",
+      "FWN",
+      "HYW",
+      "LMSS",
+      "SYAU",
+      "SYM",
+      "WYFF",
+      "WYT"
+    ],
+    "englishSourceAssignments": 103,
+    "referencedEntryPages": 377,
+    "localizedReferencedPages": 294,
+    "localizedSourceAssignments": 374,
+    "limitedLocalizedWarnings": 32,
+    "englishEvidenceNotes": 50,
+    "englishRevisions": 6,
+    "errors": []
+  }
+}
