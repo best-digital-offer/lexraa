@@ -476,7 +476,7 @@ if(live){
 }
 if(live)writeFileSync(path.join(root,'ads.txt'),readFileSync('ads.txt'));
 // IndexNow key file: served from the site root so search engines can verify the domain.
-const indexNowKeyFile='42067add573dd74a6857ac51186d8f6b.txt';
+const indexNowKeyFile='58e452c8bdc045dc89b725e40dfcb592.txt';
 cpSync(indexNowKeyFile,path.join(root,indexNowKeyFile));
 // Explicitly permit Bingbot as well as all other crawlers. The allow rules
 // cover the sitemap index, every language sitemap, and public pages.
