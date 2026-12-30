@@ -475,7 +475,9 @@ if(live){
  writeFileSync(path.join(root,'llms.txt'),[...new Set(aiDirectory)].join('\n')+'\n');
 }
 if(live)writeFileSync(path.join(root,'ads.txt'),readFileSync('ads.txt'));
-writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n'+(live?'Sitemap: '+base+'/sitemap.xml\n':''));
+// Explicitly permit Bingbot as well as all other crawlers. The allow rules
+// cover the sitemap index, every language sitemap, and public pages.
+writeFileSync(path.join(root,'robots.txt'),'User-agent: bingbot\nAllow: /\n\nUser-agent: *\nAllow: /\n\n'+(live?'Sitemap: '+base+'/sitemap.xml\n':''));
 writeFileSync(path.join(root,'ad-review.json'),JSON.stringify({policy:'The supplied AdSense connection tag is installed only on live pages not listed in this inventory. Search, 404, policy, sensitive, mixed-content, navigation-heavy and utility-only URLs here have no AdSense tag and need exclusion or manual review. Other URLs are unreviewed, not guaranteed eligible. Keep Auto ads off until policy and consent review; configure actual platform exclusions as appropriate.',paths:[...routes.entries()].filter(([_,r])=>needsAdReview(r)).map(([url])=>url).concat('/404.html')},null,2));
 writeFileSync(path.join(root,'build-report.json'),JSON.stringify({routes:routes.size,terms:entries.length,locales:langs,localizedEntries:Object.fromEntries(langs.map(l=>[l,entriesByLang[l].length])),tools:toolSlugs.length+learningTools.length+1+practiceCopy.en.topics.length+gameSlugs.length+studySlugs.length+4,thesaurusWords:words.length,localizedThesaurus:Object.fromEntries(langs.map(l=>[l,wordsByLang[l].length])),guides:guideByLang.en.length+2,localizedGuides:Object.fromEntries(langs.map(l=>[l,guideByLang[l].length+2])),nativeEntries:Object.fromEntries(langs.map(l=>[l,nativeEntries[l]?.length||0])),live},null,2));
 console.log('Built',routes.size,'routes;',entries.length,'English entries; languages:',langs.length,'; indexable:',live);
