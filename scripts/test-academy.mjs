@@ -37,11 +37,11 @@ for(const l of langs){
  for(let i=0;i<3;i++)assert.equal(v.filter(q=>q.level===i).length,10);
  const search=data(read(l,'search')).entries,links=academySearch(l,(lang,s)=>pre+'/'+s+'/');
  for(const [i,slug] of academyPaths.entries()){
-  const html=read(l,slug),url=pre+'/'+slug+'/';assert(html.includes('rel="canonical" href="https://lexraa.com'+url+'"'));
-  for(const alt of langs)assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'':'/'+alt)+'/'+slug+'/"'));
+  const html=read(l,slug),url=pre+'/'+slug+'/';assert(html.includes('rel="canonical" href="https://www.lexraa.com'+url+'"'));
+  for(const alt of langs)assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'':'/'+alt)+'/'+slug+'/"'));
   assert(read(l,'').includes('href="'+url+'"'));assert(read(l,'tools').includes('href="'+url+'"'));assert(read(l,'guides').includes('href="'+url+'"'));
   const entry=search.find(e=>e.path===url);assert(entry);for(const alias of links[i].aliases)assert(entry.aliases.includes(alias));
-  assert(fs.readFileSync('dist/sitemap-'+l+'.xml','utf8').includes('<loc>https://lexraa.com'+url+'</loc>'));
+  assert(fs.readFileSync('dist/sitemap-'+l+'.xml','utf8').includes('<loc>https://www.lexraa.com'+url+'</loc>'));
   const hash=createHash('sha256').update(fs.readFileSync('assets/academy.css')).digest('hex').slice(0,16);assert(html.includes('/assets/academy.'+hash+'.css'));
   if(i<4){
    assert(html.includes('WebApplication'));const d=data(html),x=run(d,l);

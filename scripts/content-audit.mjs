@@ -9,7 +9,7 @@ import {guides,localGuides} from '../content/guides.mjs';
 const root=path.resolve('dist'),walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
 const pages=new Map(),entries=new Map(),historicalPaths=[...new Set(citationInventory.filter(row=>row.status!=='deferred').map(r=>r.destination||r.path))];
 for(const f of walk(root).filter(f=>f.endsWith('/index.html'))){
- const html=readFileSync(f,'utf8'),canonical=html.match(/<link rel="canonical" href="https:\/\/lexraa\.com([^"]+)"/)?.[1],lang=html.match(/<html lang="([^"]+)"/)?.[1],schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).find(s=>s['@type']==='DefinedTerm'&&s.inDefinedTermSet.endsWith('/dictionary/'));
+ const html=readFileSync(f,'utf8'),canonical=html.match(/<link rel="canonical" href="https:\/\/www\.lexraa\.com([^"]+)"/)?.[1],lang=html.match(/<html lang="([^"]+)"/)?.[1],schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).find(s=>s['@type']==='DefinedTerm'&&s.inDefinedTermSet.endsWith('/dictionary/'));
  const article=html.match(/<article class="article">(.*?)<\/article>/s)?.[1]||'',review=html.includes('name="lexraa-ad-policy" content="review-required"');
  pages.set(canonical,{html,article,lang,review});
  if(!schema)continue;

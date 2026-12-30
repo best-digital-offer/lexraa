@@ -137,7 +137,7 @@ for(const l of Object.keys(locales)){
   const quiz=prefix+'tools/'+(topic.kind==='phrasal'?'phrasal-verbs-quiz':'english-idioms-quiz')+'/';
   assert(html.includes('href="'+lesson+'"')&&html.includes('href="'+quiz+'"'));
   assert(readFileSync(path.join(root,lesson,'index.html'),'utf8').includes('href="'+route+'"'),l+' reciprocal phrase guide '+topic.term);
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+topic.slug+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+topic.slug+'/"'));
   phrasePages++;
  }
 }
@@ -158,7 +158,7 @@ for(const l of Object.keys(locales)){
   assert(html.includes('href="'+prefix+'guides/professional-email-phrases/"'));
   assert(searchData.entries.some(x=>x.path===route&&languageLearningAliases[l][t.term].every(a=>x.aliases.includes(a))));
   assert(read('guides/professional-email-phrases').includes('href="'+route+'"'));
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+t.slug+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+t.slug+'/"'));
   workplacePages++;
  }
  for(const [slug,lines] of Object.entries(workplaceGuideModels)){
@@ -166,7 +166,7 @@ for(const l of Object.keys(locales)){
   assert(html.includes('class="entry-reading workplace-email"'));
   for(const line of lines)assert(html.includes(ehtml(line)),l+' model '+slug);
   assert(html.includes('href="'+prefix+'guides/'+other+'/"'));
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+slug+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+slug+'/"'));
   workplaceGuidePages++;
  }
 }
@@ -192,15 +192,15 @@ const config=JSON.parse(readFileSync('vercel.json','utf8'));
 for(const {source,destination} of config.redirects){assert(!existsSync(path.join(root,source,'index.html')),source+' must not conflict with a page');assert(existsSync(path.join(root,destination,'index.html')),destination+' redirect destination exists');}
 for(const f of files(root).filter(x=>x.endsWith('/index.html'))){
  const html=readFileSync(f,'utf8'), canonical=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
- assert(canonical?.startsWith('https://lexraa.com/'),f+' valid canonical');
- for(const m of html.matchAll(/hreflang="([^"]+)" href="https:\/\/lexraa.com([^"]+)"/g)){
+ assert(canonical?.startsWith('https://www.lexraa.com/'),f+' valid canonical');
+ for(const m of html.matchAll(/hreflang="([^"]+)" href="https:\/\/www\.lexraa\.com([^"]+)"/g)){
   const target=path.join(root,m[2],'index.html');assert(existsSync(target),f+' hreflang destination');
   const reciprocal=readFileSync(target,'utf8');assert(reciprocal.includes('href="'+canonical+'"'),f+' reciprocal alternate');
  }
 }
-const indexable=process.env.LEXRAA_INDEXABLE==='true';
+const indexable=process.env.VERCEL_ENV==='production'||(!process.env.VERCEL_ENV&&process.env.LEXRAA_INDEXABLE!=='false');
 const robots=readFileSync(path.join(root,'robots.txt'),'utf8');
-assert.equal(robots.includes('Sitemap: https://lexraa.com/sitemap.xml'),indexable);
+assert.equal(robots.includes('Sitemap: https://www.lexraa.com/sitemap.xml'),indexable);
 for(const f of files(root).filter(f=>f.endsWith('.html'))){
  const html=readFileSync(f,'utf8'),isSearch=path.basename(f)==='index.html'&&path.basename(path.dirname(f))==='search',is404=path.basename(f)==='404.html';
  const expected=indexable&&!isSearch&&!is404?'index, follow':'noindex, follow';
@@ -240,23 +240,23 @@ const redirectConfig=JSON.parse(readFileSync('vercel.json','utf8')).redirects;
 const masterSitemap=readFileSync(path.join(root,'sitemap-en.xml'),'utf8');
 for(const a of audit){
  const file=path.join(root,a.path,'index.html');
- if(a.status==='page'){assert(existsSync(file),a.path);assert(masterSitemap.includes('<loc>https://lexraa.com'+a.path+'</loc>'));}
- else if(a.status==='redirect'){const r=redirectConfig.find(x=>x.source===a.path);assert(r?.permanent && r.destination===a.destination);assert(existsSync(path.join(root,r.destination,'index.html')));assert(!masterSitemap.includes('<loc>https://lexraa.com'+a.path+'</loc>'));}
+ if(a.status==='page'){assert(existsSync(file),a.path);assert(masterSitemap.includes('<loc>https://www.lexraa.com'+a.path+'</loc>'));}
+ else if(a.status==='redirect'){const r=redirectConfig.find(x=>x.source===a.path);assert(r?.permanent && r.destination===a.destination);assert(existsSync(path.join(root,r.destination,'index.html')));assert(!masterSitemap.includes('<loc>https://www.lexraa.com'+a.path+'</loc>'));}
  else {assert(!existsSync(file));assert(!redirectConfig.some(r=>r.source===a.path));}
 }
 const llms=path.join(root,'llms.txt');
-assert.equal(existsSync(llms),process.env.LEXRAA_INDEXABLE==='true');
-if(existsSync(llms)) for(const m of readFileSync(llms,'utf8').matchAll(/https:\/\/lexraa\.com(\/[^) ]+)/g)){
+assert.equal(existsSync(llms),indexable);
+if(existsSync(llms)) for(const m of readFileSync(llms,'utf8').matchAll(/https:\/\/www\.lexraa\.com(\/[^) ]+)/g)){
  const f=path.join(root,m[1]);assert(existsSync(f),m[1]+' llms.txt path');
 }
 if(existsSync(llms)){
  const directory=readFileSync(llms,'utf8');
  for(const row of audit.filter(a=>a.status!=='deferred')){
   const target=row.destination||row.path,term=entries.find(e=>'/'+e[1]+'/'===target)?.[0];
-  if(term&&!reviewTerms.has(term))assert(directory.includes('https://lexraa.com'+target+')'),'safe recovered reference missing from directory '+target);
+  if(term&&!reviewTerms.has(term))assert(directory.includes('https://www.lexraa.com'+target+')'),'safe recovered reference missing from directory '+target);
  }
- assert(!directory.includes('https://lexraa.com/304-slang-meaning/'));
- assert(!directory.includes('https://lexraa.com/swass-mean-in-slang/'));
+ assert(!directory.includes('https://www.lexraa.com/304-slang-meaning/'));
+ assert(!directory.includes('https://www.lexraa.com/swass-mean-in-slang/'));
 }
 assert.equal(audit.length,67);
 assert.equal(audit.filter(a=>a.status==='page').length,56);
@@ -309,7 +309,7 @@ for(const l of Object.keys(locales)){
  for(const term of ['SNM','FR','CYA']){
   const e=priorityEntries.find(x=>x[0]===term);
   const html=readFileSync(path.join(root,prefix,e[1],'index.html'),'utf8');
-  assert(html.includes('https://lexraa.com'+prefix+e[1]+'/'));
+  assert(html.includes('https://www.lexraa.com'+prefix+e[1]+'/'));
  }
  const word=readFileSync(path.join(root,prefix,'thesaurus/choose/index.html'),'utf8');
  const guide=readFileSync(path.join(root,prefix,'guides/too-many-or-to-many/index.html'),'utf8');
@@ -401,7 +401,7 @@ for(const l of Object.keys(locales)){
    assert(html.includes('href="'+prefix+'guides/'+otherSlug+'/"'));
    assert(readFileSync(file,'utf8').includes('href="'+route+'"'),l+' reciprocal link '+otherSlug);
   }
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
   if(l==='ar')assert(html.includes('<html lang="ar" dir="rtl">'));
   lessonCount++;
  }
@@ -436,7 +436,7 @@ for(const l of Object.keys(locales)){
   for(const line of [e.meaning,e.note,...e.examples.flatMap(x=>[x.word,x.sentence,x.gloss])])assert(html.includes(htmlEsc(line)),l+' '+word+' missing context');
   assert(e.sources.every(([name,url])=>html.includes(htmlEsc(url))&&name));
   assert(data.entries.some(x=>x.path===page&&synonymAliases[l][word].every(a=>x.aliases.includes(a))));
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'thesaurus/'+word+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'thesaurus/'+word+'/"'));
   if(gapVocabularyKeys.includes(word)){
    const thesaurus=readFileSync(path.join(root,prefix,'thesaurus/index.html'),'utf8');
    assert(thesaurus.includes('href="'+page+'"'),l+' vocabulary directory link '+word);
@@ -467,7 +467,7 @@ for(const l of Object.keys(locales)){
     assert(readFileSync(file,'utf8').includes('href="'+page+'"'),l+' '+slug+' reciprocal '+g.slug);
    }else assert(l!=='en'&&slug==='thank-you-for-letting-me-know-alternatives');
   }
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
   expressionPages++;
  }
 }
@@ -492,9 +492,9 @@ for(const [l,c] of Object.entries(practiceCopy)){
   }
   assert(html.includes('class="practice-review"')&&html.includes('<noscript>'));
   assert(html.includes(t.source[1]));
-  assert(sitemap.includes('<loc>https://lexraa.com'+url+'</loc>'));
+  assert(sitemap.includes('<loc>https://www.lexraa.com'+url+'</loc>'));
   assert(searchData.entries.some(e=>e.path===url&&e.aliases.length>=2));
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'tools/'+t.slug+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'tools/'+t.slug+'/"'));
   const gs=l==='en'?allGuides:allLocalGuides[l];
   for(const g of gs.filter(g=>t.guides.includes(g.slug))){
    const guidePath=prefix+'guides/'+g.slug+'/';
@@ -542,9 +542,9 @@ for(const l of Object.keys(locales)){
   assert(html.includes('<details class="comparison-answer"><summary>'+htmlEsc(c.reveal)));
   assert.equal(q.questions.length,2);usageExercises+=q.questions.length;
   for(const [_,source] of g.sources)assert(html.includes(htmlEsc(source)));
-  assert(sitemap.includes('<loc>https://lexraa.com'+url+'</loc>'));
+  assert(sitemap.includes('<loc>https://www.lexraa.com'+url+'</loc>'));
   assert(searchData.entries.some(x=>x.path===url&&usageAliases[l][g.slug].every(a=>x.aliases.includes(a))));
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+'guides/'+g.slug+'/"'));
   const relatedPaths=[...q.related.map(x=>'guides/'+x),...q.tools.map(x=>'tools/'+x),...q.words.map(w=>'thesaurus/'+w)];
   for(const slug of relatedPaths){
    const other=prefix+slug+'/',file=path.join(root,other,'index.html');
@@ -570,11 +570,11 @@ for(const l of Object.keys(locales)){
  const routes=[...gameSlugs.map(s=>'tools/'+s),'guides/'+idiomGuideSlug];
  for(const [i,route] of routes.entries()){
    const html=htmlAt(route),url=lpath+route+'/';
-   assert(html.includes('href="https://lexraa.com'+url+'"'));
-   assert(html.includes('hreflang="x-default" href="https://lexraa.com/'+route+'/"'));
+   assert(html.includes('href="https://www.lexraa.com'+url+'"'));
+   assert(html.includes('hreflang="x-default" href="https://www.lexraa.com/'+route+'/"'));
    assert(htmlAt('').includes('href="'+url+'"'));
    assert(htmlAt('tools').includes('href="'+url+'"'));
-   for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'':'/'+alt)+'/'+route+'/"'));
+   for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'':'/'+alt)+'/'+route+'/"'));
    const item=searchData.entries.find(e=>e.path===url);assert(item);
    for(const a of gameAliases[l][i])assert(item.aliases.includes(a));
    if(i<3){
@@ -589,7 +589,7 @@ for(const l of Object.keys(locales)){
      for(const meaning of idiomMeanings[l])assert(html.includes(meaning.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')));
      assert(htmlAt('guides').includes('href="'+url+'"'));
    }
-   assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://lexraa.com'+url+'</loc>'));
+   assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://www.lexraa.com'+url+'</loc>'));
    gamePageCount++;
  }
  assert.equal(gameLevels(l).length,5);
@@ -613,15 +613,15 @@ for(const a of recovery4Audit.audit){
 for(const [slug,ref] of [['mukbang-meaning','folkency.nfm.go.kr'],['dfd-meaning-in-slang-explained','ibm.com/think/topics/data-flow-diagram'],['pml-meaning','netlingo.com/word/pml.php'],['dmy-meaning-slang','slang.net/meaning/dmy']]){
  const html=readFileSync(path.join(root,slug,'index.html'),'utf8');
  assert(html.includes(ref),slug+' has independent source');
- assert(masterSitemap.includes('<loc>https://lexraa.com/'+slug+'/</loc>'));
+ assert(masterSitemap.includes('<loc>https://www.lexraa.com/'+slug+'/</loc>'));
 }
 for(const l of Object.keys(locales)){
  for(const slug of ['mukbang-meaning','imao-on-tiktok']){
   const prefix=l==='en'?'':l+'/';
   const h=readFileSync(path.join(root,prefix,slug,'index.html'),'utf8');
   assert(h.includes('hreflang="en"')&&h.includes('hreflang="ko"'));
-  assert(h.includes('rel="canonical" href="https://lexraa.com/'+prefix+slug+'/'));
-  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('https://lexraa.com/'+prefix+slug+'/'));
+  assert(h.includes('rel="canonical" href="https://www.lexraa.com/'+prefix+slug+'/'));
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('https://www.lexraa.com/'+prefix+slug+'/'));
  }
 }
 assert(existsSync(path.join(root,'fr','ema-meaning-slang','index.html')));
@@ -632,7 +632,7 @@ assert(hmRedirect?.permanent&&hmRedirect.destination==='/hmm-meaning-in-chat/');
 const hmPage=readFileSync(path.join(root,'hmm-meaning-in-chat','index.html'),'utf8');
 assert(hmPage.includes('hm is an alternative spelling of hmm'));
 assert(hmPage.includes('https://dictionary.cambridge.org/dictionary/english/hmm?q=Hmm'));
-assert(!masterSitemap.includes('<loc>https://lexraa.com/hm-meaning-in-text/</loc>'));
+assert(!masterSitemap.includes('<loc>https://www.lexraa.com/hm-meaning-in-text/</loc>'));
 console.log('PASS: separately discovered historical HM URL has a same-intent redirect, qualified definition and dictionary reference.');
 
 const arabicMukbang=readFileSync(path.join(root,'ar','mukbang-meaning','index.html'),'utf8');
@@ -649,9 +649,9 @@ for(const l of Object.keys(locales)){
  for(const [term,slug] of publicRecoveryEntries){
   const route=localePrefix+slug+'/';
   const html=readFileSync(path.join(root,route,'index.html'),'utf8');
-  assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+  assert(html.includes('rel="canonical" href="https://www.lexraa.com'+route+'"'));
   assert(html.includes('hreflang="en"')&&html.includes('hreflang="ko"'));
-  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('https://lexraa.com'+route));
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('https://www.lexraa.com'+route));
   for(const [,url] of publicRecoveryRefs[term])assert(html.includes(url),term+' source in '+l);
   if(l==='en')for(const [heading] of publicRecoveryEnglish[term].sections)assert(html.includes(heading));
   else {
@@ -665,10 +665,10 @@ for(const l of Object.keys(locales)){
  for(const t of ['BRB','TTYL']){const slug=entries.find(e=>e[0]===t)[1];assert(bbl.includes('href="'+localePrefix+slug+'/"'));}
 }
 const western=readFileSync(path.join(root,'cowboy-slang/index.html'),'utf8');
-assert(western.includes('rel="canonical" href="https://lexraa.com/cowboy-slang/"'));
+assert(western.includes('rel="canonical" href="https://www.lexraa.com/cowboy-slang/"'));
 for(const [heading] of cowboyGuide.sections)assert(western.includes(heading));
 for(const [,url] of cowboyGuide.sources)assert(western.includes(url));
-assert(masterSitemap.includes('<loc>https://lexraa.com/cowboy-slang/</loc>'));
+assert(masterSitemap.includes('<loc>https://www.lexraa.com/cowboy-slang/</loc>'));
 assert(!existsSync(path.join(root,'cranker-meaning-in-slang/index.html')));
 console.log('PASS: 68 sourced text/slang entries, two exact historical paths, local titles and aliases, hreflang and BBL review flags.');
 
@@ -682,12 +682,12 @@ for(const l of Object.keys(locales)){
  for(const slug of slugs){
   const route=prefix+slug+'/';
   const html=readFileSync(path.join(root,route,'index.html'),'utf8');
-  assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+  assert(html.includes('rel="canonical" href="https://www.lexraa.com'+route+'"'));
   assert(directory.includes('href="'+route+'"'));
-  assert(sitemap.includes('<loc>https://lexraa.com'+route+'</loc>'));
+  assert(sitemap.includes('<loc>https://www.lexraa.com'+route+'</loc>'));
   assert(searchData.entries.some(e=>e.path===route&&e.aliases.length>=3));
   for(const other of slugs.filter(x=>x!==slug))assert(html.includes('href="'+prefix+other+'/"'),l+' crosslink '+slug+' → '+other);
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
  }
  assert(readFileSync(path.join(root,prefix,'australian-slang/index.html'),'utf8').includes('https://study.uq.edu.au/stories/your-aussie-slang-dictionary-talk-local'));
  assert(readFileSync(path.join(root,prefix,'slang-words-meanings/index.html'),'utf8').includes('https://dictionary.cambridge.org/dictionary/english/slang'));
@@ -705,7 +705,7 @@ for(const a of citationCohort){
  const term=entries.find(e=>'/'+e[1]+'/'===route)[0],priority=citationPriority[term];
  assert(priority,term+' in priority cohort');
  const html=readFileSync(path.join(root,route,'index.html'),'utf8');
- assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+ assert(html.includes('rel="canonical" href="https://www.lexraa.com'+route+'"'));
  assert(html.includes('citation-context'));
  for(const [example,meaning] of priority.contexts){assert(html.includes(escapeHtml(example)));assert(html.includes(escapeHtml(meaning)));}
  for(const copy of priority.answer)assert(html.includes(escapeHtml(copy)));
@@ -720,9 +720,9 @@ for(const l of Object.keys(locales)){
  for(const term of ['HN','Bev','DT','NTN']){
   const slug=entries.find(e=>e[0]===term)[1],route=prefix+slug+'/';
   const html=readFileSync(path.join(root,route,'index.html'),'utf8');
-  assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
-  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
-  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://lexraa.com'+route+'</loc>'));
+  assert(html.includes('rel="canonical" href="https://www.lexraa.com'+route+'"'));
+  for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://www.lexraa.com'+route+'</loc>'));
   assert(data.entries.some(e=>e.path===route&&citationPriorityAliases[term].every(x=>e.aliases.includes(x))));
   if(l!=='en'){const tr=citationPriorityTranslations[l][term];for(const val of Object.values(tr))assert(html.includes(escapeHtml(val)));assert(data.entries.some(e=>e.path===route&&e.aliases.includes(tr.title)));}
   for(const [,url] of citationPriority[term].refs)assert(html.includes(escapeHtml(url)));
@@ -741,7 +741,7 @@ for(const route of finalTargets){
  const term=entries.find(e=>'/'+e[1]+'/'===route)[0],priority=citationRemaining[term];
  assert(priority,term+' remaining cohort');
  const html=readFileSync(path.join(root,route,'index.html'),'utf8');
- assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+ assert(html.includes('rel="canonical" href="https://www.lexraa.com'+route+'"'));
  assert(html.includes('citation-context'));
  for(const [example,meaning] of priority.contexts){assert(html.includes(escapeHtml(example)),term+' example');assert(html.includes(escapeHtml(meaning)),term+' explanation');}
  for(const copy of priority.answer)assert(html.includes(escapeHtml(copy)),term+' answer');
@@ -757,10 +757,10 @@ for(const [l,terms] of Object.entries(citationRemainingTranslations)){
  for(const [term,tr] of Object.entries(terms)){
   const slug=entries.find(e=>e[0]===term)[1],route=prefix+slug+'/';
   const html=readFileSync(path.join(root,route,'index.html'),'utf8');
-  assert(html.includes('rel="canonical" href="https://lexraa.com'+route+'"'));
+  assert(html.includes('rel="canonical" href="https://www.lexraa.com'+route+'"'));
   for(const val of Object.values(tr))assert(html.includes(escapeHtml(val)),l+' translation '+term);
-  for(const alt of term==='Torta'?['en','es']:Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
-  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://lexraa.com'+route+'</loc>'));
+  for(const alt of term==='Torta'?['en','es']:Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'/':'/'+alt+'/')+slug+'/"'));
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://www.lexraa.com'+route+'</loc>'));
   assert(data.entries.some(e=>e.path===route&&citationRemainingAliases[term].every(x=>e.aliases.includes(x))));
   for(const [,url] of citationRemaining[term].refs)assert(html.includes(escapeHtml(url)));
  }

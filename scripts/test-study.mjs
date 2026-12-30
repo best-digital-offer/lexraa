@@ -19,11 +19,11 @@ for(const l of langs){
  for(const [i,slug] of studySlugs.entries()){
   const html=read(l,'tools/'+slug),url=pre+'/tools/'+slug+'/',d=data(html);
   assert.equal(d.study.kind,i);assert.equal(d.study.items.length,18);
-  assert(html.includes('rel="canonical" href="https://lexraa.com'+url+'"'));
-  for(const alt of langs)assert(html.includes('hreflang="'+alt+'" href="https://lexraa.com'+(alt==='en'?'':'/'+alt)+'/tools/'+slug+'/"'));
+  assert(html.includes('rel="canonical" href="https://www.lexraa.com'+url+'"'));
+  for(const alt of langs)assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'':'/'+alt)+'/tools/'+slug+'/"'));
   assert(html.includes('/assets/study.')&&html.includes('WebApplication'));
   assert(read(l,'').includes('href="'+url+'"'));assert(read(l,'tools').includes('href="'+url+'"'));
-  assert(search.some(e=>e.path===url));assert(fs.readFileSync('dist/sitemap-'+l+'.xml','utf8').includes('<loc>https://lexraa.com'+url+'</loc>'));
+  assert(search.some(e=>e.path===url));assert(fs.readFileSync('dist/sitemap-'+l+'.xml','utf8').includes('<loc>https://www.lexraa.com'+url+'</loc>'));
   const {$,click,submit}=run(d);
   if(i===0){
    const w=d.study.items.find(w=>w.meaning===$('prompt').textContent);assert(w);assert.notEqual($('clue').children[0].textContent,w.word.toUpperCase());assert.equal([...$('clue').children[0].textContent.toLowerCase()].sort().join(''),[...w.word].sort().join(''));

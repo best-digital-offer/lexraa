@@ -44,8 +44,8 @@ export function auditBuiltRoutes(root=path.join(project,"dist")){
  const checked=route=>{
   const html=path.join(root,route,"index.html");
   const real=existsSync(html);
-  const canonical=real&&readFileSync(html,"utf8").includes('rel="canonical" href="https://lexraa.com'+route+'"');
-  const inSitemap=sitemap.includes("<loc>https://lexraa.com"+route+"</loc>");
+  const canonical=real&&readFileSync(html,"utf8").includes('rel="canonical" href="https://www.lexraa.com'+route+'"');
+  const inSitemap=sitemap.includes("<loc>https://www.lexraa.com"+route+"</loc>");
   return {real,canonical,inSitemap};
  };
  const check=(row)=>{

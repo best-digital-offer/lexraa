@@ -2,7 +2,7 @@ import {readdirSync,readFileSync} from 'node:fs';
 import path from 'node:path';
 import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
-const root=path.resolve('dist'),base='https://lexraa.com';
+const root=path.resolve('dist'),base='https://www.lexraa.com';
 const files=(dir)=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]);
 const pages=new Map(),titles=new Map(),descs=new Map(),issues=[];
 let htmlBytes=0,gzipBytes=0,dataBytes=0,withBreadcrumb=0,breadcrumbErrors=0,staticDataBytes=0;

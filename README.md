@@ -14,7 +14,7 @@ The source is organized into original dictionary content, localization files, gu
 
 ## Production and indexing
 
-`https://lexraa.com` is the intended canonical origin. Until the auction domain is delivered and HTTPS resolves correctly, the default build deliberately uses `noindex, follow` and omits the sitemap directive from robots.txt. Set `LEXRAA_INDEXABLE=true` in the production Vercel environment and redeploy only once the custom domain is working. The search UI remains noindex, and all language sitemaps are generated at build time. Verify the submitted sitemaps and canonical host in Google Search Console after the domain is connected.
+`https://www.lexraa.com` is the canonical origin because the apex domain permanently redirects to www. Production builds now enable indexing automatically. Vercel Preview and Development builds remain noindex; local builds can use `LEXRAA_INDEXABLE=false` to reproduce the pre-launch safeguard. The Vercel-only host header remains noindex, as do search and 404 pages. Production robots.txt advertises the master sitemap at `https://www.lexraa.com/sitemap.xml` and all 17 language sitemaps are generated at build time. Verify the sitemap and canonical host in Google Search Console after deployment.
 
 ## Content scope
 

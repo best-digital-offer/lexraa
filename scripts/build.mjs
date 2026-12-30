@@ -55,7 +55,7 @@ const assetVersions=Object.fromEntries(['style.css','site.js','games.css','games
  return [name,{name:stem+'.'+hash+ext,bytes}];
 }));
 const assetUrl=name=>'/assets/'+assetVersions[name].name;
-const root=path.resolve('dist'), base='https://lexraa.com', live=process.env.LEXRAA_INDEXABLE==='true';
+const root=path.resolve('dist'), base='https://www.lexraa.com', live=process.env.VERCEL_ENV==='production'||(!process.env.VERCEL_ENV&&process.env.LEXRAA_INDEXABLE!=='false');
 const langs=Object.keys(locales), routes=new Map(), entriesByLang={}, wordsByLang={}, guideByLang={en:guides,...localGuides};
 for(const l of langs)guideByLang[l]=[...guideByLang[l],idiomGuide(l)];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
