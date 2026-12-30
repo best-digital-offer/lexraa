@@ -205,6 +205,13 @@ for(const f of files(root).filter(f=>f.endsWith('.html'))){
  const html=readFileSync(f,'utf8'),isSearch=path.basename(f)==='index.html'&&path.basename(path.dirname(f))==='search',is404=path.basename(f)==='404.html';
  const expected=indexable&&!isSearch&&!is404?'index, follow':'noindex, follow';
  assert(html.includes('<meta name="robots" content="'+expected+'">'),f+' robots directive');
+ const tag='https://www.googletagmanager.com/gtm.js?id=GTM-KLZT8RCT';
+ assert.equal(html.split(tag).length-1,indexable?1:0,f+' Tag Manager script count');
+ if(indexable){
+  assert(html.indexOf(tag)<html.indexOf('</head>'),f+' Tag Manager is in the head');
+  assert(html.includes("gtag('js', new Date());"),f+' Tag Manager initialization');
+ }
+
 }
 const vercelHeaders=JSON.parse(readFileSync('vercel.json','utf8')).headers;
 const guard=vercelHeaders.find(h=>h.headers.some(x=>x.key.toLowerCase()==='x-robots-tag'));
