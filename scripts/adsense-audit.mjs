@@ -17,6 +17,14 @@ let checked=0;
 for(const file of htmlFiles){
  const html=readFileSync(file,'utf8'),route=pageRoute(file);
  assert(html.includes('<main id="main">'),route+' missing content landmark');
+ const menu=html.match(/<nav class="topnav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
+ const lang=html.match(/<html lang="([^"]+)"/)?.[1];
+ const searchPath=(lang==='en'?'/':'/'+lang+'/')+'search/';
+ assert(menu.includes('href="'+searchPath+'"'),route+' search must appear in primary navigation');
+ assert(!html.includes('class="header-search"'),route+' duplicate header search');
+ assert(html.includes('href="mailto:support@lexraa.com"'),route+' missing support email');
+ if(route.endsWith('/search/'))assert(menu.includes('href="'+searchPath+'" aria-current="page"'),route+' search current navigation state');
+
  for(const p of required)assert(html.includes('href="/'+p+'/"'),route+' missing site trust link '+p);
  const reviewed=html.includes('name="lexraa-ad-policy" content="review-required"');
  assert.equal(blocked.has(route),reviewed,route+' inventory and HTML match');
