@@ -200,6 +200,8 @@ for(const f of files(root).filter(x=>x.endsWith('/index.html'))){
 }
 const indexable=process.env.VERCEL_ENV==='production'||(!process.env.VERCEL_ENV&&process.env.LEXRAA_INDEXABLE!=='false');
 const robots=readFileSync(path.join(root,'robots.txt'),'utf8');
+assert.match(robots,/^User-agent: bingbot\r?\nAllow: \/\r?\n\r?\nUser-agent: \*\r?\nAllow: \/\r?\n/i,'Bingbot and all other crawlers can reach the sitemap and public URLs');
+assert(!/^Disallow:\s*\S/im.test(robots),'No unexpected crawl block in robots.txt');
 assert.equal(robots.includes('Sitemap: https://www.lexraa.com/sitemap.xml'),indexable);
 for(const f of files(root).filter(f=>f.endsWith('.html'))){
  const html=readFileSync(f,'utf8'),isSearch=path.basename(f)==='index.html'&&path.basename(path.dirname(f))==='search',is404=path.basename(f)==='404.html';
