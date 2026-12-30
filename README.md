@@ -67,3 +67,13 @@ The [technical SEO audit](docs/technical-seo-2026-12-29.md) checks all 4,022 gen
 The [content quality and contextual linking audit](docs/content-quality-2026-12-29.md) adds editorial examples to 20 short English definitions, contextual article links for 60 distinct historical citation destinations and related entries, and reciprocal reading-guide links. Run `npm run build && npm run audit:content` to validate the current generated dictionary and guide content.
 
 The [dictionary authority audit](docs/dictionary-authority-2026-12-29.md) researches the former 91 unsourced English entries, adds scoped references to 83 of them and explicitly retains uncertainty for eight. Run `npm run build && npm run audit:authority` for the local evidence-placement audit.
+
+## AdSense readiness (pre-submission)
+
+The live site has original language lessons and searchable FAQs on all 17 homepages (30 English questions and six locally written questions in each other language), plus task-specific editorial instructions on ten core English tools. Answers are rendered in static HTML and search filtering is local to the browser.
+
+About, Contact, Privacy, Editorial policy, Terms, Cookies and Advertising disclosure are linked from every HTML page. These documents describe the current site and potential advertising without claiming that any ad network is already active. English-only policy pages are marked in localized footers.
+
+Run `npm run audit:adsense` after the production build for a technical check of trust links, FAQ behavior, privacy choices and the ad-review manifest. The manifest marks sensitive/mixed inventory for manual exclusion or review and marks search, error and policy pages for exclusion. Configure actual URL exclusions in the ad platform; the manifest does not enforce them. Do not install publisher ad code or create ads.txt using a guessed publisher ID. Use the genuine seller record supplied by AdSense, and configure a Google-certified consent management platform where required before monetization. Review translations, sensitive entries and low-content tools before serving ads; no automated audit can guarantee approval.
+
+Official guidance: https://support.google.com/adsense/answer/7299563, https://support.google.com/publisherpolicies/answer/10502938, https://support.google.com/adsense/answer/1348695, https://support.google.com/adsense/answer/13554116.

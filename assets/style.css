@@ -83,3 +83,32 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}.head{display
 .usage-register-pair .usage-register-label{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px}
 .usage-register-pair .usage-english{margin:0}
 @media(max-width:650px){.usage-example{padding:13px}.usage-register-pair{grid-template-columns:1fr}.usage-example .usage-english{font-size:16px}}
+
+/* Original homepage lessons and locally searchable FAQ. */
+.home-lesson{background:#f3f6f0;border-bottom:1px solid var(--line)}
+.home-intro{max-width:830px;color:var(--muted);font-size:17px;margin:15px 0 24px}
+.home-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;min-width:0}
+.home-step h3{font-size:18px;color:var(--green);line-height:1.35;margin:0 0 10px}
+.home-step p{margin:0;color:var(--ink);font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.home-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.home-cta .btn{display:inline-block}
+.home-faq .narrow{max-width:880px}
+.home-faq h2{margin:0 0 19px}
+.faq-controls{margin:18px 0 20px}
+.faq-controls label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+.faq-search-row{display:flex;gap:9px;align-items:stretch}
+.faq-search-row input{width:100%;min-width:0;border:1px solid #b6c6bd;padding:12px 14px;border-radius:9px;background:#fff;color:var(--ink)}
+.faq-search-row .btn{flex:none}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:9px}
+.faq-item summary{font-size:16px;font-weight:700;cursor:pointer;color:var(--ink);padding:16px 19px;line-height:1.5;overflow-wrap:anywhere}
+.faq-item[open] summary{color:var(--green)}
+.faq-item summary::marker{color:var(--green)}
+.faq-answer{padding:0 19px 18px;line-height:1.65;font-size:15px}
+.faq-answer p{margin:0 0 12px;color:var(--muted)}
+.faq-link{font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.tool-editorial h2{margin:0 0 12px}
+.tool-editorial p{font-size:16px;line-height:1.65;margin:0 0 26px;color:var(--muted)}
+.tool-editorial p:last-child{margin-bottom:0}
+@media(max-width:850px){.home-step-grid{grid-template-columns:1fr}.home-step{padding:17px 19px}}
+@media(max-width:650px){.home-intro{font-size:16px}.faq-item summary{padding:13px 15px}.faq-answer{padding:0 15px 15px}}
