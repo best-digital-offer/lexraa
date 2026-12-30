@@ -475,6 +475,9 @@ if(live){
  writeFileSync(path.join(root,'llms.txt'),[...new Set(aiDirectory)].join('\n')+'\n');
 }
 if(live)writeFileSync(path.join(root,'ads.txt'),readFileSync('ads.txt'));
+// IndexNow key file: served from the site root so search engines can verify the domain.
+const indexNowKeyFile='42067add573dd74a6857ac51186d8f6b.txt';
+cpSync(indexNowKeyFile,path.join(root,indexNowKeyFile));
 // Explicitly permit Bingbot as well as all other crawlers. The allow rules
 // cover the sitemap index, every language sitemap, and public pages.
 writeFileSync(path.join(root,'robots.txt'),'User-agent: bingbot\nAllow: /\n\nUser-agent: *\nAllow: /\n\n'+(live?'Sitemap: '+base+'/sitemap.xml\n':''));
