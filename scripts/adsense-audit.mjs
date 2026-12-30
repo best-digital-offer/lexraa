@@ -11,6 +11,10 @@ const read=route=>readFileSync(route.endsWith('.html')?path.join(root,route):pat
 const required=['about','contact','privacy','editorial-policy','terms','cookies','advertising-disclosure'];
 const inventory=JSON.parse(readFileSync(path.join(root,'ad-review.json'),'utf8'));
 const blocked=new Set(inventory.paths);
+const live=JSON.parse(readFileSync(path.join(root,'build-report.json'),'utf8')).live;
+const tag='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1891499156174839" crossorigin="anonymous"></script>';
+const seller='google.com, pub-1891499156174839, DIRECT, f08c47fec0942fa0\n';
+let tagged=0;
 const pageRoute=f=>f.endsWith('/404.html')?'/404.html':'/'+path.relative(root,f).replace(/index\.html$/,'');
 const htmlFiles=files(root).filter(f=>f.endsWith('.html'));
 let checked=0;
@@ -28,7 +32,10 @@ for(const file of htmlFiles){
  for(const p of required)assert(html.includes('href="/'+p+'/"'),route+' missing site trust link '+p);
  const reviewed=html.includes('name="lexraa-ad-policy" content="review-required"');
  assert.equal(blocked.has(route),reviewed,route+' inventory and HTML match');
- assert(!/<script[^>]+(?:pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle|ca-pub-)/i.test(html),route+' unexpected AdSense script');
+ const hasTag=live&&!reviewed;
+ assert.equal(html.split(tag).length-1,hasTag?1:0,route+' AdSense tag count');
+ assert.equal((html.match(/<script[^>]+(?:pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle|ca-pub-)/gi)||[]).length,hasTag?1:0,route+' publisher tag duplicates or unexpected script');
+ if(hasTag){assert(html.indexOf(tag)<html.indexOf('</head>'),route+' AdSense tag outside head');tagged++;}
  assert(!/<ins\b[^>]*class="[^"]*adsbygoogle/i.test(html),route+' unexpected ad slot');
  if(route.endsWith('/search/')||route==='/404.html'){assert(reviewed);assert(html.includes('name="robots" content="noindex, follow"'));}
  checked++;
@@ -39,7 +46,9 @@ assert(privacy.includes('https://myadcenter.google.com/'));
 assert(privacy.includes('https://optout.aboutads.info/'));
 assert(privacy.includes('Google Tag Manager'));
 assert(privacy.includes('advertising cookies'));
-assert(!existsSync(path.join(root,'ads.txt')),'Do not create an unauthorized ads.txt without real seller ID');
+assert.equal(readFileSync('ads.txt','utf8'),seller,'authorized seller ID');
+assert.equal(existsSync(path.join(root,'ads.txt')),live,'ads.txt only in production');
+if(live){assert.equal(readFileSync(path.join(root,'ads.txt'),'utf8'),seller);assert(read('').includes(tag),'homepage must carry verification snippet');}
 const js=readFileSync('assets/site.js','utf8');
 function checkFAQ(l){
  const rootPath=l==='en'?'':l,html=read(rootPath),c=homeValue[l];
@@ -71,6 +80,6 @@ for(const slug of Object.keys(toolEditorial)){
  const html=read('tools/'+slug);assert(html.includes('class="section tool-editorial"'),slug+' educational guide');
  assert.equal(toolEditorial[slug].length,3);
 }
-const result={checkedHtmlPages:checked,policyAndTrustPages:required.length,localizedHomepages:Object.keys(homeValue).length,englishFaqs:homeValue.en.faq.length,allHomepageFaqs:Object.values(homeValue).reduce((a,v)=>a+v.faq.length,0),expandedEnglishTools:Object.keys(toolEditorial).length,reviewOrExcludePaths:blocked.size,adSenseCodeInstalled:false,approval:'Not assessed by Google; all remaining pages are unreviewed.'};
-console.log('PASS: sitewide trust links, review manifest, no AdSense code, privacy choices, localized FAQ rendering and filtering, tool instructional copy.');
+const result={checkedHtmlPages:checked,policyAndTrustPages:required.length,localizedHomepages:Object.keys(homeValue).length,englishFaqs:homeValue.en.faq.length,allHomepageFaqs:Object.values(homeValue).reduce((a,v)=>a+v.faq.length,0),expandedEnglishTools:Object.keys(toolEditorial).length,reviewOrExcludePaths:blocked.size,adSenseCodeInstalled:live,adSenseTaggedPages:tagged,adsTxtInstalled:live,approval:'Not assessed by Google; all remaining pages are unreviewed.'};
+console.log('PASS: sitewide trust links, review manifest, authorized AdSense tag and ads.txt, privacy choices, localized FAQ rendering and filtering, tool instructional copy.');
 console.log(JSON.stringify(result,null,2));
