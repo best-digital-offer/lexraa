@@ -775,3 +775,19 @@ for(const [l,terms] of Object.entries(citationRemainingTranslations)){
  }
 }
 console.log('PASS: 43 remaining historical citation paths, 40 improved canonical destinations, two new exact recoveries, Torta alias and 97 genuine localized additions.');
+
+// Keep existing routes and language alternates while improving search snippets.
+const {glossarySearchSnippets,bwLocaleExamples}=await import('../content/seo-metadata.mjs');
+for(const [term,[title,description]] of Object.entries(glossarySearchSnippets.en)){
+ const slug=entries.find(row=>row[0]===term)[1],html=readFileSync(path.join(root,slug,'index.html'),'utf8');
+ assert(html.includes('<title>'+escapeHtml(title)+' | Lexraa</title>'),term+' query-aligned title');
+ assert(html.includes('<meta name="description" content="'+escapeHtml(description)+'"'),term+' query-aligned snippet');
+ assert(html.includes('rel="canonical" href="https://www.lexraa.com/'+slug+'/"'),term+' canonical');
+}
+for(const l of Object.keys(locales).filter(l=>l!=='en')){
+ const [title,example]=bwLocaleExamples[l],html=readFileSync(path.join(root,l,'bw-meaning-explained','index.html'),'utf8');
+ assert(html.includes('<title>'+escapeHtml(title)+' | Lexraa</title>'),l+' BW title');
+ assert(html.includes(escapeHtml(example)),l+' localized BW example');
+ assert(html.includes('rel="canonical" href="https://www.lexraa.com/'+l+'/bw-meaning-explained/"'));
+}
+console.log('PASS: 7 English query-aligned snippets and 16 localized BW/B/W examples.');
