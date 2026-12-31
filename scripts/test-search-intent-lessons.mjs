@@ -1,3 +1,4 @@
+import {ctrPriorityLessons,ctrPHTranslations,bwLegacySections} from "../content/ctr-priority-lessons.mjs";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {searchIntentLessons} from "../content/search-intent-lessons.mjs";
@@ -25,12 +26,24 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
   }
-  if(["Sorry for the inconvenience","TTYL","HBY","WYM"].includes(term)){
+  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP"].includes(term)){
    for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
   }
   count++;
  }
 }
-assert.equal(count,79);
-assert(!readFileSync("dist"+path("en",slugByTerm.get("BW"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
-console.log("Verified 79 targeted pages: localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+assert.equal(count,164);
+assert.equal(Object.values(ctrPriorityLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),85);
+assert.equal(Object.keys(ctrPHTranslations).length,16);
+const bw=readFileSync("dist"+path("en",slugByTerm.get("BW"))+"index.html","utf8");
+for(const [id,heading,copy] of bwLegacySections){
+ assert(bw.includes('<h2 id="'+id+'">'+esc(heading)+'</h2>'),"Recovered historical BW fragment: "+id);
+ assert(bw.includes(esc(copy)));
+}
+for(const [l,items] of Object.entries(ctrPHTranslations)){
+ const html=readFileSync("dist"+path(l,slugByTerm.get("PH"))+"index.html","utf8");
+ for(const content of Object.values(items.PH))assert(html.includes(esc(content)),l+" PH localized definition");
+ assert(html.includes("https://www.census.gov/foreign-trade/schedules/c/countrycodes.html"),l+" PH country code citation");
+}
+assert(!readFileSync("dist"+path("en",slugByTerm.get("FS"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
+console.log("Verified 164 targeted pages (85 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
