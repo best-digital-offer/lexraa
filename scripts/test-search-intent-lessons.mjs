@@ -25,12 +25,12 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
   }
-  if(term==="Sorry for the inconvenience"||term==="TTYL"){
+  if(["Sorry for the inconvenience","TTYL","HBY","WYM"].includes(term)){
    for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
   }
   count++;
  }
 }
-assert.equal(count,39);
+assert.equal(count,79);
 assert(!readFileSync("dist"+path("en",slugByTerm.get("BW"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
-console.log("Verified 39 targeted pages: localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+console.log("Verified 79 targeted pages: localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");

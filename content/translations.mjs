@@ -1,3 +1,4 @@
+import {chatQuestionTranslations} from "./chat-question-lessons.mjs";
 import {internationalTranslations} from "./international-local.mjs";
 import {followupTranslations} from "./citation-followup-local.mjs";
 import {workplaceTranslations} from "./workplace-local.mjs";
@@ -217,3 +218,6 @@ export const translations=Object.fromEntries(Object.entries(launchTranslations).
 
 // Fill only missing translations; never overwrite established localized entries.
 for(const [locale,items] of Object.entries(internationalTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("International translation collision: "+locale+" "+term);translations[locale][term]=copy;}
+
+// Only add real localized entries for the two previously English-only questions.
+for(const [locale,items] of Object.entries(chatQuestionTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("Chat translation collision: "+locale+" "+term);translations[locale][term]=copy;}
