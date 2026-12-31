@@ -1,3 +1,4 @@
+import {gscRecoveryTranslations} from "../content/gsc-historical-local.mjs";
 import {chatQuestionTranslations} from "../content/chat-question-lessons.mjs";
 import {internationalTranslations} from "../content/international-local.mjs";
 import {citationInventory,auditBuiltRoutes,inventorySummary,normalizeLexraaPath,validateObservations,observationSummary} from "./citation-audit.mjs";
@@ -70,7 +71,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length+Object.keys(internationalTranslations[l]||{}).length+Object.keys(chatQuestionTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length+Object.keys(internationalTranslations[l]||{}).length+Object.keys(chatQuestionTranslations[l]||{}).length+Object.keys(gscRecoveryTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -792,3 +793,46 @@ for(const l of Object.keys(locales).filter(l=>l!=='en')){
  assert(html.includes('rel="canonical" href="https://www.lexraa.com/'+l+'/bw-meaning-explained/"'));
 }
 console.log('PASS: 7 English query-aligned snippets and 16 localized BW/B/W examples.');
+
+// Search Console historical recovery: exact legacy paths, safe aliases, original
+// examples, genuinely translated lessons, and ad review for profanity.
+const {gscRecoveryEntries,gscRecoveryContext,gscRecoveryReviewTerms,gscRecoveryRedirects,gscRecoveryAliases}=await import('../content/gsc-historical-recovery.mjs');
+assert.equal(gscRecoveryEntries.length,13);
+assert.equal(Object.keys(gscRecoveryRedirects).length,15);
+let gscLocalized=0;
+for(const [term,slug] of gscRecoveryEntries){
+ const english=readFileSync(path.join(root,slug,'index.html'),'utf8');
+ assert(english.includes('class="entry-reading usage-examples"'),term+' additional examples');
+ for(const [example,explanation] of gscRecoveryContext[term].examples){
+  assert(english.includes(escapeHtml(example))&&english.includes(escapeHtml(explanation)),term+' original usage example');
+ }
+ for(const l of Object.keys(locales).filter(l=>l==='en'||gscRecoveryTranslations[l]?.[term])){
+  const prefix=l==='en'?'':l+'/',url='/'+prefix+slug+'/',html=readFileSync(path.join(root,prefix,slug,'index.html'),'utf8');
+  assert(html.includes('rel="canonical" href="https://www.lexraa.com'+url+'"'),url+' canonical');
+  assert(html.includes('<meta name="robots" content="index, follow"'),url+' indexable');
+  assert(readFileSync(path.join(root,'sitemap-'+l+'.xml'),'utf8').includes('<loc>https://www.lexraa.com'+url+'</loc>'),url+' sitemap');
+  for(const [,ref] of gscRecoveryContext[term].refs)assert(html.includes(escapeHtml(ref)),url+' reference');
+  if(gscRecoveryReviewTerms.includes(term)){
+   assert(html.includes('name="lexraa-ad-policy" content="review-required"'),url+' review notice');
+   assert(!html.includes('pagead/js/adsbygoogle.js'),url+' no AdSense tag');
+  }
+  if(l!=='en'){
+   gscLocalized++;
+   for(const copy of Object.values(gscRecoveryTranslations[l][term]))assert(html.includes(escapeHtml(copy)),url+' localized text');
+   for(const other of Object.keys(locales))assert(html.includes('hreflang="'+other+'"'),url+' reciprocal alternatives');
+  }
+ }
+}
+assert.equal(gscLocalized,64);
+for(const [source,destination] of Object.entries(gscRecoveryRedirects)){
+ assert(redirectConfig.some(r=>r.source===source&&r.destination===destination&&r.permanent),source+' permanent redirect');
+ assert(existsSync(path.join(root,destination,'index.html')),destination+' live destination');
+ assert(!existsSync(path.join(root,source,'index.html')),source+' no duplicate page');
+ assert(!masterSitemap.includes('<loc>https://www.lexraa.com'+source+'</loc>'),source+' redirect excluded from sitemap');
+}
+for(const [term,aliases] of Object.entries(gscRecoveryAliases)){
+ const html=readFileSync(path.join(root,'search','index.html'),'utf8');
+ const data=JSON.parse(html.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ assert(data.entries.some(e=>e.term===term&&aliases.every(a=>e.aliases.includes(a))),term+' legacy query alias');
+}
+console.log('PASS: 13 historical English routes, 64 localized routes, 15 exact redirects, search aliases, references and ad-review exclusions.');
