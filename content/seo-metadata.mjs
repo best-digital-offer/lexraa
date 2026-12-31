@@ -24,11 +24,11 @@ export const hubMetadata={
 // examples in the article, and the established canonical URLs unchanged.
 export const glossarySearchSnippets={
  en:{
-  BW:["BW / B/W meaning: best wishes, between or black and white","BW can mean best wishes in messages. B/W can also mean between or black and white. See three examples showing how to tell the meanings apart."],
+  BW:["BW meaning in chat and B/W meaning: 3 common uses","BW can mean best wishes in chat; B/W can mean between or black and white. Compare the three meanings, see examples and learn how to reply."],
   YH:["YH meaning in text: what does yeah mean in chat?","YH is short for yeah, an informal yes or acknowledgment. See texting examples and learn why tone and context matter."],
   FTF:["FTF meaning in text: face to face (with an example)","FTF can mean face to face when arranging an in-person meeting. See how it is used in a message and when to ask for clarification."],
-  JS:["JS meaning in text: just saying or JavaScript?","JS can mean just saying in a casual message or JavaScript in a coding discussion. Learn how the context changes the meaning."],
-  QTY:["QTY meaning: quantity abbreviation in orders and forms","QTY stands for quantity: how many units, packs or cases are ordered or counted. See an example and check the unit before calculating a total."],
+  JS:["JS meaning in text: just saying (or JavaScript?)","JS can mean just saying in chat or JavaScript in coding. See examples of both meanings and how JS differs from JK (just kidding)."],
+  QTY:["QTY meaning: quantity on orders, invoices and forms","QTY stands for quantity, not price. Learn how to read units, packs and dozens on orders and calculate a total with worked examples."],
   DT:["DT meaning in text: down to or double tap?","DT may mean down to in an invitation or double tap on social media. These readings are context-dependent; see examples before assuming a meaning."],
   SYD:["SYD meaning in text: name, Sydney or chat shorthand?","SYD can be a name, Sydney's airport code or a private chat abbreviation. It has no single dependable meaning in texts; context matters."],
  },
