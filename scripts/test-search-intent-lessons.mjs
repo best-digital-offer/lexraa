@@ -1,3 +1,4 @@
+import {organicSearchLessons,organicSearchTranslations} from "../content/organic-search-lessons.mjs";
 import {aiPerformanceLessons,aiPerformanceTranslations} from "../content/ai-performance-lessons.mjs";
 import {ctrPriorityLessons,ctrPHTranslations,bwLegacySections} from "../content/ctr-priority-lessons.mjs";
 import assert from "node:assert/strict";
@@ -27,13 +28,24 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
   }
-  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT"].includes(term)){
+  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update"].includes(term)){
    for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
   }
   count++;
  }
 }
-assert.equal(count,232);
+assert.equal(count,317);
+assert.equal(Object.values(organicSearchLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),85);
+assert.equal(Object.keys(organicSearchTranslations).length,16);
+for(const [l,items] of Object.entries(organicSearchTranslations)){
+ assert.equal(Object.keys(items).length,2);
+ for(const [term,copy] of Object.entries(items)){
+  const html=readFileSync("dist"+path(l,slugByTerm.get(term))+"index.html","utf8");
+  for(const content of Object.values(copy))assert(html.includes(esc(content)),l+" "+term+" localized definition");
+  const source=term==="FS"?"https://slang.net/meaning/fs":"https://dictionary.cambridge.org/us/dictionary/english/concern";
+  assert(html.includes(source),l+" "+term+" source");
+ }
+}
 assert.equal(Object.values(aiPerformanceLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),68);
 assert.equal(Object.keys(aiPerformanceTranslations).length,16);
 for(const [l,items] of Object.entries(aiPerformanceTranslations)){
@@ -56,5 +68,5 @@ for(const [l,items] of Object.entries(ctrPHTranslations)){
  for(const content of Object.values(items.PH))assert(html.includes(esc(content)),l+" PH localized definition");
  assert(html.includes("https://www.census.gov/foreign-trade/schedules/c/countrycodes.html"),l+" PH country code citation");
 }
-assert(!readFileSync("dist"+path("en",slugByTerm.get("FS"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
-console.log("Verified 232 targeted pages (68 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+assert(!readFileSync("dist"+path("en",slugByTerm.get("NVM"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
+console.log("Verified 317 targeted pages (85 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
