@@ -1,3 +1,4 @@
+import {organicSearchLessons} from "./organic-search-lessons.mjs";
 import {aiPerformanceLessons} from "./ai-performance-lessons.mjs";
 import {ctrPriorityLessons} from "./ctr-priority-lessons.mjs";
 import {chatQuestionLessons} from "./chat-question-lessons.mjs";
@@ -64,5 +65,6 @@ export const searchIntentLessons=Object.fromEntries(Object.keys(apology).map(loc
  ...chatQuestionLessons[locale],
  ...ctrPriorityLessons[locale],
  ...aiPerformanceLessons[locale],
+ ...organicSearchLessons[locale],
  ...(locale==="en"?english:{})
 }]));
