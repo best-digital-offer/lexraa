@@ -1,3 +1,4 @@
+import {aiPerformanceTranslations} from "./ai-performance-lessons.mjs";
 import {ctrPHTranslations} from "./ctr-priority-lessons.mjs";
 import {gscRecoveryTranslations} from "./gsc-historical-local.mjs";
 import {chatQuestionTranslations} from "./chat-question-lessons.mjs";
@@ -228,3 +229,6 @@ for(const [locale,items] of Object.entries(gscRecoveryTranslations))for(const [t
 
 // Add only genuine localized editions of the PH entry.
 for(const [locale,items] of Object.entries(ctrPHTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("CTR translation collision: "+locale+" "+term);translations[locale][term]=copy;}
+
+// Add missing localized editions chosen from Search Console AI performance.
+for(const [locale,items] of Object.entries(aiPerformanceTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("AI performance translation collision: "+locale+" "+term);translations[locale][term]=copy;}
