@@ -1,3 +1,4 @@
+import {organicSearchTranslations} from "./organic-search-lessons.mjs";
 import {aiPerformanceTranslations} from "./ai-performance-lessons.mjs";
 import {ctrPHTranslations} from "./ctr-priority-lessons.mjs";
 import {gscRecoveryTranslations} from "./gsc-historical-local.mjs";
@@ -232,3 +233,6 @@ for(const [locale,items] of Object.entries(ctrPHTranslations))for(const [term,co
 
 // Add missing localized editions chosen from Search Console AI performance.
 for(const [locale,items] of Object.entries(aiPerformanceTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("AI performance translation collision: "+locale+" "+term);translations[locale][term]=copy;}
+
+// Add missing localized editions for search-demanded educational entries.
+for(const [locale,items] of Object.entries(organicSearchTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("Organic search translation collision: "+locale+" "+term);translations[locale][term]=copy;}

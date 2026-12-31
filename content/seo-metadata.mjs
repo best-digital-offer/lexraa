@@ -1,3 +1,4 @@
+import {organicSearchLessons} from "./organic-search-lessons.mjs";
 // Page-specific metadata for the existing 17 language editions. Category templates
 // use actual published terms rather than keyword lists or invented coverage.
 export const hubMetadata={
@@ -25,8 +26,8 @@ export const hubMetadata={
 export const glossarySearchSnippets={
  en:{
   BW:["BW meaning in chat and B/W meaning: 3 common uses","BW can mean best wishes in chat; B/W can mean between or black and white. Compare the three meanings, see examples and learn how to reply."],
-  YH:["YH meaning in text: what does yeah mean in chat?","YH is short for yeah, an informal yes or acknowledgment. See texting examples and learn why tone and context matter."],
-  FTF:["FTF meaning in text: face to face (with an example)","FTF can mean face to face when arranging an in-person meeting. See how it is used in a message and when to ask for clarification."],
+  YH:[organicSearchLessons.en.YH.title,organicSearchLessons.en.YH.description],
+  FTF:[organicSearchLessons.en.FTF.title,organicSearchLessons.en.FTF.description],
   JS:["JS meaning in text: just saying (or JavaScript?)","JS can mean just saying in chat or JavaScript in coding. See examples of both meanings and how JS differs from JK (just kidding)."],
   QTY:["QTY meaning: quantity on orders, invoices and forms","QTY stands for quantity, not price. Learn how to read units, packs and dozens on orders and calculate a total with worked examples."],
   DT:["DT meaning in text: down to or double tap?","DT may mean down to in an invitation or double tap on social media. These readings are context-dependent; see examples before assuming a meaning."],
