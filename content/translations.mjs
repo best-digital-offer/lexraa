@@ -1,3 +1,4 @@
+import {ctrPHTranslations} from "./ctr-priority-lessons.mjs";
 import {gscRecoveryTranslations} from "./gsc-historical-local.mjs";
 import {chatQuestionTranslations} from "./chat-question-lessons.mjs";
 import {internationalTranslations} from "./international-local.mjs";
@@ -224,3 +225,6 @@ for(const [locale,items] of Object.entries(internationalTranslations))for(const 
 for(const [locale,items] of Object.entries(chatQuestionTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("Chat translation collision: "+locale+" "+term);translations[locale][term]=copy;}
 
 for(const [locale,items] of Object.entries(gscRecoveryTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("Historical GSC translation collision: "+locale+" "+term);translations[locale][term]=copy;}
+
+// Add only genuine localized editions of the PH entry.
+for(const [locale,items] of Object.entries(ctrPHTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("CTR translation collision: "+locale+" "+term);translations[locale][term]=copy;}
