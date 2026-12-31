@@ -19,3 +19,38 @@ export const hubMetadata={
  fi:["Selaa sanakirjaa aakkosjärjestyksessä ja etsi sanoja, chat-lyhenteitä ja englanninkielisiä ilmauksia.","Tutustu aiheeseen {category}: esimerkiksi {terms}. Lue sanojen merkitykset ja käyttöesimerkit.","Hae termiä, lyhennettä, synonyymiä, opasta tai kielityökalua.","Lue oppaita englannin kieliopista, sanojen käytöstä, idiomeista ja alueellisesta slangista.","Opi englannin idiomien merkitykset arkisten keskustelujen esimerkkilauseiden avulla."],
  fil:["Tingnan ang diksyonaryo ayon sa alpabeto para sa mga salita, chat abbreviation, at English na parirala.","Tuklasin ang kategoryang {category}, kasama ang {terms}. Basahin ang kahulugan at mga halimbawa.","Maghanap ng termino, abbreviation, synonym, gabay, o tool sa wika.","Magbasa ng mga gabay sa English grammar, paggamit ng salita, idiom, at rehiyonal na slang.","Alamin ang kahulugan ng English idioms gamit ang mga halimbawa sa pang-araw-araw na usapan."]
 };
+
+// Query-aligned snippets for existing glossary entries. Keep meanings qualified,
+// examples in the article, and the established canonical URLs unchanged.
+export const glossarySearchSnippets={
+ en:{
+  BW:["BW / B/W meaning: best wishes, between or black and white","BW can mean best wishes in messages. B/W can also mean between or black and white. See three examples showing how to tell the meanings apart."],
+  YH:["YH meaning in text: what does yeah mean in chat?","YH is short for yeah, an informal yes or acknowledgment. See texting examples and learn why tone and context matter."],
+  FTF:["FTF meaning in text: face to face (with an example)","FTF can mean face to face when arranging an in-person meeting. See how it is used in a message and when to ask for clarification."],
+  JS:["JS meaning in text: just saying or JavaScript?","JS can mean just saying in a casual message or JavaScript in a coding discussion. Learn how the context changes the meaning."],
+  QTY:["QTY meaning: quantity abbreviation in orders and forms","QTY stands for quantity: how many units, packs or cases are ordered or counted. See an example and check the unit before calculating a total."],
+  DT:["DT meaning in text: down to or double tap?","DT may mean down to in an invitation or double tap on social media. These readings are context-dependent; see examples before assuming a meaning."],
+  SYD:["SYD meaning in text: name, Sydney or chat shorthand?","SYD can be a name, Sydney's airport code or a private chat abbreviation. It has no single dependable meaning in texts; context matters."],
+ },
+};
+
+// B/W is a meaningful spelling variant, not a new entry. Each localized
+// title and example is written for readers of that edition.
+export const bwLocaleExamples={
+ fr:["Que signifie BW / B/W ? Sens dans les messages","Dans « choose b/w two options », b/w signifie between (entre). Dans « print in b/w », il signifie black and white (en noir et blanc)."],
+ de:["Was bedeutet BW / B/W im Chat?","In „choose b/w two options“ steht b/w für between (zwischen). In „print in b/w“ bedeutet es black and white (Schwarzweiß)."],
+ es:["¿Qué significa BW / B/W en un mensaje?","En «choose b/w two options», b/w significa between (entre). En «print in b/w», significa black and white (en blanco y negro)."],
+ pt:["O que significa BW / B/W em mensagens?","Em «choose b/w two options», b/w significa between (entre). Em «print in b/w», significa black and white (em preto e branco)."],
+ nl:["Wat betekent BW / B/W in een bericht?","In ‘choose b/w two options’ staat b/w voor between (tussen). In ‘print in b/w’ betekent het black and white (zwart-wit)."],
+ it:["Cosa significa BW / B/W nei messaggi?","In «choose b/w two options», b/w significa between (tra). In «print in b/w», significa black and white (in bianco e nero)."],
+ hi:["BW / B/W का मैसेज में क्या मतलब है?","“Choose b/w two options” में b/w का अर्थ between (के बीच) है। “Print in b/w” में इसका अर्थ black and white (काले और सफेद रंग में) है।"],
+ id:["Apa arti BW / B/W dalam pesan?","Dalam “choose b/w two options”, b/w berarti between (di antara). Dalam “print in b/w”, artinya black and white (hitam putih)."],
+ tr:["BW / B/W mesajda ne demek?","“Choose b/w two options” ifadesinde b/w, between (arasında) demektir. “Print in b/w” ifadesinde ise black and white (siyah beyaz) anlamına gelir."],
+ ar:["ما معنى BW / B/W في الرسائل؟","في عبارة «choose b/w two options»، تعني b/w كلمة between (بين). وفي «print in b/w»، تعني black and white (بالأبيض والأسود)."],
+ ja:["BW / B/W の意味は？メッセージでの使い方","「choose b/w two options」では b/w は between（〜の間）を意味します。「print in b/w」では black and white（白黒）を意味します。"],
+ zh:["BW / B/W 是什么意思？聊天和笔记中的用法","在“choose b/w two options”中，b/w 表示 between（两者之间）；在“print in b/w”中，它表示 black and white（黑白）。"],
+ ru:["Что значит BW / B/W в переписке?","В выражении «choose b/w two options» b/w означает between (между). В «print in b/w» это black and white (в чёрно-белом виде)."],
+ ko:["채팅에서 BW / B/W의 뜻은?","‘choose b/w two options’에서 b/w는 between(사이)을 뜻합니다. ‘print in b/w’에서는 black and white(흑백)를 뜻합니다."],
+ fi:["Mitä BW / B/W tarkoittaa viestissä?","Ilmauksessa ”choose b/w two options” b/w tarkoittaa sanaa between (välillä). Ilmauksessa ”print in b/w” se tarkoittaa black and white (mustavalkoinen)."],
+ fil:["Ano ang ibig sabihin ng BW / B/W sa mensahe?","Sa “choose b/w two options”, ang b/w ay between (sa pagitan). Sa “print in b/w”, ito ay black and white (itim at puti)."],
+};
