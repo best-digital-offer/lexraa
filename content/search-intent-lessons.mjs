@@ -1,3 +1,4 @@
+import {aiPerformanceLessons} from "./ai-performance-lessons.mjs";
 import {ctrPriorityLessons} from "./ctr-priority-lessons.mjs";
 import {chatQuestionLessons} from "./chat-question-lessons.mjs";
 // Original, query-aligned examples for established glossary URLs. Search demand
@@ -62,5 +63,6 @@ export const searchIntentLessons=Object.fromEntries(Object.keys(apology).map(loc
  TTYL:toLesson(ttyl[locale],ttylExamples),
  ...chatQuestionLessons[locale],
  ...ctrPriorityLessons[locale],
+ ...aiPerformanceLessons[locale],
  ...(locale==="en"?english:{})
 }]));
