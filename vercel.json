@@ -231,6 +231,81 @@
       "source": "/gmfu-meaning-in-text/",
       "destination": "/gmfu-mean-in-slang/",
       "permanent": true
+    },
+    {
+      "source": "/km-mean-in-slang/",
+      "destination": "/km-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/stsu-mean-in-slang-2/",
+      "destination": "/stsu-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-tysm-mean-from-a-girl/",
+      "destination": "/tysm-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/hbu-meaning-in-text/",
+      "destination": "/hby-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-xd-mean-from-a-girl/",
+      "destination": "/xd-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/mk-meaning-on-snapchat/",
+      "destination": "/mk-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/sttm-meaning-in-slang/",
+      "destination": "/sttm-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-og-mean-in-text/",
+      "destination": "/what-does-og-mean/",
+      "permanent": true
+    },
+    {
+      "source": "/wyll-meaning-in-text/",
+      "destination": "/wyll-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/npc-mean-in-text/",
+      "destination": "/npc-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/wtv-in-text/",
+      "destination": "/wtv-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/ims-mean-text-instagram/",
+      "destination": "/ims-text-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/lmk-meaning-in-text/",
+      "destination": "/lmk-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/ft-mean-in-text/",
+      "destination": "/ft-mean-in-text-slang/",
+      "permanent": true
     }
   ]
 }
