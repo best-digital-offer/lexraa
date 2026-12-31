@@ -1,14 +1,16 @@
+import {gscRecoveryContext,gscRecoveryNavigation} from "./gsc-historical-recovery.mjs";
 // Original context examples and practical distinctions for short, established entries.
 // These are editorially chosen from the local content audit, not keyword-volume estimates.
 const slang=(term)=>['Slang.net — '+term,'https://slang.net/meaning/'+term.toLowerCase()];
 const cambridge=(term)=>['Cambridge Dictionary — '+term,'https://dictionary.cambridge.org/dictionary/english/'+term.toLowerCase()];
 const item=(ref,examples,answer)=>({refs:[ref],examples,answer});
 export const qualityContext={
+ ...gscRecoveryContext,
  IRL:item(slang('IRL'),[['We can discuss the rules in the forum, then try the board game IRL.','The writer contrasts an online discussion with an in-person activity.'],['Have you met them IRL or only in the group chat?','The question is about whether the people have met offline.']],['Is IRL the same as offline?','Often, but IRL emphasizes the contrast with an online or virtual setting. People can still use their phones during an IRL meeting. Say “in person” if you specifically mean physically meeting.']),
  OFC:item(slang('OFC'),[['Could you check my draft? — OFC, send it over.','An affirmative answer to a request.'],['You already saved a copy, right? — ofc.','A short confirmation; punctuation and the relationship may affect the tone.']],['OFC versus FS','Both may confirm agreement. OFC can signal that the request is expected or welcome; FS stresses certainty. In a formal message, write out your answer.']),
  GM:item(slang('GM'),[['GM! Ready for our Saturday walk?','A morning greeting followed by a separate question.'],['GM, team. Thanks for yesterday’s help.','A friendly opening to a group chat.']],['Does GM always mean good morning?','No. A business title may refer to a general manager, while gaming communities can use GM for a game master or a good match. A greeting at the start of a message supports good morning.']),
  WYM:item(slang('WYM'),[['We need to start from scratch. — WYM by that?','The reader asks for clarification about what needs to be redone.'],['WYM, the appointment is already booked?','The writer is surprised and wants confirmation.']],['WYM versus WDYM','Both ask for an explanation. WDYM includes the do in “what do you mean?” If there could be disagreement, ask a specific question such as “Which part should we change?”']),
- HBY:item(slang('HBY'),[['I prefer the early train. HBY?','The writer invites the other person to share a preference.'],['My week has been busy, hby?','A return question about how the other person is doing.']],['HBY versus HYD','HBY returns an existing question; HYD asks how someone is doing. HBY does not have much meaning without knowing what was just asked.']),
+ HBY:item(slang('HBY'),[['I prefer the early train. HBY?','The writer invites the other person to share a preference.'],['My week has been busy, hby?','A return question about how the other person is doing.']],['HBY versus HYD','HBY returns an existing question; HYD asks how someone is doing. HBU is another spelling of the same question. HBY and HBU depend on what was just asked.']),
  JK:item(slang('JK'),[['I finished the entire puzzle in a minute. JK — it took an hour.','The second sentence identifies the exaggeration as a joke.'],['You owe me a million cookies, jk!','The abbreviation signals that the demand is not literal.']],['JK versus LOL','JK clarifies that a statement was not serious. LOL can mark amusement without withdrawing a statement. If a joke caused harm, a sincere clarification is more helpful than JK alone.']),
  WBY:item(slang('WBY'),[['I chose the red notebook, wby?','The writer returns the question about the other person’s choice.'],['I can meet on Friday. WBY?','The writer asks about the other person’s availability.']],['WBY versus WBU','Both usually ask what about you? WBU uses U as a substitute for you; WBY writes the initial Y. Spelling out the question avoids confusion for unfamiliar readers.']),
  NTY:item(slang('NTY'),[['Would you like another round? — NTY, I need to head home.','A polite refusal of an invitation.'],['Want me to send the file again? — NTY, I have it.','The recipient does not need the extra help.']],['How can I decline an offer clearly?','NTY is a concise refusal, not a request for persuasion. “No, thank you” is easier to understand, particularly with a new contact. Give a reason only if you want to.']),
@@ -32,6 +34,7 @@ export const qualityContext={
 const read='how-to-read-texting-abbreviations',social='social-media-abbreviations',plans='english-messages-making-plans',etiquette='texting-etiquette',work='workplace-chat-short-forms',slangGuide='slang-words-meanings',privacy='chat-boundaries-and-wyll',learn='learn-internet-english',sensitive='understanding-sensitive-slang';
 const nav=(terms,...guides)=>({terms,guides});
 export const contextNavigation={
+ ...gscRecoveryNavigation,
  BW:nav(['YW','TYT','QTY'],read),HN:nav(['OP','JS','WYM'],read,social),Bev:nav(['QTY','MMS','DSL'],read),
  DT:nav(['WYD','WYM','FS'],read,plans),YH:nav(['OFC','FS','MK'],etiquette,plans),TTYL:nav(['GTG','BRB','CYA'],etiquette,plans),
  NTN:nav(['NM','NVM','NTY'],read),DSL:nav(['MMS','DLT','CMP'],read),FMP:nav(['WYM','CMP','WWA'],read),
@@ -71,9 +74,12 @@ export const guideQualityTerms={
  [social]:['SB','PU','CFS','Moots','GC','IG'],
  [plans]:['WYD','HBY','WBY','NTY','LMK','OFC','FS','FTF'],
  [etiquette]:['DW','YW','NVM','JK','IMHO','IMS','XO'],
- [work]:['MMS','OMS','SSA','EMA','JIT'],
- [slangGuide]:['GOAT','Stop the cap','Noob','FOMO','MBN','Moots'],
+ [work]:['MMS','OMS','SSA','EMA','JIT','LGTM','AFAIK'],
+ 'professional-email-phrases':['Thanks for reaching out','Confirm receipt','LGTM'],
+ [slangGuide]:['GOAT','Stop the cap','Noob','FOMO','MBN','Moots','Cooked','Delulu','Unc','Janky'],
  [privacy]:['STTM','CFS','DM'],
  [learn]:['IDK','AFK','IRL','GTS','TLDR','PPL'],
  'emoji-meaning-and-context':['OWO','XO','JK']
 };
+
+qualityContext.HBY.refs.push(slang("HBU"));
