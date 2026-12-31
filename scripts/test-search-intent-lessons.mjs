@@ -1,3 +1,4 @@
+import {aiPerformanceLessons,aiPerformanceTranslations} from "../content/ai-performance-lessons.mjs";
 import {ctrPriorityLessons,ctrPHTranslations,bwLegacySections} from "../content/ctr-priority-lessons.mjs";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -26,13 +27,23 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
   }
-  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP"].includes(term)){
+  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT"].includes(term)){
    for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
   }
   count++;
  }
 }
-assert.equal(count,164);
+assert.equal(count,232);
+assert.equal(Object.values(aiPerformanceLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),68);
+assert.equal(Object.keys(aiPerformanceTranslations).length,16);
+for(const [l,items] of Object.entries(aiPerformanceTranslations)){
+ for(const [term,copy] of Object.entries(items)){
+  const html=readFileSync("dist"+path(l,slugByTerm.get(term))+"index.html","utf8");
+  for(const content of Object.values(copy))assert(html.includes(esc(content)),l+" "+term+" localized definition");
+  const source=term==="Moots"?"https://www.dictionary.com/culture/slang/moots":"https://csrc.nist.gov/glossary/term/distributed_ledger_technology";
+  assert(html.includes(source),l+" "+term+" source");
+ }
+}
 assert.equal(Object.values(ctrPriorityLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),85);
 assert.equal(Object.keys(ctrPHTranslations).length,16);
 const bw=readFileSync("dist"+path("en",slugByTerm.get("BW"))+"index.html","utf8");
@@ -46,4 +57,4 @@ for(const [l,items] of Object.entries(ctrPHTranslations)){
  assert(html.includes("https://www.census.gov/foreign-trade/schedules/c/countrycodes.html"),l+" PH country code citation");
 }
 assert(!readFileSync("dist"+path("en",slugByTerm.get("FS"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
-console.log("Verified 164 targeted pages (85 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+console.log("Verified 232 targeted pages (68 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
