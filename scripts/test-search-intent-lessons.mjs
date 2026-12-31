@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {searchIntentLessons} from "../content/search-intent-lessons.mjs";
+import {locales} from "../content/locales.mjs";
+import {entries} from "../content/entries.mjs";
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const base="https://www.lexraa.com";
+const path=(l,slug)=>"/"+(l==="en"?"":l+"/")+slug+"/";
+const slugByTerm=new Map(entries.map(([term,slug])=>[term,slug]));
+const sitemap=Object.keys(locales).map(l=>readFileSync("dist/sitemap-"+l+".xml","utf8")).join("\n");
+assert.deepEqual(Object.keys(searchIntentLessons).sort(),Object.keys(locales).sort());
+let count=0;
+for(const [l,lessons] of Object.entries(searchIntentLessons)){
+ for(const [term,lesson] of Object.entries(lessons)){
+  const slug=slugByTerm.get(term);assert(slug,"Missing entry: "+term);
+  const url=path(l,slug),html=readFileSync("dist"+url+"index.html","utf8");
+  assert(html.includes("<title>"+esc(lesson.title)+" | Lexraa</title>"),url+" title");
+  assert(html.includes('<meta name="description" content="'+esc(lesson.description)+'"'),url+" description");
+  assert(html.includes('<meta name="robots" content="index, follow"'),url+" indexability");
+  assert(html.includes('<link rel="canonical" href="'+base+url+'"'),url+" canonical");
+  assert(sitemap.includes("<loc>"+base+url+"</loc>"),url+" sitemap");
+  assert(html.includes('class="entry-reading search-intent-examples"'),url+" example section");
+  assert(html.includes("<h2>"+esc(lesson.heading)+"</h2>"),url+" localized heading");
+  for(const [example,explanation] of lesson.examples){
+   assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
+   assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
+  }
+  if(term==="Sorry for the inconvenience"||term==="TTYL"){
+   for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
+  }
+  count++;
+ }
+}
+assert.equal(count,39);
+assert(!readFileSync("dist"+path("en",slugByTerm.get("BW"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
+console.log("Verified 39 targeted pages: localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
