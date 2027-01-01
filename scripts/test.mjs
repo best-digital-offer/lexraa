@@ -1,3 +1,5 @@
+import {legacyRecoveryEntries,legacyRecoveryContext,legacyRecoveryRedirects,legacyRecoveryAliases} from "../content/legacy-indexing-recovery.mjs";
+import {legacyRecoveryTranslations} from "../content/legacy-indexing-local.mjs";
 import {ctrContextTranslations,ctrContextLessons} from "../content/ctr-context-lessons.mjs";
 import {googleAiTranslations} from "../content/google-ai-recovery.mjs";
 import {organicSearchTranslations} from "../content/organic-search-lessons.mjs";
@@ -77,7 +79,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length+Object.keys(internationalTranslations[l]||{}).length+Object.keys(chatQuestionTranslations[l]||{}).length+Object.keys(gscRecoveryTranslations[l]||{}).length+Object.keys(ctrPHTranslations[l]||{}).length+Object.keys(aiPerformanceTranslations[l]||{}).length+Object.keys(organicSearchTranslations[l]||{}).length+Object.keys(januaryCtrTranslations[l]||{}).length+Object.keys(googleAiTranslations[l]||{}).length+Object.keys(ctrContextTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length+Object.keys(internationalTranslations[l]||{}).length+Object.keys(chatQuestionTranslations[l]||{}).length+Object.keys(gscRecoveryTranslations[l]||{}).length+Object.keys(ctrPHTranslations[l]||{}).length+Object.keys(aiPerformanceTranslations[l]||{}).length+Object.keys(organicSearchTranslations[l]||{}).length+Object.keys(januaryCtrTranslations[l]||{}).length+Object.keys(googleAiTranslations[l]||{}).length+Object.keys(ctrContextTranslations[l]||{}).length+Object.keys(legacyRecoveryTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -891,3 +893,34 @@ for(const {source,destination,term} of indexingRedirects){
 }
 assert.equal(new Set(indexingRedirects.map(r=>r.source)).size,indexingRedirects.length);
 console.log('PASS: '+indexingRedirects.length+' additional same-term historical redirects have unique, indexable canonical destinations.');
+
+
+// Jan 1 indexing recovery: original entries across all language editions.
+assert.equal(legacyRecoveryEntries.length,8);
+assert.equal(Object.keys(legacyRecoveryTranslations).length,16);
+for(const [term,slug] of legacyRecoveryEntries){
+ for(const l of Object.keys(locales)){
+  const locPath="/"+(l==="en"?"":l+"/")+slug+"/";
+  const html=readFileSync(path.join(root,locPath,"index.html"),"utf8");
+  assert(html.includes('<link rel="canonical" href="https://www.lexraa.com'+locPath+'"'),locPath+" canonical");
+  assert(html.includes('<meta name="robots" content="index, follow"'),locPath+" indexable");
+  assert(html.includes('"@type":"DefinedTerm","name":'+JSON.stringify(term)),locPath+" dictionary term");
+  const sitemap=readFileSync(path.join(root,"sitemap-"+l+".xml"),"utf8");
+  assert(sitemap.includes("<loc>https://www.lexraa.com"+locPath+"</loc>"),locPath+" sitemap");
+  for(const [,ref] of legacyRecoveryContext[term].refs)assert(html.includes(escapeHtml(ref)),locPath+" sourced");
+  for(const lang of Object.keys(locales))assert(html.includes('href="https://www.lexraa.com/'+(lang==="en"?"":lang+"/")+slug+'/"'),locPath+" language "+lang);
+  const data=JSON.parse(readFileSync(path.join(root,l==="en"?"":l,"search","index.html"),"utf8").match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+  assert(data.entries.some(e=>e.term===term&&e.path===locPath&&legacyRecoveryAliases[term].every(a=>e.aliases.includes(a))),locPath+" search aliases");
+  if(l!=="en"){
+   for(const copy of Object.values(legacyRecoveryTranslations[l][term]))assert(html.includes(escapeHtml(copy)),locPath+" genuine localized content");
+  }else for(const [example,explanation] of legacyRecoveryContext[term].examples){assert(html.includes(escapeHtml(example))&&html.includes(escapeHtml(explanation)),locPath+" example");}
+ }
+}
+for(const [source,destination] of Object.entries(legacyRecoveryRedirects)){
+ assert(redirectConfig.filter(r=>r.source===source).length===1&&redirectConfig.some(r=>r.source===source&&r.destination===destination&&r.permanent),source+" direct legacy redirect");
+ assert(!redirectConfig.some(r=>r.source===destination),destination+" no chain");
+ assert(existsSync(path.join(root,destination,"index.html"))&&!existsSync(path.join(root,source,"index.html")),source+" no duplicate");
+ assert(englishSitemapForRedirects.includes("<loc>https://www.lexraa.com"+destination+"</loc>"),destination+" canonical sitemap");
+ assert(!englishSitemapForRedirects.includes("<loc>https://www.lexraa.com"+source+"</loc>"),source+" no alias in sitemap");
+}
+console.log("PASS: 136 historical recovery entries across 17 languages, references, search aliases, hreflang and 5 permanent redirects.");

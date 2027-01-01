@@ -676,6 +676,31 @@
       "source": "/wya-mean-in-text/",
       "destination": "/wya-meaning-in-text/",
       "permanent": true
+    },
+    {
+      "source": "/iirc-mean-in-chat/",
+      "destination": "/iirc-meaning-in-chat/",
+      "permanent": true
+    },
+    {
+      "source": "/wtw-meaning/",
+      "destination": "/wtw-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-tbf-mean/",
+      "destination": "/tbf-mean-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/mb-meaning/",
+      "destination": "/mb-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-the-meaning-of-hbu/",
+      "destination": "/hby-meaning-in-text/",
+      "permanent": true
     }
   ]
 }
