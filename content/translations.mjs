@@ -1,4 +1,5 @@
 import {organicSearchTranslations} from "./organic-search-lessons.mjs";
+import {januaryCtrTranslations} from "./january-ctr-lessons.mjs";
 import {aiPerformanceTranslations} from "./ai-performance-lessons.mjs";
 import {ctrPHTranslations} from "./ctr-priority-lessons.mjs";
 import {gscRecoveryTranslations} from "./gsc-historical-local.mjs";
@@ -236,3 +237,6 @@ for(const [locale,items] of Object.entries(aiPerformanceTranslations))for(const 
 
 // Add missing localized editions for search-demanded educational entries.
 for(const [locale,items] of Object.entries(organicSearchTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("Organic search translation collision: "+locale+" "+term);translations[locale][term]=copy;}
+
+// YTP and WYW were English-only; keep existing NTM definitions intact.
+for(const [locale,items] of Object.entries(januaryCtrTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("January CTR translation collision: "+locale+" "+term);translations[locale][term]=copy;}

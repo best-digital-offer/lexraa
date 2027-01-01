@@ -2,6 +2,7 @@ import {organicSearchLessons} from "./organic-search-lessons.mjs";
 import {aiPerformanceLessons} from "./ai-performance-lessons.mjs";
 import {ctrPriorityLessons} from "./ctr-priority-lessons.mjs";
 import {chatQuestionLessons} from "./chat-question-lessons.mjs";
+import {januaryCtrLessons} from "./january-ctr-lessons.mjs";
 // Original, query-aligned examples for established glossary URLs. Search demand
 // motivates the selection; it does not establish a meaning or guarantee ranking.
 const apologyExamples=["We are sorry for the inconvenience. We will send an update by 3 p.m.","My apologies for the inconvenience caused by the delay."];
@@ -66,5 +67,6 @@ export const searchIntentLessons=Object.fromEntries(Object.keys(apology).map(loc
  ...ctrPriorityLessons[locale],
  ...aiPerformanceLessons[locale],
  ...organicSearchLessons[locale],
+ ...januaryCtrLessons[locale],
  ...(locale==="en"?english:{})
 }]));

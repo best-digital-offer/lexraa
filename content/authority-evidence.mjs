@@ -11,9 +11,13 @@ export const authorityEvidence = {
       [
         "TechShout — reported alternative NTM interpretations",
         "https://www.techshout.com/ntm/"
+      ],
+      [
+        "The Local France — French usage warning",
+        "https://www.thelocal.fr/20230906/french-word-of-the-day-ntm"
       ]
     ],
-    "note": "The short reply meaning not too much is documented in a slang glossary. Not to mention is reported in a separate informal explainer; it is not a universal reading. A brief answer and an additional point in a sentence are different contexts."
+    "note": "The short reply meaning not too much is documented in a slang glossary. Not to mention is reported in a separate informal explainer; it is not a universal reading. A brief answer and an additional point in a sentence are different contexts. The same letters can be a separate offensive French insult; do not interchange the languages."
   },
   "NM": {
     "status": "supported",
@@ -149,6 +153,10 @@ export const authorityEvidence = {
       [
         "NoSlang — reported what you want reading",
         "https://www.noslang.com/search/wyw"
+      ],
+      [
+        "UrduPoint — reported what you want reading",
+        "https://www.urdupoint.com/dictionary/slang/6480/wyw.html"
       ]
     ],
     "note": "This informal glossary records what you want. Whether a specific message is a question, an offer, or a typo remains context-dependent; whatever you want is a possible interpretation, not a verified universal expansion."
