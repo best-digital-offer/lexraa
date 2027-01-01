@@ -873,3 +873,21 @@ for(const [source,destination] of Object.entries(gscJanuaryRedirects)){
  assert(!englishSitemapForRedirects.includes('<loc>https://www.lexraa.com'+source+'</loc>'),source+' not a sitemap URL');
 }
 console.log('PASS: 12 historical GSC URL variants have unique direct redirects to indexable canonical pages.');
+
+// Verified same-term historical URL variants: direct, indexable canonical pages.
+const indexingRedirects=JSON.parse(readFileSync('docs/legacy-url-redirects-2027-01-01.json','utf8'));
+for(const {source,destination,term} of indexingRedirects){
+ const matches=redirectConfig.filter(r=>r.source===source);
+ assert.equal(matches.length,1,source+' unique redirect');
+ assert(matches[0].permanent&&matches[0].destination===destination,source+' permanent direct redirect');
+ assert(!redirectConfig.some(r=>r.source===destination),destination+' not a redirect chain');
+ assert(!existsSync(path.join(root,source,'index.html')),source+' no duplicate page');
+ assert(!englishSitemapForRedirects.includes('<loc>https://www.lexraa.com'+source+'</loc>'),source+' excluded from sitemap');
+ const html=readFileSync(path.join(root,destination,'index.html'),'utf8');
+ assert(html.includes('<link rel="canonical" href="https://www.lexraa.com'+destination+'"'),destination+' canonical');
+ assert(html.includes('<meta name="robots" content="index, follow"'),destination+' indexable');
+ assert(html.includes('"@type":"DefinedTerm","name":'+JSON.stringify(term)),destination+' matching dictionary term');
+ assert(englishSitemapForRedirects.includes('<loc>https://www.lexraa.com'+destination+'</loc>'),destination+' in sitemap');
+}
+assert.equal(new Set(indexingRedirects.map(r=>r.source)).size,indexingRedirects.length);
+console.log('PASS: '+indexingRedirects.length+' additional same-term historical redirects have unique, indexable canonical destinations.');
