@@ -1,3 +1,4 @@
+import {contextRecoveryEntries} from "./legacy-context-recovery.mjs";
 import {legacyRecoveryEntries} from "./legacy-indexing-recovery.mjs";
 import {googleAiRecoveryEntries} from "./google-ai-recovery.mjs";
 import {gscRecoveryEntries} from "./gsc-historical-recovery.mjs";
@@ -99,6 +100,6 @@ const launchEntries = [
 ["ETA","eta-meaning","work","Estimated time of arrival","ETA describes the expected arrival time of a person, delivery or vehicle. It can also be used loosely for when work will be completed.","ETA 6:15, traffic is moving slowly.","The person expects to arrive at 6:15.","An ETA is an estimate and may change with conditions."],
 ["RTPS","rtps-meaning","work","Context-dependent initialism","RTPS has different meanings in different settings; it is not a standard universal texting abbreviation. In India, RTPS may refer to Right to Public Services initiatives, including state-level services.","I checked the RTPS portal for my application status.","The writer likely refers to a government service portal in the relevant state.","Look at the institution or subject before interpreting RTPS. This dictionary is not a government portal and cannot process applications."],
 ];
-export const entries = [...launchEntries, ...historicalExpansion, ...contextualEntries, ...vocabularyExpansion, ...idiomExpansion, ...recoveryEntries,...recoveredEntries3,...socialSearchEntries,...researchEntries,...aiEntries,...priorityEntries,...learningEntries,...publicRecoveryEntries,...citationRestoredEntries,...newPhraseEntries,...followupEntries,...gscRecoveryEntries,...googleAiRecoveryEntries,...legacyRecoveryEntries].map(entry=>workplaceEntryOverrides[entry[0]]||phraseEntryOverrides[entry[0]]||entry);
+export const entries = [...launchEntries, ...historicalExpansion, ...contextualEntries, ...vocabularyExpansion, ...idiomExpansion, ...recoveryEntries,...recoveredEntries3,...socialSearchEntries,...researchEntries,...aiEntries,...priorityEntries,...learningEntries,...publicRecoveryEntries,...citationRestoredEntries,...newPhraseEntries,...followupEntries,...gscRecoveryEntries,...googleAiRecoveryEntries,...legacyRecoveryEntries,...contextRecoveryEntries].map(entry=>workplaceEntryOverrides[entry[0]]||phraseEntryOverrides[entry[0]]||entry);
 export const categories = ["text","slang","social","gaming","work","phrases"];
 export const preferred = ["BW","JS","QTY","FTF","YH","OP","TTYL","NTM","NM","TBR","TLDR","WBU","MK","PPL","TBT","BRB"];
