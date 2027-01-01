@@ -366,6 +366,316 @@
       "source": "/asap-mean-in-text/",
       "destination": "/asap-meaning/",
       "permanent": true
+    },
+    {
+      "source": "/304-meaning-in-text/",
+      "destination": "/304-slang-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/bbl-slang-meaning/",
+      "destination": "/what-is-bbl-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/bjk-meaning-slang/",
+      "destination": "/bjk-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/cfs-meaning-in-slang/",
+      "destination": "/what-does-cfs-mean-in-texting/",
+      "permanent": true
+    },
+    {
+      "source": "/cya-mean-in-text/",
+      "destination": "/cya-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/dws-mean-in-slang/",
+      "destination": "/dws-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/eta-mean-in-text/",
+      "destination": "/eta-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/faf-meaning-slang/",
+      "destination": "/faf-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/fmp-slang-meaning/",
+      "destination": "/fmp-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/ft-meaning-in-text/",
+      "destination": "/ft-mean-in-text-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/gc-meaning/",
+      "destination": "/gc-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/gts-meaning-in-text/",
+      "destination": "/gts-meaning-in-text-2/",
+      "permanent": true
+    },
+    {
+      "source": "/hmu-mean-in-text/",
+      "destination": "/hmu-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/hmu-meaning-in-text/",
+      "destination": "/hmu-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/ig-mean-in-text/",
+      "destination": "/ig-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/ig-meaning-in-text/",
+      "destination": "/ig-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/ikr-meaning/",
+      "destination": "/ikr-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/mk-mean-in-slang/",
+      "destination": "/mk-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/npc-meaning/",
+      "destination": "/npc-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/ntn-meaning-in-slang/",
+      "destination": "/what-does-ntn-mean-in-text-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/ofc-meaning-in-text/",
+      "destination": "/ofc-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/oms-meaning-in-chat/",
+      "destination": "/oms-text-mean/",
+      "permanent": true
+    },
+    {
+      "source": "/oms-text-meaning/",
+      "destination": "/oms-text-mean/",
+      "permanent": true
+    },
+    {
+      "source": "/rizz-mean-in-slang/",
+      "destination": "/rizz-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/sb-meaning/",
+      "destination": "/sb-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/snow-bunny-mean-in-slang/",
+      "destination": "/snow-bunny-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/snow-bunny-meaning-slang/",
+      "destination": "/snow-bunny-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/spwm-meaning-slang/",
+      "destination": "/spwm-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/stfu-mean-in-text/",
+      "destination": "/what-does-stfu-mean-in-texting/",
+      "permanent": true
+    },
+    {
+      "source": "/stg-mean-in-text/",
+      "destination": "/stg-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/syau-mean-in-slang/",
+      "destination": "/syau-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/tbh-meaning-in-text/",
+      "destination": "/meaning-of-tbh-in-instagram/",
+      "permanent": true
+    },
+    {
+      "source": "/the-meaning-of-otw/",
+      "destination": "/otw-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/ttyl-meaning-in-text/",
+      "destination": "/ttyl-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-304-mean/",
+      "destination": "/304-slang-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-304-meaning/",
+      "destination": "/304-slang-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-asap-mean-in-text/",
+      "destination": "/asap-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-asl-mean-in-text/",
+      "destination": "/asl-mean-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-dws-mean-in-slang/",
+      "destination": "/dws-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-eta-mean-in-text/",
+      "destination": "/eta-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-ffs-mean/",
+      "destination": "/ffs-mean-texting-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-foid-mean-in-slang/",
+      "destination": "/foid-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-ftf-mean-in-slang/",
+      "destination": "/ftf-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-fwn-mean-in-slang/",
+      "destination": "/fwn-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-gts-mean/",
+      "destination": "/gts-meaning-in-text-2/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-hru-mean/",
+      "destination": "/hru-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-hyd-mean/",
+      "destination": "/hyd-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-hyw-mean/",
+      "destination": "/hyw-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-jsp-mean-on-instagram/",
+      "destination": "/jsp-mean-on-instagram/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-km-mean-in-slang/",
+      "destination": "/km-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-mk-mean-in-slang/",
+      "destination": "/mk-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-moots-mean-in-text/",
+      "destination": "/moots-mean-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-otw-mean/",
+      "destination": "/otw-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-rizz-mean-in-slang/",
+      "destination": "/rizz-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-smdh-mean-in-text/",
+      "destination": "/smdh-mean-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-stfu-mean/",
+      "destination": "/what-does-stfu-mean-in-texting/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-sym-mean-in-slang/",
+      "destination": "/sym-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-sys-mean-in-slang/",
+      "destination": "/sys-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-tht-mean-in-slang/",
+      "destination": "/tht-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/wtv-mean-in-text/",
+      "destination": "/wtv-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/wwa-mean-in-text-slang/",
+      "destination": "/wwa-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/wya-mean-in-text/",
+      "destination": "/wya-meaning-in-text/",
+      "permanent": true
     }
   ]
 }
