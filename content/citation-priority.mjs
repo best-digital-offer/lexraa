@@ -16,7 +16,7 @@ export const citationPriority={
  ["The BEV needs a charging stop.","The topic is a battery electric vehicle, not a drink."],
  ["Bev is meeting us at the station.","Bev is being used as a person's name."]],
  answer:["Does a BEV have the same powertrain as an HEV?","No. BEV refers to a battery-powered all-electric vehicle; HEV is a hybrid with a combustion engine and an electric motor. PHEV is a plug-in hybrid. The automotive terms are not derived from beverage."],related:["QTY","MMS","DSL"]},
- DT:{refs:[source("Dictionary.com — DT, including double tap and other readings","https://www.dictionary.com/browse/dt"),source("ProperSlang — reported down-to use (informal glossary; contains mature terms)","https://properslang.com/define/dt")],contexts:[
+ DT:{refs:[source("Dictionary.com — DT, including double tap and other readings","https://www.dictionary.com/browse/dt"),source("ProperSlang — reported down-to use (informal glossary; contains mature terms)","https://properslang.com/define/dt"),source("ASHA — d/t in documentation","https://www.asha.org/practice-portal/professional-issues/documentation-in-health-care/common-medical-abbreviations")],contexts:[
  ["DT play a round after dinner?","A possible invitation: are you down to play? The expansion is reported in informal slang glossaries, not a universal rule."],
  ["DT the photo if you like it.","In a social-media instruction, double tap is another documented reading."],
  ["DT","Without a topic, the initials are ambiguous."]],

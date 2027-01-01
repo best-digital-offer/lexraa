@@ -45,7 +45,7 @@ export const contextNavigation={
  TOC:nav(['QTY','FYI','TBD'],work,read),XO:nav(['ILY','IMY','TYSM'],etiquette,read),
  DW:nav(['YW','NVM','TYT'],etiquette,plans),GC:nav(['DM','CFS','IG'],social,read),IMAO:nav(['IMHO','TBH','JS'],etiquette,read),
  IMS:nav(['IMHO','NVM','WYM'],read),Moots:nav(['IG','DM','OOMF'],social,slangGuide),Noob:nav(['AFK','OP','NPC'],learn,slangGuide),
- OMS:nav(['QTY','TOC','SSA'],work,read),OWO:nav(['LOL','XD','Rizz'],'emoji-meaning-and-context',slangGuide),
+ BIL:nav(['DM','IRL','ILY'],read,etiquette),OMS:nav(['QTY','TOC','SSA','ETA'],work,read),OWO:nav(['LOL','XD','Rizz'],'emoji-meaning-and-context',slangGuide),
  PH:nav(['SYD','ETA','WYM'],read),PU:nav(['DM','SB','CFS'],social,read),'Stop the cap':nav(['No cap','FR','Bet'],slangGuide),
  SYD:nav(['PH','ETA','WYM'],read),CFS:nav(['GC','DM','IG'],social,privacy),WWA:nav(['WYM','WDYM','CMP'],read),
  YW:nav(['DW','NTY','TYSM'],etiquette,read),'304':nav(['DNI','WYM','SFW'],sensitive,read),ASL:nav(['DNI','WYA','DM'],privacy,read),

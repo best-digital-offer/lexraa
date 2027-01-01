@@ -1,3 +1,4 @@
+import {ctrContextLessons,ctrContextTranslations,ctrContextAliases} from "../content/ctr-context-lessons.mjs";
 import {googleAiLessons,googleAiTranslations} from "../content/google-ai-recovery.mjs";
 import {organicSearchLessons,organicSearchTranslations} from "../content/organic-search-lessons.mjs";
 import {januaryCtrLessons,januaryCtrTranslations} from "../content/january-ctr-lessons.mjs";
@@ -30,13 +31,13 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
   }
-  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update","NTM","YTP","WYW","IBK","EMA","IMS"].includes(term)){
+  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update","NTM","YTP","WYW","IBK","EMA","IMS","DT","BIL","OMS"].includes(term)){
    for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
   }
   count++;
  }
 }
-assert.equal(count,419);
+assert.equal(count,469);
 assert.equal(Object.values(januaryCtrLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),51);
 assert.equal(Object.keys(januaryCtrTranslations).length,16);
 for(const [locale,items] of Object.entries(januaryCtrTranslations)){
@@ -86,7 +87,7 @@ for(const [l,items] of Object.entries(ctrPHTranslations)){
  assert(html.includes("https://www.census.gov/foreign-trade/schedules/c/countrycodes.html"),l+" PH country code citation");
 }
 assert(!readFileSync("dist"+path("en",slugByTerm.get("NVM"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
-console.log("Verified 419 targeted pages (51 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+console.log("Verified 469 targeted pages (51 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
 assert.equal(Object.values(googleAiLessons).reduce((n,items)=>n+Object.keys(items).length,0),51);
 assert.equal(Object.values(googleAiTranslations).reduce((n,items)=>n+Object.keys(items).length,0),47);
 const newSources={IBK:"https://www.netlingo.com/word/ibk.php",EMA:"https://slang.net/meaning/ema",IMS:"https://slang.net/meaning/ims"};
@@ -103,3 +104,20 @@ for(const locale of Object.keys(locales)){
  }
 }
 console.log("Google AI recovery: 51 source-checked localized lessons, 47 added translations and 17 IBK ad safeguards.");
+
+assert.equal(Object.values(ctrContextLessons).reduce((n,items)=>n+Object.keys(items).length,0),51);
+assert.equal(Object.values(ctrContextTranslations).reduce((n,items)=>n+Object.keys(items).length,0),32);
+const contextRefs={DT:"https://www.asha.org/practice-portal/professional-issues/documentation-in-health-care/common-medical-abbreviations",BIL:"https://dictionary.cambridge.org/dictionary/english/brother-in-law",OMS:"https://www.ibm.com/think/topics/order-management"};
+const omsRefs={fr:"https://www.who.int/fr/about",es:"https://www.who.int/es/about",pt:"https://www.paho.org/pt/quem-somos",it:"https://www.salute.gov.it/new/it/tema/antibiotico-resistenza/glossario-o/"};
+for(const l of Object.keys(locales)){
+ const search=readFileSync("dist/"+(l==="en"?"":l+"/")+"search/index.html","utf8");
+ const data=JSON.parse(search.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ for(const term of ["DT","BIL","OMS"]){
+  const url=path(l,slugByTerm.get(term)),html=readFileSync("dist"+url+"index.html","utf8");
+  assert(html.includes(contextRefs[term]),url+" context reference");
+  assert(ctrContextAliases[l][term].every(alias=>data.entries.find(e=>e.path===url)?.aliases.includes(alias)),url+" search aliases");
+  for(const content of Object.values(ctrContextTranslations[l]?.[term]||{}))assert(html.includes(esc(content)),url+" new localized definition");
+  if(term==="OMS"&&omsRefs[l])assert(html.includes(omsRefs[l]),url+" local organization reference");
+ }
+}
+console.log("Verified 51 DT/BIL/OMS lessons, 32 new localized entries and evidence links.");

@@ -1,3 +1,4 @@
+import {ctrContextLessons} from "./ctr-context-lessons.mjs";
 import {googleAiLessons} from "./google-ai-recovery.mjs";
 import {organicSearchLessons} from "./organic-search-lessons.mjs";
 import {aiPerformanceLessons} from "./ai-performance-lessons.mjs";
@@ -70,5 +71,6 @@ export const searchIntentLessons=Object.fromEntries(Object.keys(apology).map(loc
  ...organicSearchLessons[locale],
  ...januaryCtrLessons[locale],
  ...(locale==="en"?english:{}),
- ...googleAiLessons[locale]
+ ...googleAiLessons[locale],
+ ...ctrContextLessons[locale]
 }]));
