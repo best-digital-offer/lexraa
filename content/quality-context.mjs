@@ -1,3 +1,4 @@
+import {contextRecoveryContext,contextRecoveryNavigation} from "./legacy-context-recovery.mjs";
 import {legacyRecoveryContext,legacyRecoveryNavigation} from "./legacy-indexing-recovery.mjs";
 import {gscRecoveryContext,gscRecoveryNavigation} from "./gsc-historical-recovery.mjs";
 // Original context examples and practical distinctions for short, established entries.
@@ -8,6 +9,7 @@ const item=(ref,examples,answer)=>({refs:[ref],examples,answer});
 export const qualityContext={
  ...gscRecoveryContext,
  ...legacyRecoveryContext,
+ ...contextRecoveryContext,
  IRL:item(slang('IRL'),[['We can discuss the rules in the forum, then try the board game IRL.','The writer contrasts an online discussion with an in-person activity.'],['Have you met them IRL or only in the group chat?','The question is about whether the people have met offline.']],['Is IRL the same as offline?','Often, but IRL emphasizes the contrast with an online or virtual setting. People can still use their phones during an IRL meeting. Say “in person” if you specifically mean physically meeting.']),
  OFC:item(slang('OFC'),[['Could you check my draft? — OFC, send it over.','An affirmative answer to a request.'],['You already saved a copy, right? — ofc.','A short confirmation; punctuation and the relationship may affect the tone.']],['OFC versus FS','Both may confirm agreement. OFC can signal that the request is expected or welcome; FS stresses certainty. In a formal message, write out your answer.']),
  GM:item(slang('GM'),[['GM! Ready for our Saturday walk?','A morning greeting followed by a separate question.'],['GM, team. Thanks for yesterday’s help.','A friendly opening to a group chat.']],['Does GM always mean good morning?','No. A business title may refer to a general manager, while gaming communities can use GM for a game master or a good match. A greeting at the start of a message supports good morning.']),
@@ -38,6 +40,7 @@ const nav=(terms,...guides)=>({terms,guides});
 export const contextNavigation={
  ...gscRecoveryNavigation,
  ...legacyRecoveryNavigation,
+ ...contextRecoveryNavigation,
  BW:nav(['YW','TYT','QTY'],read),HN:nav(['OP','JS','WYM'],read,social),Bev:nav(['QTY','MMS','DSL'],read),
  DT:nav(['WYD','WYM','FS'],read,plans),YH:nav(['OFC','FS','MK'],etiquette,plans),TTYL:nav(['GTG','BRB','CYA'],etiquette,plans),
  NTN:nav(['NM','NVM','NTY'],read),DSL:nav(['MMS','DLT','CMP'],read),FMP:nav(['WYM','CMP','WWA'],read),

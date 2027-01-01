@@ -701,6 +701,16 @@
       "source": "/what-is-the-meaning-of-hbu/",
       "destination": "/hby-meaning-in-text/",
       "permanent": true
+    },
+    {
+      "source": "/ltr-mean-in-dating/",
+      "destination": "/ltr-meaning-in-dating/",
+      "permanent": true
+    },
+    {
+      "source": "/smh-meaning-in-tex/",
+      "destination": "/smh-meaning-in-text/",
+      "permanent": true
     }
   ]
 }
