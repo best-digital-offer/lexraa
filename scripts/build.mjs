@@ -1,3 +1,4 @@
+import {ctrContextAliases} from "../content/ctr-context-lessons.mjs";
 import {gscRecoveryAliases} from "../content/gsc-historical-recovery.mjs";
 import {homeValue} from "../content/home-value.mjs";
 import {toolEditorial} from "../content/tool-editorial.mjs";
@@ -187,7 +188,7 @@ const entryTitle=(l,e,enh=entryEnhancement(l,e))=>enh.title||workplaceCopy[l]?.[
 const pageData=(l,safe=false)=>({entries:entriesByLang[l].filter(e=>!safe||!e.reviewRequired).map(e=>{
  const {term,full,meaning,path,title}=e;
  const previous=publicRecoveryAliases[term]?[...publicRecoveryAliases[term],...(title?[title]:[])]:term==="Hmm"&&l==="en"?["hm","hm meaning in text","hmm meaning in chat","hm vs hmm","hmm meaning in text"]:citationPriorityAliases[term]?[...citationPriorityAliases[term],...(title?[title]:[]),...(languageLearningAliases[l]?.[term]||[])]:languageLearningAliases[l]?.[term]||[];
- return {term,full,meaning,path,aliases:[...new Set([...previous,...(gscRecoveryAliases[term]||[]),entryTitle(l,e)])]};
+ return {term,full,meaning,path,aliases:[...new Set([...previous,...(gscRecoveryAliases[term]||[]),...(ctrContextAliases[l]?.[term]||[]),entryTitle(l,e)])]};
 })});
 
 function homeLesson(l){

@@ -198,7 +198,8 @@ export const authorityEvidence = {
       [
         "Collins Dictionary — BIL",
         "https://www.collinsdictionary.com/dictionary/english/bil"
-      ]
+      ],
+      ["Cambridge Dictionary — brother-in-law and family relationships","https://dictionary.cambridge.org/dictionary/english/brother-in-law"]
     ],
     "note": ""
   },
