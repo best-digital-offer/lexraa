@@ -10,6 +10,7 @@ import {qualityContext,contextNavigation,guideQualityTerms} from "../content/qua
 import {hubMetadata,glossarySearchSnippets,bwLocaleExamples} from "../content/seo-metadata.mjs";
 import {bwLegacySections} from "../content/ctr-priority-lessons.mjs";
 import {searchIntentLessons} from "../content/search-intent-lessons.mjs";
+import {historicalChatSearchAliases} from "../content/historical-chat-search.mjs";
 import {citationInventory} from "./citation-audit.mjs";
 import {followupPriority,followupEnglish,followupAliases} from "../content/citation-followup.mjs";
 import {workplaceTopics,workplaceByTerm,workplaceRefs} from "../content/workplace-topics.mjs";
@@ -190,7 +191,7 @@ const entryTitle=(l,e,enh=entryEnhancement(l,e))=>enh.title||workplaceCopy[l]?.[
 const pageData=(l,safe=false)=>({entries:entriesByLang[l].filter(e=>!safe||!e.reviewRequired).map(e=>{
  const {term,full,meaning,path,title}=e;
  const previous=publicRecoveryAliases[term]?[...publicRecoveryAliases[term],...(title?[title]:[])]:term==="Hmm"&&l==="en"?["hm","hm meaning in text","hmm meaning in chat","hm vs hmm","hmm meaning in text"]:citationPriorityAliases[term]?[...citationPriorityAliases[term],...(title?[title]:[]),...(languageLearningAliases[l]?.[term]||[])]:languageLearningAliases[l]?.[term]||[];
- return {term,full,meaning,path,aliases:[...new Set([...previous,...(gscRecoveryAliases[term]||[]),...(legacyRecoveryAliases[term]||[]),...(contextRecoveryAliases[term]||[]),...(ctrContextAliases[l]?.[term]||[]),entryTitle(l,e)])]};
+ return {term,full,meaning,path,aliases:[...new Set([...previous,...(gscRecoveryAliases[term]||[]),...(legacyRecoveryAliases[term]||[]),...(contextRecoveryAliases[term]||[]),...(ctrContextAliases[l]?.[term]||[]),...(searchIntentLessons[l]?.[term]?.title?[searchIntentLessons[l][term].title]:[]),...(historicalChatSearchAliases[l]?.[term]||[]),entryTitle(l,e)])]};
 })});
 
 function homeLesson(l){
