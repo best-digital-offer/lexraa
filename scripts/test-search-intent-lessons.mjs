@@ -1,3 +1,4 @@
+import {googleAiLessons,googleAiTranslations} from "../content/google-ai-recovery.mjs";
 import {organicSearchLessons,organicSearchTranslations} from "../content/organic-search-lessons.mjs";
 import {januaryCtrLessons,januaryCtrTranslations} from "../content/january-ctr-lessons.mjs";
 import {aiPerformanceLessons,aiPerformanceTranslations} from "../content/ai-performance-lessons.mjs";
@@ -29,13 +30,13 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
   }
-  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update","NTM","YTP","WYW"].includes(term)){
+  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update","NTM","YTP","WYW","IBK","EMA","IMS"].includes(term)){
    for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
   }
   count++;
  }
 }
-assert.equal(count,368);
+assert.equal(count,419);
 assert.equal(Object.values(januaryCtrLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),51);
 assert.equal(Object.keys(januaryCtrTranslations).length,16);
 for(const [locale,items] of Object.entries(januaryCtrTranslations)){
@@ -85,4 +86,20 @@ for(const [l,items] of Object.entries(ctrPHTranslations)){
  assert(html.includes("https://www.census.gov/foreign-trade/schedules/c/countrycodes.html"),l+" PH country code citation");
 }
 assert(!readFileSync("dist"+path("en",slugByTerm.get("NVM"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
-console.log("Verified 368 targeted pages (51 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+console.log("Verified 419 targeted pages (51 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+assert.equal(Object.values(googleAiLessons).reduce((n,items)=>n+Object.keys(items).length,0),51);
+assert.equal(Object.values(googleAiTranslations).reduce((n,items)=>n+Object.keys(items).length,0),47);
+const newSources={IBK:"https://www.netlingo.com/word/ibk.php",EMA:"https://slang.net/meaning/ema",IMS:"https://slang.net/meaning/ims"};
+for(const locale of Object.keys(locales)){
+ for(const term of ["IBK","EMA","IMS"]){
+  const url=path(locale,slugByTerm.get(term));
+  const html=readFileSync("dist"+url+"index.html","utf8");
+  assert(html.includes(newSources[term]),url+" source citation");
+  for(const field of Object.values(googleAiTranslations[locale]?.[term]||{}))assert(html.includes(esc(field)),url+" localized definition");
+  if(term==="IBK"){
+   assert(html.includes('content="review-required"'),url+" ad review");
+   assert(!html.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"),url+" ad excluded");
+  }
+ }
+}
+console.log("Google AI recovery: 51 source-checked localized lessons, 47 added translations and 17 IBK ad safeguards.");

@@ -1,3 +1,4 @@
+import {googleAiTranslations} from "./google-ai-recovery.mjs";
 import {organicSearchTranslations} from "./organic-search-lessons.mjs";
 import {januaryCtrTranslations} from "./january-ctr-lessons.mjs";
 import {aiPerformanceTranslations} from "./ai-performance-lessons.mjs";
@@ -240,3 +241,5 @@ for(const [locale,items] of Object.entries(organicSearchTranslations))for(const 
 
 // YTP and WYW were English-only; keep existing NTM definitions intact.
 for(const [locale,items] of Object.entries(januaryCtrTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("January CTR translation collision: "+locale+" "+term);translations[locale][term]=copy;}
+
+for(const [locale,items] of Object.entries(googleAiTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("Google AI translation collision: "+locale+" "+term);translations[locale][term]=copy;}

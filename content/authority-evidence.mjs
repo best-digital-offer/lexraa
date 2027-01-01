@@ -1,6 +1,7 @@
 // Source-backed editorial audit, 29 December 2026. Sources support only the labeled sense.
 // Unresolved entries deliberately contain no misleading reference links.
 export const authorityEvidence = {
+  "IBK": {"status":"limited","refs":[["NetLingo — IBK reported meaning","https://www.netlingo.com/word/ibk.php"]],"note":"A specialist internet glossary records this insulting expansion; this is limited evidence, not proof of common usage. Context is necessary, and neutral descriptions of user errors are preferable."},
   "NTM": {
     "status": "limited",
     "refs": [
