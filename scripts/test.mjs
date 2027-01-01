@@ -839,3 +839,33 @@ for(const [term,aliases] of Object.entries(gscRecoveryAliases)){
  assert(data.entries.some(e=>e.term===term&&aliases.every(a=>e.aliases.includes(a))),term+' legacy query alias');
 }
 console.log('PASS: 13 historical English routes, 64 localized routes, 15 exact redirects, search aliases, references and ad-review exclusions.');
+
+// Jan 1 Search Console historical exclusions: only equivalent, existing destinations.
+const gscJanuaryRedirects = {
+  "/what-faf-meaning-slang/": "/faf-meaning-in-slang/",
+  "/hyd-mean-texting/": "/hyd-meaning/",
+  "/asl-meaning-in-text/": "/asl-mean-in-text/",
+  "/ft-in-text-the-meaning/": "/ft-mean-in-text-slang/",
+  "/gg-meaning-in-slang/": "/gg-meaning/",
+  "/what-does-ac-mean/": "/ac-meaning-in-text/",
+  "/stop-the-cap-mean/": "/stop-the-cap-meaning/",
+  "/what-does-mukbang-meaning/": "/mukbang-meaning/",
+  "/what-does-opp-meaning/": "/opp-meaning/",
+  "/what-does-ofc-stand-for/": "/ofc-meaning/",
+  "/fs-meaning/": "/fs-meaning-in-text/",
+  "/asap-mean-in-text/": "/asap-meaning/"
+};
+const englishSitemapForRedirects=readFileSync(path.join(root,'sitemap-en.xml'),'utf8');
+for(const [source,destination] of Object.entries(gscJanuaryRedirects)){
+ const matching=redirectConfig.filter(r=>r.source===source);
+ assert.equal(matching.length,1,source+' a single redirect');
+ assert(matching[0].permanent&&matching[0].destination===destination,source+' direct permanent redirect');
+ assert(!redirectConfig.some(r=>r.source===destination),destination+' no redirect chain');
+ assert(!existsSync(path.join(root,source,'index.html')),source+' no duplicate');
+ const html=readFileSync(path.join(root,destination,'index.html'),'utf8');
+ assert(html.includes('<link rel="canonical" href="https://www.lexraa.com'+destination+'"'),destination+' self canonical');
+ assert(html.includes('<meta name="robots" content="index, follow"'),destination+' indexable');
+ assert(englishSitemapForRedirects.includes('<loc>https://www.lexraa.com'+destination+'</loc>'),destination+' sitemap');
+ assert(!englishSitemapForRedirects.includes('<loc>https://www.lexraa.com'+source+'</loc>'),source+' not a sitemap URL');
+}
+console.log('PASS: 12 historical GSC URL variants have unique direct redirects to indexable canonical pages.');

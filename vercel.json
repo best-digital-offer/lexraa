@@ -306,6 +306,66 @@
       "source": "/ft-mean-in-text/",
       "destination": "/ft-mean-in-text-slang/",
       "permanent": true
+    },
+    {
+      "source": "/what-faf-meaning-slang/",
+      "destination": "/faf-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/hyd-mean-texting/",
+      "destination": "/hyd-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/asl-meaning-in-text/",
+      "destination": "/asl-mean-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/ft-in-text-the-meaning/",
+      "destination": "/ft-mean-in-text-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/gg-meaning-in-slang/",
+      "destination": "/gg-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-ac-mean/",
+      "destination": "/ac-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/stop-the-cap-mean/",
+      "destination": "/stop-the-cap-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-mukbang-meaning/",
+      "destination": "/mukbang-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-opp-meaning/",
+      "destination": "/opp-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-ofc-stand-for/",
+      "destination": "/ofc-meaning/",
+      "permanent": true
+    },
+    {
+      "source": "/fs-meaning/",
+      "destination": "/fs-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/asap-mean-in-text/",
+      "destination": "/asap-meaning/",
+      "permanent": true
     }
   ]
 }
