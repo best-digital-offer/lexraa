@@ -1,3 +1,4 @@
+import {legacyRecoveryTranslations} from "./legacy-indexing-local.mjs";
 import {ctrContextTranslations} from "./ctr-context-lessons.mjs";
 import {googleAiTranslations} from "./google-ai-recovery.mjs";
 import {organicSearchTranslations} from "./organic-search-lessons.mjs";
@@ -246,3 +247,5 @@ for(const [locale,items] of Object.entries(januaryCtrTranslations))for(const [te
 for(const [locale,items] of Object.entries(googleAiTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("Google AI translation collision: "+locale+" "+term);translations[locale][term]=copy;}
 
 for(const [locale,items] of Object.entries(ctrContextTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("CTR context translation collision: "+locale+" "+term);translations[locale][term]=copy;}
+
+for(const [locale,items] of Object.entries(legacyRecoveryTranslations))for(const [term,copy] of Object.entries(items)){if(translations[locale][term])throw new Error("Legacy indexing translation collision: "+locale+" "+term);translations[locale][term]=copy;}
