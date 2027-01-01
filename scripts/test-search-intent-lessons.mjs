@@ -1,4 +1,5 @@
 import {organicSearchLessons,organicSearchTranslations} from "../content/organic-search-lessons.mjs";
+import {januaryCtrLessons,januaryCtrTranslations} from "../content/january-ctr-lessons.mjs";
 import {aiPerformanceLessons,aiPerformanceTranslations} from "../content/ai-performance-lessons.mjs";
 import {ctrPriorityLessons,ctrPHTranslations,bwLegacySections} from "../content/ctr-priority-lessons.mjs";
 import assert from "node:assert/strict";
@@ -28,13 +29,28 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
   }
-  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update"].includes(term)){
+  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update","NTM","YTP","WYW"].includes(term)){
    for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
   }
   count++;
  }
 }
-assert.equal(count,317);
+assert.equal(count,368);
+assert.equal(Object.values(januaryCtrLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),51);
+assert.equal(Object.keys(januaryCtrTranslations).length,16);
+for(const [locale,items] of Object.entries(januaryCtrTranslations)){
+ assert.deepEqual(Object.keys(items).sort(),["WYW","YTP"]);
+ for(const [term,copy] of Object.entries(items)){
+  const html=readFileSync("dist"+path(locale,slugByTerm.get(term))+"index.html","utf8");
+  for(const content of Object.values(copy))assert(html.includes(esc(content)),locale+" "+term+" localized definition");
+  const source=term==="YTP"?"https://cinergie.unibo.it/article/view/7382":"https://www.urdupoint.com/dictionary/slang/6480/wyw.html";
+  assert(html.includes(source),locale+" "+term+" source");
+ }
+}
+for(const locale of Object.keys(locales)){
+ const html=readFileSync("dist"+path(locale,slugByTerm.get("NTM"))+"index.html","utf8");
+ assert(html.includes("https://www.thelocal.fr/20230906/french-word-of-the-day-ntm"),locale+" NTM French usage citation");
+}
 assert.equal(Object.values(organicSearchLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),85);
 assert.equal(Object.keys(organicSearchTranslations).length,16);
 for(const [l,items] of Object.entries(organicSearchTranslations)){
@@ -69,4 +85,4 @@ for(const [l,items] of Object.entries(ctrPHTranslations)){
  assert(html.includes("https://www.census.gov/foreign-trade/schedules/c/countrycodes.html"),l+" PH country code citation");
 }
 assert(!readFileSync("dist"+path("en",slugByTerm.get("NVM"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
-console.log("Verified 317 targeted pages (85 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+console.log("Verified 368 targeted pages (51 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");

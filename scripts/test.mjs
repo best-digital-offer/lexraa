@@ -1,4 +1,5 @@
 import {organicSearchTranslations} from "../content/organic-search-lessons.mjs";
+import {januaryCtrTranslations} from "../content/january-ctr-lessons.mjs";
 import {aiPerformanceTranslations} from "../content/ai-performance-lessons.mjs";
 import {ctrPHTranslations} from "../content/ctr-priority-lessons.mjs";
 import {gscRecoveryTranslations} from "../content/gsc-historical-local.mjs";
@@ -74,7 +75,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length+Object.keys(internationalTranslations[l]||{}).length+Object.keys(chatQuestionTranslations[l]||{}).length+Object.keys(gscRecoveryTranslations[l]||{}).length+Object.keys(ctrPHTranslations[l]||{}).length+Object.keys(aiPerformanceTranslations[l]||{}).length+Object.keys(organicSearchTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length+Object.keys(internationalTranslations[l]||{}).length+Object.keys(chatQuestionTranslations[l]||{}).length+Object.keys(gscRecoveryTranslations[l]||{}).length+Object.keys(ctrPHTranslations[l]||{}).length+Object.keys(aiPerformanceTranslations[l]||{}).length+Object.keys(organicSearchTranslations[l]||{}).length+Object.keys(januaryCtrTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
