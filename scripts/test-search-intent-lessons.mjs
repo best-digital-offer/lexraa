@@ -27,7 +27,8 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
   assert(html.includes('<link rel="canonical" href="'+base+url+'"'),url+" canonical");
   assert(sitemap.includes("<loc>"+base+url+"</loc>"),url+" sitemap");
   assert(html.includes('class="entry-reading search-intent-examples"'),url+" example section");
-  assert(html.includes("<h2>"+esc(lesson.heading)+"</h2>"),url+" localized heading");
+  const headingTexts=[...html.matchAll(/<h2(?: id="[^"]+")?>((?:<span id="[^"]+"><\/span>)*[^<]*)<\/h2>/g)].map(([,text])=>text.replace(/<span id="[^"]+"><\/span>/g,""));
+  assert(headingTexts.includes(esc(lesson.heading)),url+" localized heading");
   for(const [example,explanation] of lesson.examples){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
