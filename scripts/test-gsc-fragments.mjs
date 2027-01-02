@@ -42,4 +42,4 @@ assert.equal(addedIds.length,40);
 assert.equal(anchors,52);
 assert.equal(inventory.paths.length,211);
 assert.equal(direct+redirected+deferred,211);
-console.log('PASS: '+anchors+' exact historical search fragments (40 restored), '+direct+' direct canonical legacy paths, '+redirected+' permanent redirects, '+deferred+' intentionally deferred paths; no host migration or sitemap expansion.');
+console.log('PASS: '+anchors+' exact historical search fragments (40 restored), '+direct+' direct canonical legacy paths, '+redirected+' permanent redirects, '+deferred+' intentionally deferred paths; canonical historical URL coverage verified.');
