@@ -755,6 +755,36 @@
       "source": "/xo-meaning-in-chat/",
       "destination": "/xo-mean-in-chat/",
       "permanent": true
+    },
+    {
+      "source": "/ml-mean-in-text/",
+      "destination": "/ml-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/ml-mean-in-chat/",
+      "destination": "/ml-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-ml-mean-in-chat/",
+      "destination": "/ml-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/ml-meaning-in-chat/",
+      "destination": "/ml-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-hb-mean/",
+      "destination": "/hb-mean-texting-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-ptl-mean/",
+      "destination": "/ptl-meaning-in-chat/",
+      "permanent": true
     }
   ]
 }
