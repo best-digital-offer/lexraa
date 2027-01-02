@@ -1,3 +1,4 @@
+import {lwkCopy,lwkExample} from "../content/historical-demand-phase4-local.mjs";
 import {historicalIntentLessons,historicalIntentTranslations} from "../content/historical-intent-lessons.mjs";
 import {contextRecoveryEntries,contextRecoveryContext,contextRecoveryRedirects,contextRecoveryAliases} from "../content/legacy-context-recovery.mjs";
 import {contextRecoveryTranslations} from "../content/legacy-context-local.mjs";
@@ -930,7 +931,7 @@ for(const [source,destination] of Object.entries(legacyRecoveryRedirects)){
 console.log("PASS: 136 historical recovery entries across 17 languages, references, search aliases, hreflang and 5 permanent redirects.");
 
 // Context recovery:  original entries across all language editions.
-assert.equal(contextRecoveryEntries.length,19);
+assert.equal(contextRecoveryEntries.length,22);
 assert.equal(Object.keys(contextRecoveryTranslations).length,16);
 for(const [term,slug] of contextRecoveryEntries){
  for(const l of Object.keys(locales)){
@@ -957,7 +958,7 @@ for(const [source,destination] of Object.entries(contextRecoveryRedirects)){
  assert(englishSitemapForRedirects.includes("<loc>https://www.lexraa.com"+destination+"</loc>"),destination+" canonical sitemap");
  assert(!englishSitemapForRedirects.includes("<loc>https://www.lexraa.com"+source+"</loc>"),source+" no alias in sitemap");
 }
-console.log("PASS: 323 context recovery entries across 17 languages, references, search aliases, hreflang and 19 permanent redirects.");
+console.log("PASS: 374 context recovery entries across 17 languages, references, search aliases, hreflang and 22 permanent redirects.");
 
 for(const l of Object.keys(locales)){
  const prefix=l==='en'?'/':'/'+l+'/';
@@ -976,3 +977,14 @@ for(const l of Object.keys(locales)){
  assert(safety.includes('content="review-required"')&&!safety.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),l+' Doxxed review and ad exclusion');
 }
 console.log('PASS: 68 localized comparison sections, guide links, and Doxxed review safeguards.');
+
+for(const l of Object.keys(locales)){
+ const prefix=l==='en'?'/':'/'+l+'/';
+ const lowPath=prefix+'low-key-meaning-slang/';
+ const html=readFileSync(path.join(root,lowPath,'index.html'),'utf8');
+ const data=JSON.parse(readFileSync(path.join(root,prefix,'search/index.html'),'utf8').match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
+ assert(html.includes(escapeHtml(lwkExample))&&html.includes(escapeHtml(lwkCopy[l])),lowPath+' explicit local LWK explanation');
+ assert(html.includes('https://www.dexerto.com/entertainment/what-does-lwk-mean-on-tiktok-2166231/'),lowPath+' LWK source');
+ assert(data.entries.some(e=>e.path===lowPath&&contextRecoveryAliases['Low-key'].every(a=>e.aliases.includes(a))),lowPath+' LWK aliases');
+}
+console.log('PASS: LWK explanation, sources and search aliases on all 17 low-key editions; exact historical variants consolidated.');
