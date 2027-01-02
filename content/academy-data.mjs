@@ -1,5 +1,5 @@
 // Original English-learning material. Levels describe these exercises, not certified CEFR levels.
-import {studyData} from './study-tools.mjs';
+import {studyData} from './study-data.mjs';
 // [word, full original sentence with blank, three distractors]
 const vocabularyRows=[
  ['happy','Mia felt ___ when she heard the good news.','empty|salty|wooden'],

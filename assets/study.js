@@ -67,6 +67,8 @@ on('next',()=>{pos++;render();});
 on('reveal',()=>{if(locked||kind!==1)return;explain(question,t.meaning);show('reveal',false);show('known');show('review');});
 function mark(known){if(locked||kind!==1||$('known').hidden)return;locked=true;if(known)score++;else missed.push(question);pos++;render();}
 on('known',()=>mark(true));on('review',()=>mark(false));
-on('restart',()=>begin(items));on('missed',()=>{if(missed.length)begin(missed);});
-begin(items);
+const selectedItems=()=>kind===1&&['0','1','2'].includes($('deck').value)?items.filter(w=>w.level===Number($('deck').value)):items;
+if(kind===1)$('deck').addEventListener('change',()=>begin(selectedItems()));
+on('restart',()=>begin(selectedItems()));on('missed',()=>{if(missed.length)begin(missed);});
+begin(selectedItems());
 })();

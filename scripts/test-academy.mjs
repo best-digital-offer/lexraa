@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {academyPaths,academySearch} from '../content/academy-pages.mjs';
 import {academyCopy,verbTips} from '../content/academy-local.mjs';
 import {vocabulary,verbs,verbQuestions,spellingRows} from '../content/academy-data.mjs';
+import {verbGlosses,studyIntent} from '../content/study-discovery.mjs';
 import {locales} from '../content/locales.mjs';
 import {worksheetDiscovery,worksheetHash} from '../content/worksheet-discovery.mjs';
 const code=fs.readFileSync('assets/academy.js','utf8'),langs=Object.keys(locales);
@@ -61,6 +62,18 @@ for(const l of langs){
      if(!mode)assert.equal(new Set(prompts.map(p=>qv.find(q=>q.sentence===p).word)).size,10);x.click('restart');
     }
     assert(html.includes('was / were')&&html.includes('got / gotten'));
+    assert.equal(verbGlosses(l).length,28);assert(verbGlosses(l).every(Boolean));assert.equal(d.academy.verbTable.length,28);
+    assert.equal((html.match(/id="academy-verb-row-/g)||[]).length,28);assert(html.includes('href="'+pre+'/tools/printable-english-worksheets/#worksheet-irregular-verbs"'));
+    assert(!x.$('verb-filter').hidden);
+    for(const query of ['went',verbGlosses(l)[0],'zzzzzzzz','']){
+     x.$('verb-search').value=query;x.$('verb-search').listeners.input();
+     const visible=d.academy.verbTable.filter((_,k)=>!x.$('verb-row-'+k).hidden);
+     if(query==='went')assert(visible.some(row=>row[0]==='go'));
+     else if(query===verbGlosses(l)[0])assert(visible.some(row=>row[0]==='be'));
+     else assert.equal(visible.length,query?0:28);
+     assert(x.$('verb-count').textContent.endsWith(visible.length+' / 28'));
+    }
+    for(const alias of studyIntent[l][1].split(';'))assert(entry.aliases.includes(alias));
    }else{
     for(let mode=0;mode<17;mode++){x.$('sheet').value=String(mode);x.change('sheet');assert.equal(x.$('sheet-items').children.length,mode===4?12:10);assert.equal(x.$('sheet-answer-list').children.length,mode===4?12:10);assert(x.$('sheet-answers').hidden);if(mode===3)assert(x.$('sheet-answer-list').children.some(n=>n.textContent==='got / gotten'));if(mode>=5){const sheet=d.academy.grammarSheets[mode-5];assert.equal(sheet.questions.length,10);assert.equal(new Set(sheet.questions.map(q=>q.sentence)).size,10);assert(html.includes('href="'+pre+'/tools/'+sheet.slug+'/"'));assert.equal(x.$('sheet-title').textContent,sheet.title);assert.deepEqual(x.$('sheet-answer-list').children.map(n=>n.textContent),sheet.questions.map(q=>q.options[q.correct]));}}
     assert.equal(d.academy.sheetKeys.length,17);
