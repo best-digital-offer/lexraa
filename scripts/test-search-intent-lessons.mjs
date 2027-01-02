@@ -33,13 +33,13 @@ for(const [l,lessons] of Object.entries(searchIntentLessons)){
    assert(html.includes('<blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote>'),url+" English illustration");
    assert(html.includes("<p>"+esc(explanation)+"</p>"),url+" localized explanation");
   }
-  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update","NTM","YTP","WYW","IBK","EMA","IMS","DT","BIL","OMS","SYD","RTPS","WYT"].includes(term)){
+  if(["Sorry for the inconvenience","TTYL","HBY","WYM","BW","JS","QTY","PH","OP","NTN","Moots","XO","DLT","YH","FTF","FS","Thank you for your concern","Thank you for the update","NTM","YTP","WYW","IBK","EMA","IMS","DT","BIL","OMS","SYD","RTPS","WYT","WYLL","Low-key","TBD"].includes(term)){
    for(const alt of Object.keys(locales))assert(html.includes('hreflang="'+alt+'" href="'+base+path(alt,slug)+'"'),url+" alternate "+alt);
   }
   count++;
  }
 }
-assert.equal(count,519);
+assert.equal(count,567);
 assert.equal(Object.values(januaryCtrLessons).reduce((sum,items)=>sum+Object.keys(items).length,0),51);
 assert.equal(Object.keys(januaryCtrTranslations).length,16);
 for(const [locale,items] of Object.entries(januaryCtrTranslations)){
@@ -89,7 +89,7 @@ for(const [l,items] of Object.entries(ctrPHTranslations)){
  assert(html.includes("https://www.census.gov/foreign-trade/schedules/c/countrycodes.html"),l+" PH country code citation");
 }
 assert(!readFileSync("dist"+path("en",slugByTerm.get("NVM"))+"index.html","utf8").includes("search-intent-examples"),"Unrelated entries unchanged");
-console.log("Verified 519 targeted pages (51 new or enhanced this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
+console.log("Verified 567 targeted pages (48 new localized editions this batch): localized snippets, visible examples, self-canonicals, sitemap inclusion, indexability and language alternates.");
 assert.equal(Object.values(googleAiLessons).reduce((n,items)=>n+Object.keys(items).length,0),51);
 assert.equal(Object.values(googleAiTranslations).reduce((n,items)=>n+Object.keys(items).length,0),47);
 const newSources={IBK:"https://www.netlingo.com/word/ibk.php",EMA:"https://slang.net/meaning/ema",IMS:"https://slang.net/meaning/ims"};
@@ -124,12 +124,12 @@ for(const l of Object.keys(locales)){
 }
 console.log("Verified 51 DT/BIL/OMS lessons, 32 new localized entries and evidence links.");
 
-assert.equal(Object.values(historicalIntentLessons).reduce((n,items)=>n+Object.keys(items).length,0),51);
-assert.equal(Object.values(historicalIntentTranslations).reduce((n,items)=>n+Object.keys(items).length,0),48);
+assert.equal(Object.values(historicalIntentLessons).reduce((n,items)=>n+Object.keys(items).length,0),99);
+assert.equal(Object.values(historicalIntentTranslations).reduce((n,items)=>n+Object.keys(items).length,0),96);
 for(const l of Object.keys(locales)){
  const search=readFileSync("dist/"+(l==="en"?"":l+"/")+"search/index.html","utf8");
  const data=JSON.parse(search.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
- for(const term of ["SYD","RTPS","WYT"]){
+ for(const term of ["SYD","RTPS","WYT",...(l==="en"?[]:["WYLL","Low-key","TBD"])]){
   const url=path(l,slugByTerm.get(term)),html=readFileSync("dist"+url+"index.html","utf8");
   for(const [,source] of historicalIntentRefs[term])assert(html.includes(source),url+" source");
   assert(historicalIntentAliases[l][term].every(alias=>data.entries.find(e=>e.path===url)?.aliases.includes(alias)),url+" search aliases");
@@ -140,4 +140,4 @@ for(const l of Object.keys(locales)){
   }
  }
 }
-console.log("Verified 51 historical-intent lessons, 48 new localized entries and seven recovered SYD fragments.");
+console.log("Verified 99 historical-intent lessons, 96 localized additions and seven recovered SYD fragments.");

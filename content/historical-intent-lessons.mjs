@@ -1,3 +1,4 @@
+import {recentSearchLessons,recentSearchTranslations,recentSearchAliases,recentSearchRefs} from "./recent-search-local.mjs";
 // Context-first recovery of historical search landing pages, January 2, 2027.
 const examples={
  SYD:["My ticket says SYD.","Syd, can you send the notes?"],
@@ -87,3 +88,14 @@ export const sydLegacySections=[
  ["how-do-you-reply-to-syd","How do you reply to SYD?","If someone writes SYD without context, reply with a question such as “What do you mean by SYD?” If the conversation is about a flight, you might instead ask which airport terminal they will arrive at."],
  ["syd-meaning-on-tiktok","SYD meaning on TikTok","A comment or caption may use personal shorthand, a username, a name or a travel reference. Inspect the caption and surrounding discussion instead of assuming every TikTok post uses the same meaning."]
 ];
+
+// Expand established English-only entries in locales without overwriting any existing lesson.
+for(const [locale,items] of Object.entries(recentSearchLessons)){
+ for(const [term,lesson] of Object.entries(items)){
+  if(historicalIntentLessons[locale][term]||historicalIntentTranslations[locale][term])throw Error("Recent search collision "+locale+" "+term);
+  historicalIntentLessons[locale][term]=lesson;
+  historicalIntentTranslations[locale][term]=recentSearchTranslations[locale][term];
+  historicalIntentAliases[locale][term]=recentSearchAliases[locale][term];
+ }
+}
+Object.assign(historicalIntentRefs,recentSearchRefs);
