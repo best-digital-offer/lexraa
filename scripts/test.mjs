@@ -1,3 +1,4 @@
+import {historicalIntentLessons,historicalIntentTranslations} from "../content/historical-intent-lessons.mjs";
 import {contextRecoveryEntries,contextRecoveryContext,contextRecoveryRedirects,contextRecoveryAliases} from "../content/legacy-context-recovery.mjs";
 import {contextRecoveryTranslations} from "../content/legacy-context-local.mjs";
 import {chatGuideSections} from "../content/legacy-chat-guide.mjs";
@@ -82,7 +83,7 @@ for (const l of Object.keys(locales)) {
  for(const w of vocabulary)assert(existsSync(path.join(root,l==='en'?'':l,'thesaurus',w.word,'index.html')));
  assert(emojis[l].every(x=>x[0]&&x[1]));
  if(l!=='en'){
-  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length+Object.keys(internationalTranslations[l]||{}).length+Object.keys(chatQuestionTranslations[l]||{}).length+Object.keys(gscRecoveryTranslations[l]||{}).length+Object.keys(ctrPHTranslations[l]||{}).length+Object.keys(aiPerformanceTranslations[l]||{}).length+Object.keys(organicSearchTranslations[l]||{}).length+Object.keys(januaryCtrTranslations[l]||{}).length+Object.keys(googleAiTranslations[l]||{}).length+Object.keys(ctrContextTranslations[l]||{}).length+Object.keys(legacyRecoveryTranslations[l]||{}).length+Object.keys(contextRecoveryTranslations[l]||{}).length);
+  assert.equal(Object.keys(translations[l]).length,51+Object.keys(researchTranslations[l]||{}).length+Object.keys(aiTranslations[l]||{}).length+Object.keys(priorityTranslations[l]||{}).length+Object.keys(regionalTranslations[l]||{}).length+Object.keys(learningEntryTranslations[l]||{}).length+Object.keys(publicRecoveryTranslations[l]||{}).length+Object.keys(citationPriorityTranslations[l]||{}).length+Object.keys(citationRemainingTranslations[l]||{}).length+Object.keys(phraseTranslations[l]||{}).length+Object.keys(workplaceTranslations[l]||{}).length+Object.keys(followupTranslations[l]||{}).length+Object.keys(internationalTranslations[l]||{}).length+Object.keys(chatQuestionTranslations[l]||{}).length+Object.keys(gscRecoveryTranslations[l]||{}).length+Object.keys(ctrPHTranslations[l]||{}).length+Object.keys(aiPerformanceTranslations[l]||{}).length+Object.keys(organicSearchTranslations[l]||{}).length+Object.keys(januaryCtrTranslations[l]||{}).length+Object.keys(googleAiTranslations[l]||{}).length+Object.keys(ctrContextTranslations[l]||{}).length+Object.keys(historicalIntentTranslations[l]||{}).length+Object.keys(legacyRecoveryTranslations[l]||{}).length+Object.keys(contextRecoveryTranslations[l]||{}).length);
   assert(Object.values(translations[l]).every(x=>x.meaning&&x.interpretation&&x.note));
   assert(Object.keys(translations[l]).every(term=>entries.some(e=>e[0]===term)),l+' translation terms exist');
  }
@@ -792,7 +793,7 @@ console.log('PASS: 43 remaining historical citation paths, 40 improved canonical
 // Keep existing routes and language alternates while improving search snippets.
 const {glossarySearchSnippets,bwLocaleExamples}=await import('../content/seo-metadata.mjs');
 for(const [term,[previousTitle,previousDescription]] of Object.entries(glossarySearchSnippets.en)){
- const title=ctrContextLessons.en[term]?.title||previousTitle,description=ctrContextLessons.en[term]?.description||previousDescription;
+ const title=historicalIntentLessons.en[term]?.title||ctrContextLessons.en[term]?.title||previousTitle,description=historicalIntentLessons.en[term]?.description||ctrContextLessons.en[term]?.description||previousDescription;
  const slug=entries.find(row=>row[0]===term)[1],html=readFileSync(path.join(root,slug,'index.html'),'utf8');
  assert(html.includes('<title>'+escapeHtml(title)+' | Lexraa</title>'),term+' query-aligned title');
  assert(html.includes('<meta name="description" content="'+escapeHtml(description)+'"'),term+' query-aligned snippet');

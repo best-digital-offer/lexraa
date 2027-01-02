@@ -1,3 +1,4 @@
+import {historicalIntentRevisions} from "./historical-intent-lessons.mjs";
 // Source-backed editorial audit, 29 December 2026. Sources support only the labeled sense.
 // Unresolved entries deliberately contain no misleading reference links.
 export const authorityEvidence = {
@@ -306,9 +307,12 @@ export const authorityEvidence = {
     "note": "Informal glossaries record that as one reading. A word shortened by removing its vowel is not necessarily a formal acronym."
   },
   "WYT": {
-    "status": "unresolved",
-    "refs": [],
-    "note": "The reviewed lists give differing readings such as whatever you think; the better-attested WDYT is distinct. Without sufficient evidence for a universal WYT expansion, ask what the writer meant."
+    "status": "limited",
+    "refs": [
+      ["Elon University — informal codebreakers glossary","https://www.elon.edu/u/imagining/about/kidzone/codebreakers/"],
+      ["Slang.net — WDYT","https://slang.net/meaning/wdyt"]
+    ],
+    "note": "Elon University's informal glossary lists whatever you think, while the separate WDYT abbreviation asks for an opinion. Neither source establishes a universal WYT expansion; ask what the writer meant."
   },
   "My Roman Empire": {
     "status": "supported",
@@ -967,7 +971,7 @@ export const authorityEvidence = {
 // Never change a slug, category, term identity, or review flag as a side effect.
 export const authorityRevisions={
  WYFF:{meaning:"WYFF is an uncommon, context-dependent set of letters. A question about someone's hometown is one reported interpretation, but no dependable independent source establishes that as the standard expansion.",interpretation:"A hometown question might fit here, but the reader still needs clarification."},
- WYT:{full:"Context-dependent shorthand; possible request for an opinion",meaning:"WYT may be intended to ask for an opinion in an informal message, but competing expansions appear in informal lists and the exact meaning is not reliably established. WDYT is a distinct, documented abbreviation.",interpretation:"The surrounding sentence suggests a request for feedback, not a verified expansion of the letters."},
+ WYT:historicalIntentRevisions.WYT,
  SYAU:{full:"Reported vulgar command; context-dependent shorthand",meaning:"User-submitted slang records describe SYAU as a rude command to stop talking. The available independent evidence is too limited to treat this as a standard expansion. Similar abbreviations are not proof of the intended meaning.",interpretation:"The context may suggest a dismissive reply, but the letters do not independently establish its meaning."},
  DIH:{full:"Context-dependent spelling; potentially vulgar informal use",meaning:"DIH can appear as a stylized spelling or as unrelated initials. Informal meme reports describe a possible vulgar use, while other sources give different interpretations. Without context, its meaning is not reliably established.",interpretation:"The altered spelling suggests informal usage, but does not establish the exact meaning."},
  STSU:{full:"Context-dependent initials; State Technical Support Unit in official documents",meaning:"STSU has a documented administrative meaning, State Technical Support Unit, in some Indian government programme documents. In informal messages there are competing, unverified interpretations; it is not a reliably established texting abbreviation.",example:"The programme guidelines mention an STSU.",interpretation:"The document's abbreviation glossary identifies a state-level technical support unit."},

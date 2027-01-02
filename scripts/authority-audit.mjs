@@ -1,3 +1,4 @@
+import {historicalIntentTranslations} from "../content/historical-intent-lessons.mjs";
 // Validate the published evidence inventory without network requests.
 // This checks source placement and scope; it is not a live source-uptime or ranking test.
 import {readFileSync,readdirSync} from 'node:fs';
@@ -49,7 +50,7 @@ for(const [term,evidence] of Object.entries(authorityEvidence)){
 const en=[...pages.values()].filter(p=>p.lang==='en'),englishWithoutRefs=en.filter(p=>!p.refs.length).map(p=>p.term).sort(),unresolvedTerms=Object.keys(authorityEvidence).filter(t=>authorityEvidence[t].status==='unresolved').sort();
 if(JSON.stringify(englishWithoutRefs)!==JSON.stringify(unresolvedTerms))errors.push('English reference coverage disagrees with unresolved inventory');
 for(const [term,revision] of Object.entries(authorityRevisions)){
- if(Object.keys(translations).some(l=>translations[l]?.[term]))errors.push(term+' revision unexpectedly has existing translations');
+ if(Object.keys(translations).some(l=>translations[l]?.[term]&&!historicalIntentTranslations[l]?.[term]))errors.push(term+' revision unexpectedly has existing translations');
  if(!authorityEvidence[term]||Object.keys(revision).some(k=>!['full','meaning','example','interpretation','note'].includes(k)))errors.push(term+' invalid restricted revision');
 }
 const report={englishEntries:en.length,englishWithReferences:en.length-englishWithoutRefs.length,englishWithoutReferences:englishWithoutRefs.length,englishCoveragePercent:Number(((en.length-englishWithoutRefs.length)/en.length*100).toFixed(1)),reviewedMissingEntries:seen.size,supported,limited,unresolved,unresolvedTerms,englishSourceAssignments:sourceAssignments,referencedEntryPages:referencedPages,localizedReferencedPages,localizedSourceAssignments,limitedLocalizedWarnings,englishEvidenceNotes:englishNotes,englishRevisions:Object.keys(authorityRevisions).length,errors};
