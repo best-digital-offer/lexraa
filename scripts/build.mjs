@@ -354,7 +354,7 @@ function entry(r){
  const usefulGuides=[...new Map([...suggested,...existing].map(g=>[g.slug,g])).values()].slice(0,2);
  const moreReading=usefulGuides.length?'<section class="entry-reading entry-guides"><h2>'+esc(t.guides)+'</h2><ul>'+usefulGuides.map(g=>'<li>'+link(p(l,guideSlug(g)),g.title)+'</li>').join('')+'</ul></section>':'';
  // In-article comparisons use only curated, existing same-locale destinations.
- const contextualTerms=(nav?.terms||[]).map(term=>list.find(x=>x.term===term)).filter(x=>x&&x.term!==e.term&&(e.reviewRequired||!x.reviewRequired));
+ const contextualTerms=(nav?.terms||[]).map(term=>list.find(x=>x.term===term&&!(x.native&&x.sources))).filter(x=>x&&x.term!==e.term&&(e.reviewRequired||!x.reviewRequired));
  const contextualReading=contextualTerms.length?'<section class="entry-reading contextual-links"><h2>'+esc(l==='en'?'Compare related terms':t.related)+'</h2><ul>'+contextualTerms.map(x=>'<li>'+link(x.path,x.term)+' <span lang="'+esc(x.fullLang||(x.native?l:'en'))+'" dir="'+((x.fullLang==='ar'||(x.native&&l==='ar'))?'rtl':'ltr')+'">— '+esc(x.full)+'</span></li>').join('')+'</ul></section>':'';
  const improved=l==='en'?qualityContext[e.term]:null;
  const qualityBody=improved?'<section class="entry-reading usage-examples"><h2>More examples in context</h2>'+improved.examples.map(([example,meaning])=>'<div class="context-box"><blockquote lang="en" dir="ltr">“'+esc(example)+'”</blockquote><p>'+esc(meaning)+'</p></div>').join('')+'<h2>'+esc(improved.answer[0])+'</h2><p>'+esc(improved.answer[1])+'</p></section>':'';
