@@ -1,3 +1,4 @@
+import {lwkCopy,lwkExample} from "./historical-demand-phase4-local.mjs";
 // New localized editions of established English entries with recent GSC impressions.
 // Explanations are original; dictionary references support the English meanings.
 const examples={
@@ -65,7 +66,7 @@ const parsed=Object.fromEntries(Object.entries(rows).map(([l,lines])=>[l,Object.
  return [term,{title,meaning,interpretation,note,first,second}];
 }))]));
 export const recentSearchTranslations=Object.fromEntries(Object.entries(parsed).map(([l,items])=>[l,Object.fromEntries(Object.entries(items).map(([term,c])=>[term,{full:full[term],meaning:c.meaning,interpretation:c.interpretation,note:c.note}]))]));
-export const recentSearchLessons=Object.fromEntries(Object.entries(parsed).map(([l,items])=>[l,Object.fromEntries(Object.entries(items).map(([term,c])=>[term,{title:c.title,description:c.meaning,heading:heading[l],examples:examples[term].map((e,i)=>[e,i?c.second:c.first])}]))]));
+export const recentSearchLessons=Object.fromEntries(Object.entries(parsed).map(([l,items])=>[l,Object.fromEntries(Object.entries(items).map(([term,c])=>[term,{title:c.title,description:c.meaning,heading:heading[l],examples:[...examples[term].map((e,i)=>[e,i?c.second:c.first]),...(term==="Low-key"?[[lwkExample,lwkCopy[l]]]:[])]}]))]));
 const alias={
  WYLL:["wyll meaning in text","wyll meaning in chat","what you look like","what do you look like"],
  "Low-key":["lowkey","low key","lowkey meaning","low-key meaning in slang"],
@@ -74,6 +75,6 @@ const alias={
 export const recentSearchAliases=Object.fromEntries(Object.entries(recentSearchLessons).map(([l,items])=>[l,Object.fromEntries(Object.entries(items).map(([term,c])=>[term,[...alias[term],c.title]]))]));
 export const recentSearchRefs={
  WYLL:[["Dictionary.com — WYLL","https://www.dictionary.com/culture/acronyms/wyll"]],
- "Low-key":[["Cambridge Dictionary — low-key","https://dictionary.cambridge.org/dictionary/english/low-key"]],
+ "Low-key":[["Cambridge Dictionary — low-key","https://dictionary.cambridge.org/dictionary/english/low-key"],["Dexerto — LWK in social messages","https://www.dexerto.com/entertainment/what-does-lwk-mean-on-tiktok-2166231/"],["Wiktionary — lwk","https://en.wiktionary.org/wiki/lwk"]],
  TBD:[["Oxford Learner's Dictionaries — TBD","https://www.oxfordlearnersdictionaries.com/definition/english/tbd"],["Cambridge Dictionary — TBA","https://dictionary.cambridge.org/dictionary/english/tba"]]
 };

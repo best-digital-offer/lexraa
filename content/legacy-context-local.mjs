@@ -1,3 +1,4 @@
+import {phase4Translations} from "./historical-demand-phase4-local.mjs";
 // Original language-specific explanations of the historical terms.
 const raw={
 fr:`GM|GM en message : bonjour|GM abrège good morning, une salutation matinale dans les conversations et les groupes en ligne.|La personne salue le groupe et lui souhaite une bonne journée.|Dans une entreprise GM peut désigner un directeur général ; dans un jeu un maître du jeu. GN sert à dire bonne nuit.
@@ -326,3 +327,10 @@ export const contextRecoveryTranslations=Object.fromEntries(Object.entries(raw).
  if(extra.length||!term||!title||!meaning||!interpretation||!note)throw new Error('Incomplete context translation: '+locale+' '+term);
  return [term,{title,meaning,interpretation,note}];
 }))]));
+
+for(const [locale,items] of Object.entries(phase4Translations)){
+ for(const [term,copy] of Object.entries(items)){
+  if(contextRecoveryTranslations[locale][term])throw Error("Phase 4 translation collision "+locale+" "+term);
+  contextRecoveryTranslations[locale][term]=copy;
+ }
+}
