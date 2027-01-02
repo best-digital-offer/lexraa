@@ -1,3 +1,4 @@
+import {fragmentMappings,fragmentSections} from "../content/gsc-fragment-recovery.mjs";
 import {marketPracticePaths,marketPracticeCopy} from "../content/market-practice-paths.mjs";
 import {historicalIntentAliases,historicalIntentRefs,historicalIntentRevisions,sydLegacySections} from "../content/historical-intent-lessons.mjs";
 import {contextRecoveryAliases} from "../content/legacy-context-recovery.mjs";
@@ -322,6 +323,21 @@ function entryLearningPath(l,e,alreadyLinked){
  });
  return items.length?'<section class="entry-reading learning-path"><h2>'+esc(learningPathHeading[l])+'</h2><ul>'+items.join('')+'</ul></section>':'';
 }
+// Attach legacy deep links to actual visible content, not duplicate articles.
+function gscFragmentContent(body,e){
+ const aliases=ids=>ids.slice(1).map(id=>'<span id="'+esc(id)+'"></span>').join('');
+ for(const [heading,ids] of fragmentMappings[e.term]||[]){
+  const marker=heading==='definition'?'<div class="definition">':'<h2>'+esc(heading)+'</h2>';
+  if(body.split(marker).length!==2)throw Error('Historical fragment target is missing or duplicated: '+e.term+' '+heading);
+  const replacement=heading==='definition'?'<div class="definition" id="'+esc(ids[0])+'">'+aliases(ids):'<h2 id="'+esc(ids[0])+'">'+aliases(ids)+esc(heading)+'</h2>';
+  body=body.replace(marker,replacement);
+ }
+ return body;
+}
+function gscNewFragmentSections(e){
+ const sections=fragmentSections[e.term]||[];
+ return sections.length?'<section class="entry-reading historical-fragment-context">'+sections.map(([ids,heading,copy])=>'<h2 id="'+esc(ids[0])+'">'+ids.slice(1).map(id=>'<span id="'+esc(id)+'"></span>').join('')+esc(heading)+'</h2><p>'+esc(copy)+'</p>').join('')+'</section>':'';
+}
 function entry(r){
  const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),enh=entryEnhancement(l,e),title=entryTitle(l,e,enh),links=relatedTerms(list,e);
  const generalTerms=new Set(['BW','FTF','TTYL','TLDR','WBU','BRB','LOL','AFK','FYI','TBT','TBH','WYD','LMK','IDK','OP','AMA','ILY','NVM','OFC','HMU','PPL','ETA','IRL','DM']);
@@ -361,8 +377,8 @@ function entry(r){
  const bwRecoveredSections=l==='en'&&e.term==='BW'?'<section class="entry-reading bw-context-sections">'+bwLegacySections.map(([id,heading,copy])=>'<h2 id="'+esc(id)+'">'+esc(heading)+'</h2><p>'+esc(copy)+'</p>').join('')+'</section>':'';
  const sydRecoveredSections=l==='en'&&e.term==='SYD'?'<section class="entry-reading syd-context-sections">'+sydLegacySections.map(([id,heading,copy])=>'<h2 id="'+esc(id)+'">'+esc(heading)+'</h2><p>'+esc(copy)+'</p>').join('')+'</section>':'';
  const variantExample=bwExample?'<section class="entry-reading"><h2>BW / B/W</h2><p>'+esc(bwExample[1])+'</p></section>':'';
- const body='<div class="wrap layout"><article class="article">'+crumbs(l,[[t.dictionary,p(l,'dictionary')],[catName(l,e.category),p(l,'dictionary/'+e.category)],[e.term,null]])+'<h1>'+esc(title)+'</h1><div class="metadata">'+link(p(l,'dictionary/'+e.category),catName(l,e.category))+'<span>•</span><span>'+esc(phrase?(phrase.kind==='workplace'?workplaceLabels[l]:pc[phrase.kind]):'Lexraa')+'</span></div>'+(e.reviewRequired?'<p class="usage-notice">'+esc(reviewLabels[l])+'</p>':'')+'<div class="definition"><strong lang="'+(e.fullLang||(e.native?l:'en'))+'" dir="'+((e.fullLang==='ar'||(e.native&&l==='ar'))?'rtl':'ltr')+'">'+esc(e.full)+'</strong><p>'+esc(e.meaning)+'</p></div><h2>'+esc(t.example)+'</h2><div class="context-box"><blockquote lang="'+(e.native||enh.example?l:'en')+'" dir="'+((e.native||enh.example)&&l==='ar'?'rtl':'ltr')+'">“'+esc(enh.example||e.example)+'”</blockquote><p>'+esc(enh.interpretation||e.interpretation)+'</p></div><h2>'+esc(t.usage)+'</h2><p>'+esc(e.note)+'</p>'+extraSections+variantExample+intentExamples+priorityContent+bwRecoveredSections+sydRecoveredSections+qualityBody+evidenceNote+contextualReading+phraseLesson+learningPath+'<h2>'+esc(t.language)+'</h2>'+localeLinks(l,e.slug)+moreReading+(usefulGuides.some(g=>g.idiomLesson)?'':idiomEntryLink(l,e.slug))+sources+'</article>'+relatedSide(l,links)+'</div>';
- return shell(r,seoTitle,seoDescription,body,[{"@context":"https://schema.org","@type":"DefinedTerm",name:e.term,description:e.meaning,inDefinedTermSet:base+p(l,'dictionary'),url:canonical(l,e.slug),inLanguage:l}]);
+ const body='<div class="wrap layout"><article class="article">'+crumbs(l,[[t.dictionary,p(l,'dictionary')],[catName(l,e.category),p(l,'dictionary/'+e.category)],[e.term,null]])+'<h1>'+esc(title)+'</h1><div class="metadata">'+link(p(l,'dictionary/'+e.category),catName(l,e.category))+'<span>•</span><span>'+esc(phrase?(phrase.kind==='workplace'?workplaceLabels[l]:pc[phrase.kind]):'Lexraa')+'</span></div>'+(e.reviewRequired?'<p class="usage-notice">'+esc(reviewLabels[l])+'</p>':'')+'<div class="definition"><strong lang="'+(e.fullLang||(e.native?l:'en'))+'" dir="'+((e.fullLang==='ar'||(e.native&&l==='ar'))?'rtl':'ltr')+'">'+esc(e.full)+'</strong><p>'+esc(e.meaning)+'</p></div><h2>'+esc(t.example)+'</h2><div class="context-box"><blockquote lang="'+(e.native||enh.example?l:'en')+'" dir="'+((e.native||enh.example)&&l==='ar'?'rtl':'ltr')+'">“'+esc(enh.example||e.example)+'”</blockquote><p>'+esc(enh.interpretation||e.interpretation)+'</p></div><h2>'+esc(t.usage)+'</h2><p>'+esc(e.note)+'</p>'+extraSections+variantExample+intentExamples+priorityContent+bwRecoveredSections+sydRecoveredSections+(l==='en'?gscNewFragmentSections(e):'')+qualityBody+evidenceNote+contextualReading+phraseLesson+learningPath+'<h2>'+esc(t.language)+'</h2>'+localeLinks(l,e.slug)+moreReading+(usefulGuides.some(g=>g.idiomLesson)?'':idiomEntryLink(l,e.slug))+sources+'</article>'+relatedSide(l,links)+'</div>';
+ return shell(r,seoTitle,seoDescription,l==='en'?gscFragmentContent(body,e):body,[{"@context":"https://schema.org","@type":"DefinedTerm",name:e.term,description:e.meaning,inDefinedTermSet:base+p(l,'dictionary'),url:canonical(l,e.slug),inLanguage:l}]);
 }
 function search(r){const {l}=r,t=locales[l];return shell(r,t.search,t.intro,headerPage(l,t.search,t.intro,[[t.dictionary,p(l,'dictionary')],[t.search,null]])+'<section class="section"><div class="wrap narrow"><div class="tool-panel"><label for="dictionary-query">'+esc(t.search)+'</label><input id="dictionary-query" type="search" placeholder="'+esc(t.placeholder)+'"><ul id="query-results" class="search-results" aria-live="polite"></ul><noscript>'+link(p(l,'dictionary'),t.browse)+'</noscript></div></div></section>',[],{entries:[...pageData(l).entries,...wordSearch(l),...guideSearch(l),...practiceAliases(l),...gameSearch(l),...studySearch(l,p),...academySearch(l,p)]})}
 const button=(id,cls,label,more='')=>'<button type="button" id="'+id+'" class="btn '+cls+'" '+more+'>'+esc(label)+'</button>';
