@@ -265,3 +265,14 @@ for(const l of Object.keys(followupTranslations).concat("en")){
  }
 }
 console.log("PASS: "+followupQueries+" citation follow-up search forms resolve to their canonical reference.");
+
+import {worksheetDiscovery} from '../content/worksheet-discovery.mjs';
+let worksheetQueries=0;
+for(const [l,copy] of Object.entries(worksheetDiscovery)){
+ const href=(l==='en'?'':"/"+l)+"/tools/printable-english-worksheets/";
+ for(const query of [copy.title,...copy.aliases]){
+  const hits=runReference(l,query,'search');assert(hits.startsWith('<li><a href="'+href+'">'),l+" worksheet intent "+query+" "+hits.slice(0,140));
+  worksheetQueries++;
+ }
+}
+console.log("PASS: "+worksheetQueries+" localized printable worksheet search forms.");

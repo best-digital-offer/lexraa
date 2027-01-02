@@ -1,4 +1,5 @@
 import {grammarWorksheets} from './grammar-expansion.mjs';
+import {worksheetDiscovery,worksheetBaseKeys,worksheetHash} from './worksheet-discovery.mjs';
 import {academyCopy,verbTips} from './academy-local.mjs';
 import {vocabulary,verbs,verbQuestions,spellingRows} from './academy-data.mjs';
 import {locales} from './locales.mjs';
@@ -6,7 +7,7 @@ import {gameCopy} from './game-local.mjs';
 import {studyCopy} from './study-local.mjs';
 import {comparisonGuides,comparisonLocalGuides,comparisonLabels} from './comparison-guides.mjs';
 export const academyPaths=['tools/english-vocabulary-quiz','tools/daily-vocabulary-challenge','tools/irregular-verbs-quiz','tools/printable-english-worksheets','guides/commonly-misspelled-english-words','guides/classroom-word-games'];
-export const academyMetadata=l=>academyCopy[l].titles.map((title,i)=>[title,academyCopy[l].descs[i]]);
+export const academyMetadata=l=>academyCopy[l].titles.map((title,i)=>i===3?[worksheetDiscovery[l].title,worksheetDiscovery[l].description]:[title,academyCopy[l].descs[i]]);
 const queries={
 en:['english vocabulary quiz;vocabulary quiz for beginners;vocabulary quiz by difficulty','daily vocabulary quiz;word of the day quiz;daily English practice','irregular verbs quiz;irregular verbs list;past simple and past participle quiz','english worksheets printable;printable English worksheets;English grammar worksheets','commonly misspelled words;English spelling mistakes;hard words to spell','classroom word games;English vocabulary games;classroom vocabulary activities'],
 fr:['quiz vocabulaire anglais','défi vocabulaire quotidien','verbes irréguliers anglais quiz;liste verbes irréguliers anglais','exercices anglais à imprimer;exercices grammaire anglais à imprimer','mots anglais difficiles à orthographier','jeux de vocabulaire anglais'],
@@ -18,7 +19,7 @@ ru:['тест на знание английских слов','ежедневн
 fi:['englannin sanastotesti','päivittäinen englannin sanastotesti','englannin epäsäännölliset verbit','englannin tehtävät tulostettavat','englannin vaikeat sanat','englannin sanapelit'],
 zh:['英文單字測驗','每日英文單字挑戰','英文不規則動詞表;不規則動詞 測驗','英文學習單','英文常見拼字錯誤','英文單字遊戲']
 };
-export function academySearch(l,p){return academyMetadata(l).map(([term,meaning],i)=>({term,meaning,full:gameCopy[l].section,path:p(l,academyPaths[i]),aliases:[term,...queries.en[i].split(';'),...(queries[l]?.[i]||'').split(';').filter(Boolean)]}));}
+export function academySearch(l,p){return academyMetadata(l).map(([term,meaning],i)=>({term,meaning,full:gameCopy[l].section,path:p(l,academyPaths[i]),aliases:[term,...queries.en[i].split(';'),...(queries[l]?.[i]||'').split(';').filter(Boolean),...(i===3?[academyCopy[l].titles[3],...worksheetDiscovery[l].aliases]:[])]}));}
 export function academyCards(l,{esc,p},filter=[0,1,2,3,4,5]){return '<div class="tool-grid">'+academyMetadata(l).map(([name,desc],i)=>!filter.includes(i)?'':'<a class="tool-card" href="'+p(l,academyPaths[i])+'"><span class="tool-icon" aria-hidden="true">'+['Aa','◷','↔','▤','ABC','✦'][i]+'</span><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p></a>').join('')+'</div>';}
 const quizPanel=(i,c,t,study,esc)=>{
  const btn=(id,txt,attrs='',style='academy-primary')=>'<button type="button" id="'+id+'" class="'+style+'" '+attrs+'>'+esc(txt)+'</button>';
@@ -30,6 +31,12 @@ function worksheets(c,l,esc){
  const opt=(v,t)=>'<option value="'+v+'">'+esc(t)+'</option>';
  return '<div class="academy-panel academy-print-settings"><label for="academy-sheet">'+esc(c.exercise)+'</label><select id="academy-sheet">'+[c.vocab+' — '+c.starter,c.vocab+' — '+c.developing,c.vocab+' — '+c.challenge,c.verbs,c.spelling,...grammarWorksheets(l).map(w=>w.title)].map((v,i)=>opt(i,v)).join('')+'</select><label class="academy-check"><input id="academy-key" type="checkbox"> '+esc(c.key)+'</label><button class="academy-primary" type="button" id="academy-print">'+esc(c.print)+'</button></div><article id="academy-worksheet" class="academy-sheet" aria-live="polite"><div class="academy-sheet-head"><strong>Lexraa</strong><h2 id="academy-sheet-title">'+esc(c.vocab)+'</h2><p>'+esc(c.name)+': ______________________ &nbsp; '+esc(c.date)+': __________</p></div><p id="academy-sheet-instruction">'+esc(c.vocabInstruction)+'</p><ol id="academy-sheet-items" lang="en" dir="ltr">'+vocabulary(l).slice(0,10).map((q,i)=>'<li>'+esc(q.sentence)+'<br><small>'+esc([...q.options.slice((i*3+1)%4),...q.options.slice(0,(i*3+1)%4)].join(' / '))+'</small></li>').join('')+'</ol><section id="academy-sheet-answers" hidden><h2>'+esc(c.answers)+'</h2><ol id="academy-sheet-answer-list" lang="en" dir="ltr">'+vocabulary(l).slice(0,10).map(q=>'<li>'+esc(q.word)+'</li>').join('')+'</ol></section></article>';
 }
+function worksheetCatalog(l,c,{esc,p,link}){
+ const copy=worksheetDiscovery[l],v=vocabulary(l),sheets=grammarWorksheets(l);
+ const base=[...Array.from({length:3},(_,i)=>({title:c.vocab+' — '+[c.starter,c.developing,c.challenge][i],sample:v.find(q=>q.level===i).sentence,practice:academyPaths[0]})),{title:c.verbs,sample:verbQuestions()[0].sentence,practice:academyPaths[2]},{title:c.spelling,sample:spellingRows[0][1].split(' / ')[0]+' → ______',practice:'tools/spelling-quiz'}].map((item,i)=>({...item,key:worksheetBaseKeys[i]}));
+ const items=[...base,...sheets.map(w=>({key:w.slug,title:w.title,sample:w.questions[0].sentence,practice:'tools/'+w.slug}))];
+ return '<section class="academy-worksheet-catalog academy-print-settings"><h2>'+esc(copy.heading)+'</h2><p>'+esc(copy.instructions)+'</p><ul class="worksheet-catalog-grid">'+items.map(item=>'<li><h3>'+link(worksheetHash(item.key),item.title)+'</h3><p lang="en" dir="ltr">'+esc(item.sample)+'</p>'+link(p(l,item.practice),copy.practice)+'</li>').join('')+'</ul></section>';
+}
 export function academyPage(r,h){
  const {l,key:i}=r,{esc,p,link,headerPage,shell}=h,c=academyCopy[l],t=locales[l],st=studyCopy[l],games=gameCopy[l],vocab=vocabulary(l),[title,desc]=academyMetadata(l)[i],guide=i>=4;
  const target=(k,name)=>link(p(l,k),name);
@@ -39,7 +46,7 @@ export function academyPage(r,h){
   main='<div class="academy-layout">'+quizPanel(i,c,t,st,esc)+'<aside class="academy-aside"><h2>'+esc(t.usage)+'</h2><p>'+esc(desc)+'</p><ul class="academy-samples">'+(i===2?verbs.slice(2,5).map(([base,past,part,s1])=>'<li lang="en" dir="ltr"><strong>'+esc([base,past,part].join(' · '))+'</strong><span>'+esc(s1.replace('___',past))+'</span></li>').join(''):vocab.filter((_,k)=>[0,12,26].includes(k)).map(sample).join(''))+'</ul>'+target(i===2?'tools/printable-english-worksheets':'tools/vocabulary-flashcards',i===2?c.titles[3]:st.titles[1])+'</aside></div>';
   if(i===2)main+='<section class="academy-reference"><h2>'+esc(c.verbs)+' — 28</h2><p>'+esc(verbTips[l])+'</p>'+verbTable(c,esc)+'</section>';
   if(i===0)main+='<section class="academy-reference"><h2>'+esc(c.vocab)+'</h2><div class="academy-levels">'+[c.starter,c.developing,c.challenge].map((label,k)=>'<div><h3>'+esc(label)+'</h3><ul class="academy-samples">'+vocab.filter(q=>q.level===k).map(sample).join('')+'</ul></div>').join('')+'</div></section>';
- }else if(i===3)main=worksheets(c,l,esc)+'<p class="academy-print-settings">'+grammarWorksheets(l).map(w=>target('tools/'+w.slug,w.title)).join(' · ')+'</p>';
+ }else if(i===3)main=worksheets(c,l,esc)+worksheetCatalog(l,c,h);
  else if(i===4){
   main='<article class="academy-lesson"><div class="academy-table-scroll"><table class="academy-table"><thead><tr>'+[c.correct,c.error,c.chunks,t.example].map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody lang="en" dir="ltr">'+spellingRows.map(([word,bad,chunk,example])=>'<tr><th scope="row">'+esc(word)+'</th><td class="academy-error">'+esc(bad)+'</td><td>'+esc(chunk)+'</td><td>'+esc(example)+'</td></tr>').join('')+'</tbody></table></div><h2>'+esc(c.practice)+'</h2><ol>'+c.tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p>'+target('tools/spelling-quiz',st.titles[3])+' · '+target(academyPaths[3],c.titles[3])+'</p>';
   const comparisons=(l==='en'?comparisonGuides:comparisonLocalGuides[l]).filter(g=>g.comparison.related.includes('commonly-misspelled-english-words'));
@@ -50,5 +57,5 @@ export function academyPage(r,h){
  }
  const body=headerPage(l,title,desc,[[guide?t.guides:t.tools,p(l,guide?'guides':'tools')],[title,null]])+'<section class="section academy-main"><div class="wrap">'+main+'</div></section><section class="section academy-related"><div class="wrap"><h2>'+esc(games.section)+'</h2>'+academyCards(l,h,[0,1,2,3,4,5].filter(k=>k!==i))+'</div></section>';
  const schema=guide?{"@context":"https://schema.org","@type":"Article",headline:title,description:desc,inLanguage:l,publisher:{"@type":"Organization",name:"Lexraa"}}:{"@context":"https://schema.org","@type":"WebApplication",name:title,description:desc,applicationCategory:"EducationalApplication",operatingSystem:"Any",browserRequirements:"Requires JavaScript",offers:{"@type":"Offer",price:0,priceCurrency:"USD"},inLanguage:l};
- return shell(r,title,desc,body,[schema],i<=3?{academy:{kind:i,copy:c,vocab,verbs:verbQuestions(),spelling:spellingRows,grammarSheets:i===3?grammarWorksheets(l):[],study:st}}:{});
+ return shell(r,title,desc,body,[schema],i<=3?{academy:{kind:i,copy:c,vocab,verbs:verbQuestions(),spelling:spellingRows,grammarSheets:i===3?grammarWorksheets(l):[],sheetKeys:i===3?[...worksheetBaseKeys,...grammarWorksheets(l).map(w=>w.slug)]:[],study:st}}:{});
 }
