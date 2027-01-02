@@ -1,3 +1,4 @@
+import {marketPracticePaths,marketPracticeCopy} from "../content/market-practice-paths.mjs";
 import {historicalIntentAliases,historicalIntentRefs,historicalIntentRevisions,sydLegacySections} from "../content/historical-intent-lessons.mjs";
 import {contextRecoveryAliases} from "../content/legacy-context-recovery.mjs";
 import {legacyRecoveryAliases} from "../content/legacy-indexing-recovery.mjs";
@@ -143,8 +144,25 @@ const crumbs=(l,items)=>{
  return '<nav class="breadcrumb" aria-label="'+esc(locales[l].dictionary)+'">'+link(p(l),'Lexraa')+items.map(([label,url])=>'<span aria-hidden="true">›</span>'+(url?link(url,label):'<span aria-current="page">'+esc(label)+'</span>')).join('')+'</nav><script type="application/ld+json">'+js(schema)+'</script>';
 };
 const localeLinks=(l,slug)=>'<div class="language-links">'+alternate(l,slug).map(x=>x===l?'<span aria-current="true">'+esc(locales[x].name)+'</span>':link(p(x,slug),locales[x].name)).join('')+'</div>';
+function marketGuidePractice(l,key,body){
+ const plan=marketPracticePaths[key],copy=marketPracticeCopy[l];
+ if(!plan)return body;
+ const rows=plan.targets.map(target=>{
+  const [slug,fragment]=target.split('#'),url=p(l,slug)+(fragment?'#'+fragment:'');
+  const guide=guideByLang[l].find(g=>guideSlug(g)===slug);
+  const practice=practiceCopy[l].topics.find(t=>'tools/'+t.slug===slug);
+  const studyIndex=studySlugs.findIndex(s=>'tools/'+s===slug),academyIndex=academyPaths.indexOf(slug);
+  const label=guide?.title||practice?.title||(studyIndex>=0?studyMetadata(l)[studyIndex][0]:null)||(academyIndex>=0?academyMetadata(l)[academyIndex][0]:null)||(slug==='tools/punctuation-checker'?learningCopy[l].checker:null);
+  if(!available(l,slug)||!label)throw Error('Invalid market practice destination: '+l+' '+target);
+  return body.includes('href="'+esc(url)+'"')?'':'<li>'+link(url,label)+'</li>';
+ }).filter(Boolean);
+ if(!body.includes('<article class="article">')||!body.includes('</article>'))throw Error('Missing guide article: '+l+' '+key);
+ const section='<section class="entry-reading market-practice-path"><h2>'+esc(copy.heading)+'</h2><p>'+esc(copy.tasks[key])+'</p><div class="context-box"><blockquote lang="en" dir="ltr">'+esc(plan.example)+'</blockquote></div>'+(rows.length?'<ul>'+rows.join('')+'</ul>':'')+'</section>';
+ return body.replace('</article>',section+'</article>');
+}
 function shell(r,title,desc,body,structured=[],data={}){
  const {l,slug,type}=r,t=locales[l],url=canonical(l,slug),alt=alternate(l,slug);
+ if(type==="guide"&&marketPracticePaths[r.key])body=marketGuidePractice(l,r.key,body);
  const dir=l==='ar'?'rtl':'ltr';
  const group=type==='home'?'':type==='search'?'search':type==='entry'||type==='directory'||type==='category'?'dictionary':type==='tool'||type==='learning-tool'||type==='practice-tool'||type==='reverse-tool'||type==='game'||type==='study'||type==='academy-tool'||type==='tools'?'tools':type==='word'||type==='thesaurus'?'thesaurus':type==='guide'||type==='academy-guide'||type==='guides'?'guides':'';
  const nav=[['dictionary',t.dictionary],['thesaurus',learningCopy[l].thesaurus],['tools',t.tools],['guides',t.guides],['search',t.search]].map(([s,label])=>'<a href="'+p(l,s)+'"'+(group===s?' aria-current="page"':'')+'>'+esc(label)+'</a>').join('');
