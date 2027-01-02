@@ -28,7 +28,17 @@ if(kind===3){
   qs.forEach(q=>{const li=node('li',q.prompt);if(q.clue){li.append(document.createElement('br'),node('small',q.clue));}items.append(li);answers.append(node('li',q.answer));});
   show('sheet-answers',$('key').checked);
  };
- $('sheet').addEventListener('change',draw);$('key').addEventListener('change',draw);on('print',()=>window.print());draw();return;
+ const keys=d.sheetKeys||[];
+ const readHash=(scroll=false)=>{
+  const hash=window.location?.hash||'',index=keys.findIndex(key=>hash==='#worksheet-'+key);
+  if(index<0)return false;
+  $('sheet').value=String(index);draw();
+  if(scroll)$('sheet').scrollIntoView?.({block:'center'});
+  return true;
+ };
+ $('sheet').addEventListener('change',()=>{draw();const key=keys[Number($('sheet').value)];if(key)window.history?.replaceState(null,'','#worksheet-'+key)});
+ $('key').addEventListener('change',draw);on('print',()=>window.print());
+ window.addEventListener?.('hashchange',()=>readHash(true));if(!readHash())draw();return;
 }
 let round=[],index=0,score=0,missed=[],locked=false,mode=0,dailyDate='';
 function dailySet(){

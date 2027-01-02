@@ -6,16 +6,17 @@ import {academyPaths,academySearch} from '../content/academy-pages.mjs';
 import {academyCopy,verbTips} from '../content/academy-local.mjs';
 import {vocabulary,verbs,verbQuestions,spellingRows} from '../content/academy-data.mjs';
 import {locales} from '../content/locales.mjs';
+import {worksheetDiscovery,worksheetHash} from '../content/worksheet-discovery.mjs';
 const code=fs.readFileSync('assets/academy.js','utf8'),langs=Object.keys(locales);
 const read=(l,s)=>fs.readFileSync('dist/'+(l==='en'?'':l+'/')+(s?s+'/':'')+'index.html','utf8');
 const data=html=>JSON.parse(html.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
 const el=()=>({textContent:'',children:[],hidden:false,disabled:false,value:'0',checked:false,dataset:{},listeners:{},append(...e){this.children.push(...e)},replaceChildren(...e){this.children=e;this.textContent=''},addEventListener(k,f){this.listeners[k]=f},removeAttribute(k){delete this[k]},focus(){}});
-function run(d,l,date='2026-12-28T08:00:00Z'){
+function run(d,l,date='2026-12-28T08:00:00Z',hash=''){
  const map=new Map(),get=id=>{if(!map.has(id))map.set(id,el());return map.get(id)},$=id=>get('academy-'+id);
- get('page-data').textContent=JSON.stringify(d);let prints=0;
+ get('page-data').textContent=JSON.stringify(d);let prints=0;const location={hash},events={};
  class TestDate extends Date{constructor(...args){super(...(args.length?args:[date]))}}
- vm.runInNewContext(code,{document:{getElementById:get,createElement:el,documentElement:{lang:l}},Date:TestDate,Intl,Math,window:{print(){prints++}}});
- return {$,click:id=>$(id).listeners.click(),change:id=>$(id).listeners.change(),get prints(){return prints}};
+ vm.runInNewContext(code,{document:{getElementById:get,createElement:el,documentElement:{lang:l}},Date:TestDate,Intl,Math,window:{location,history:{replaceState(_state,_title,url){location.hash=url}},addEventListener(k,fn){events[k]=fn},print(){prints++}}});
+ return {$,click:id=>$(id).listeners.click(),change:id=>$(id).listeners.change(),location,hashChange:hash=>{location.hash=hash;events.hashchange()},get prints(){return prints}};
 }
 function checkQuiz(x,qs,length,wrongFirst=false){
  const prompts=[];
@@ -62,6 +63,27 @@ for(const l of langs){
     assert(html.includes('was / were')&&html.includes('got / gotten'));
    }else{
     for(let mode=0;mode<17;mode++){x.$('sheet').value=String(mode);x.change('sheet');assert.equal(x.$('sheet-items').children.length,mode===4?12:10);assert.equal(x.$('sheet-answer-list').children.length,mode===4?12:10);assert(x.$('sheet-answers').hidden);if(mode===3)assert(x.$('sheet-answer-list').children.some(n=>n.textContent==='got / gotten'));if(mode>=5){const sheet=d.academy.grammarSheets[mode-5];assert.equal(sheet.questions.length,10);assert.equal(new Set(sheet.questions.map(q=>q.sentence)).size,10);assert(html.includes('href="'+pre+'/tools/'+sheet.slug+'/"'));assert.equal(x.$('sheet-title').textContent,sheet.title);assert.deepEqual(x.$('sheet-answer-list').children.map(n=>n.textContent),sheet.questions.map(q=>q.options[q.correct]));}}
+    assert.equal(d.academy.sheetKeys.length,17);
+    assert.equal(new Set(d.academy.sheetKeys).size,17);
+    assert(html.includes('class="academy-worksheet-catalog academy-print-settings"'));
+    assert(html.includes(worksheetDiscovery[l].heading.replaceAll('&','&amp;').replaceAll("'","&#39;")));
+    const catalog=html.split('class="academy-worksheet-catalog academy-print-settings"')[1].split('</section>')[0];
+    for(const [mode,key] of d.academy.sheetKeys.entries()){
+     const hash=worksheetHash(key),direct=run(d,l,'2026-12-28T08:00:00Z',hash);
+     assert(catalog.includes('href="'+hash+'"'),l+' '+key);
+     assert.equal(direct.$('sheet').value,String(mode));
+     assert.equal(direct.$('sheet-items').children.length,mode===4?12:10);
+     if(mode>=5){
+      const sheet=d.academy.grammarSheets[mode-5];
+      assert.equal(direct.$('sheet-title').textContent,sheet.title);
+      assert(direct.$('sheet-items').children[0].textContent===sheet.questions[0].sentence);
+      assert(read(l,'tools/'+sheet.slug).includes('href="'+url+hash+'"'),l+' exercise to specific worksheet');
+     }
+    }
+    for(const slug of ['present-simple-vs-present-continuous-exercises','past-simple-vs-present-perfect-exercises'])assert(read(l,'tools/'+slug).includes('href="'+url+worksheetHash('english-tenses-quiz')+'"'));
+    const invalid=run(d,l,'2026-12-28T08:00:00Z','#worksheet-invalid');assert.equal(invalid.$('sheet').value,'0');
+    x.hashChange(worksheetHash('modal-verbs-exercises'));assert.equal(x.$('sheet-title').textContent,d.academy.grammarSheets.find(w=>w.slug==='modal-verbs-exercises').title);
+    x.$('sheet').value='4';x.change('sheet');assert.equal(x.location.hash,worksheetHash('spelling'));
     x.$('key').checked=true;x.change('key');assert(!x.$('sheet-answers').hidden);x.click('print');assert.equal(x.prints,1);
    }
   }else{
@@ -73,4 +95,4 @@ for(const l of langs){
  }
 }
 assert.equal(pageCount,102);
-console.log('PASS: 102 learning pages across 17 languages, 30 vocabulary items, 56 verb forms, deterministic daily practice, seventeen printable worksheets, 18 spellings, four activities, canonicals, local search aliases, links and sitemaps.');
+console.log('PASS: 102 learning pages across 17 languages, 30 vocabulary items, 56 verb forms, deterministic daily practice, seventeen printable worksheets, 18 spellings, four activities, canonicals, local search aliases, links and sitemaps; 289 shareable worksheet selections and 238 topic-specific worksheet links.');
