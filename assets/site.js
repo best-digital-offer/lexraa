@@ -35,8 +35,6 @@ function rank(x,query){
 const match=(x,query)=>rank(x,query)>0;
 const ranked=(query)=> (data.entries||[]).map((x,i)=>({x,i,score:rank(x,query)})).filter(y=>y.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).map(y=>y.x);
 async function copy(text,button){try{await navigator.clipboard.writeText(text);}catch{const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();document.execCommand("copy");area.remove();}if(button){const previous=button.textContent;button.textContent="✓";setTimeout(()=>button.textContent=previous,1300);}}
-q("#language-select")?.addEventListener("change",e=>location.assign(e.target.value));
-q(".menu-toggle")?.addEventListener("click",e=>{const nav=q(".topnav");nav.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",nav.classList.contains("open"));});
 q("#directory-filter")?.addEventListener("input",e=>{const v=e.target.value;qa("[data-search]").forEach(n=>n.hidden=!rank({term:n.dataset.term||"",full:n.dataset.full||"",meaning:n.dataset.search||""},v));qa(".letter-section").forEach(n=>n.hidden=!n.querySelector("[data-search]:not([hidden])"));q("#empty-directory").hidden=qa("[data-search]:not([hidden])").length>0;});
 const query=new URLSearchParams(location.search).get("q");
 if(q("#dictionary-query")){const input=q("#dictionary-query"),res=q("#query-results");const render=()=>{const query=input.value.trim();const items=ranked(query);res.innerHTML=items.length?items.map(x=>'<li><a href="'+esc(x.path)+'">'+esc(x.term)+' — '+esc(x.full)+'</a><p>'+esc(x.meaning)+'</p></li>').join(""):'<li>'+esc(ui.empty)+'</li>';};input.value=query||"";input.addEventListener("input",render);render();}
@@ -185,28 +183,4 @@ if(data.tool==="topic-practice"){
  missedButton.addEventListener("click",()=>{if(index===round.length&&missed.length)start(missed);});
  restart.addEventListener("click",()=>start(all));
  panel.hidden=false;render();
-}
-
-// Filter the static FAQ in the current browser; never submit the query to a server.
-if(q("#home-faq-search")){
- const input=q("#home-faq-search"),clear=q("#home-faq-clear"),counter=q("#home-faq-count"),empty=q("#home-faq-empty");
- const items=qa(".faq-item");
- const key=s=>normalize(s).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}\p{M}]+/gu," ").trim();
- const searchable=items.map(item=>({item,haystack:key(item.textContent)}));
- function filter(){
-  const terms=key(input.value).split(/\s+/).filter(Boolean);
-  let count=0,match=null;
-  for(const {item,haystack} of searchable){
-   const visible=terms.every(term=>haystack.includes(term));item.hidden=!visible;
-   if(visible){count++;match=item;}
-   if(!terms.length)item.open=false;
-  }
-  counter.textContent=count+" / "+items.length;
-  empty.hidden=count!==0;
-  if(terms.length&&count===1)match.open=true;
- }
- input.addEventListener("input",filter);
- clear.addEventListener("click",()=>{input.value="";filter();input.focus();});
- q("#home-faq-controls").hidden=false;
- filter();
 }

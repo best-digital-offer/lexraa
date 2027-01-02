@@ -115,3 +115,6 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}.head{display
 
 /* Main menu search remains available in the collapsed mobile menu. */
 .topnav{flex-wrap:wrap}.topnav a{white-space:nowrap}.footer-email{overflow-wrap:anywhere;color:var(--green)}
+
+/* Maintain accessible mobile navigation touch targets. */
+@media(max-width:1080px){.menu-toggle{min-width:44px;min-height:44px}.lang{min-height:44px}}

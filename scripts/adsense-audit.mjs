@@ -49,7 +49,7 @@ assert(privacy.includes('advertising cookies'));
 assert.equal(readFileSync('ads.txt','utf8'),seller,'authorized seller ID');
 assert.equal(existsSync(path.join(root,'ads.txt')),live,'ads.txt only in production');
 if(live){assert.equal(readFileSync(path.join(root,'ads.txt'),'utf8'),seller);assert(read('').includes(tag),'homepage must carry verification snippet');}
-const js=readFileSync('assets/site.js','utf8');
+const js=readFileSync('assets/navigation.js','utf8');
 function checkFAQ(l){
  const rootPath=l==='en'?'':l,html=read(rootPath),c=homeValue[l];
  assert(html.includes('id="how-to-use"'));assert(html.includes('id="home-faq"'));
