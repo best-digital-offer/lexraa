@@ -785,6 +785,26 @@
       "source": "/what-does-ptl-mean/",
       "destination": "/ptl-meaning-in-chat/",
       "permanent": true
+    },
+    {
+      "source": "/what-does-ify-mean-in-slang/",
+      "destination": "/ify-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-ots-mean-in-slang/",
+      "destination": "/ots-mean-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/yfm-mean-slang/",
+      "destination": "/what-does-yfm-mean-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-yfm-mean-slang/",
+      "destination": "/what-does-yfm-mean-in-text/",
+      "permanent": true
     }
   ]
 }
