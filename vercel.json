@@ -805,6 +805,21 @@
       "source": "/what-does-yfm-mean-slang/",
       "destination": "/what-does-yfm-mean-in-text/",
       "permanent": true
+    },
+    {
+      "source": "/aos-meaning-slang/",
+      "destination": "/aos-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/lwk-mean-in-text/",
+      "destination": "/low-key-meaning-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/what-does-lwk-mean-in-text/",
+      "destination": "/low-key-meaning-slang/",
+      "permanent": true
     }
   ]
 }
