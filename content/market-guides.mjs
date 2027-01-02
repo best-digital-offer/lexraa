@@ -1,3 +1,4 @@
+import {nativeChatExpansion} from "./native-chat-expansion.mjs";
 // Original local-market guides. Each describes the language of the edition, not an automatic translation of English slang.
 // Sources are supplementary references, and all chat examples below are invented.
 const rows={
@@ -84,6 +85,10 @@ fil:{slug:"kahulugan-ng-chat-abbreviations",title:"Kahulugan ng chat abbreviatio
 };
 import {researchTranslations} from "./seo-research-expansion.mjs";
 export const marketGuides=Object.fromEntries(Object.entries(rows).map(([l,g])=>[l,[{...g,market:true,terms:["POV","DM","GOAT","NPC","FYP","TBH","OOTD","GRWM","TMI","LOL","BRB","OTP","FYI"].filter(term=>[g.title,g.desc,...g.sections.flat()].join(" ").includes(term))}]]));
+for(const [locale,entries] of Object.entries(nativeChatExpansion)){
+  const guide=marketGuides[locale][0];
+  guide.links=[...(guide.links||[]),...entries.map(e=>[e.title,'/'+locale+'/'+e.slug+'/'])];
+}
 // Market-specific query language. Text, social and gaming titles give the user context instead of generic keyword stuffing.
 for(const [locale,terms] of Object.entries(researchTranslations)){
   marketGuides[locale][0].terms=[...new Set([...marketGuides[locale][0].terms,...Object.keys(terms)])];
