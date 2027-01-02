@@ -930,7 +930,7 @@ for(const [source,destination] of Object.entries(legacyRecoveryRedirects)){
 console.log("PASS: 136 historical recovery entries across 17 languages, references, search aliases, hreflang and 5 permanent redirects.");
 
 // Context recovery:  original entries across all language editions.
-assert.equal(contextRecoveryEntries.length,6);
+assert.equal(contextRecoveryEntries.length,8);
 assert.equal(Object.keys(contextRecoveryTranslations).length,16);
 for(const [term,slug] of contextRecoveryEntries){
  for(const l of Object.keys(locales)){
@@ -957,7 +957,7 @@ for(const [source,destination] of Object.entries(contextRecoveryRedirects)){
  assert(englishSitemapForRedirects.includes("<loc>https://www.lexraa.com"+destination+"</loc>"),destination+" canonical sitemap");
  assert(!englishSitemapForRedirects.includes("<loc>https://www.lexraa.com"+source+"</loc>"),source+" no alias in sitemap");
 }
-console.log("PASS: 102 context recovery entries across 17 languages, references, search aliases, hreflang and 2 permanent redirects.");
+console.log("PASS: 136 context recovery entries across 17 languages, references, search aliases, hreflang and 9 permanent redirects.");
 
 for(const l of Object.keys(locales)){
  const prefix=l==='en'?'/':'/'+l+'/';
