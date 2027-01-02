@@ -4,6 +4,7 @@ import {readdirSync,readFileSync} from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {citationInventory} from './citation-audit.mjs';
+import {nativeChatExpansion} from '../content/native-chat-expansion.mjs';
 import {contextNavigation,qualityContext,guideQualityTerms} from '../content/quality-context.mjs';
 import {guides,localGuides} from '../content/guides.mjs';
 const root=path.resolve('dist'),walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
@@ -21,10 +22,11 @@ for(const f of walk(root).filter(f=>f.endsWith('/index.html'))){
  const externalRefs=[...article.matchAll(/<li><a href="(https?:[^"]+)"/g)].map(m=>m[1]);
  entries.set(canonical,{term:schema.name,lang,review,contextLinks,guideLinks,externalRefs,originalPriority:article.includes('class="entry-reading citation-context"'),extraExamples:(usageSection.match(/class="context-box"/g)||[]).length,allExamples:(article.match(/class="context-box"/g)||[]).length});
 }
+const nativeScopedPaths=new Set(Object.entries(nativeChatExpansion).flatMap(([l,es])=>es.map(e=>'/'+l+'/'+e.slug+'/')));
 const all=[...entries.values()],en=all.filter(r=>r.lang==='en'),errors=[],historical=historicalPaths.map(p=>entries.get(p));
 for(const [url,e] of entries){
- const nav=contextNavigation[e.term];
- const expected=(nav?.terms||[]).map(term=>[...entries].find(([_,v])=>v.lang===e.lang&&v.term===term)).filter(Boolean).filter(([dest,target])=>url!==dest&&(e.review||!target.review)).map(([dest])=>dest);
+ const nav=nativeScopedPaths.has(url)?null:contextNavigation[e.term];
+ const expected=(nav?.terms||[]).map(term=>[...entries].find(([dest,v])=>v.lang===e.lang&&v.term===term&&!nativeScopedPaths.has(dest))).filter(Boolean).filter(([dest,target])=>url!==dest&&(e.review||!target.review)).map(([dest])=>dest);
  if(JSON.stringify(e.contextLinks)!==JSON.stringify(expected))errors.push(url+' curated link mismatch');
  if(new Set(e.contextLinks).size!==e.contextLinks.length)errors.push(url+' repeated contextual target');
  for(const target of e.contextLinks){
