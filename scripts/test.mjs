@@ -532,7 +532,7 @@ console.log('PASS: '+practicePages+' topic pages, '+practiceQuestions+' localize
 
 // Every page loads content-versioned assets rather than a stale shared browser cache.
 import {createHash} from 'node:crypto';
-for(const file of ['style.css','site.js']){
+for(const file of ['style.css','navigation.js','site.js']){
  const bytes=readFileSync(path.join('assets',file));
  const expected=path.basename(file,path.extname(file))+'.'+createHash('sha256').update(bytes).digest('hex').slice(0,16)+path.extname(file);
  assert(readFileSync(path.join(root,'assets',expected)).equals(bytes));
