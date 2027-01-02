@@ -1,3 +1,4 @@
+import {nativeChatExpansion} from "./native-chat-expansion.mjs";
 import {regionalNativeRows} from "./regional-native-expansion.mjs";
 import {idResearchRows} from "./seo-research-expansion.mjs";
 // Locale-only entries. These are original editorial explanations of local expressions.
@@ -70,4 +71,4 @@ fil:[
 };
 nativeRows.id.push(...idResearchRows);
 for (const [l,rows] of Object.entries(regionalNativeRows)) nativeRows[l].push(...rows);
-export const nativeEntries=Object.fromEntries(Object.entries(nativeRows).map(([l,rows])=>[l,rows.map(([term,slug,full,meaning,example,interpretation,note])=>({term,slug,full,meaning,example,interpretation,note,category:'text',native:true,reviewRequired:false}))]));
+export const nativeEntries=Object.fromEntries(Object.entries(nativeRows).map(([l,rows])=>[l,[...rows.map(([term,slug,full,meaning,example,interpretation,note])=>({term,slug,full,meaning,example,interpretation,note,category:'text',native:true,reviewRequired:false})),...(nativeChatExpansion[l]||[]).map(e=>({...e,category:'text',native:true,reviewRequired:false}))]]));

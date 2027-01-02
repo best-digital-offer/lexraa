@@ -210,10 +210,11 @@ function relatedSide(l,items){const t=locales[l];return '<aside class="side"><h2
 function categoryCards(l,list){return '<div class="category-grid">'+categories.filter(c=>list.some(e=>e.category===c)).map(c=>'<a href="'+p(l,'dictionary/'+c)+'" class="category-card"><span class="cat-icon" aria-hidden="true">'+esc(icons[categories.indexOf(c)])+'</span><span>'+esc(catName(l,c))+'<small>'+list.filter(e=>e.category===c).length+' '+esc(locales[l].all)+'</small></span><span class="term-arrow" aria-hidden="true">›</span></a>').join('')+'</div>'}
 const wordSearch=l=>wordsByLang[l].map(w=>({term:w.word,full:learningCopy[l].synonyms+': '+w.synonyms.join(', '),meaning:w.meaning,path:p(l,'thesaurus/'+w.word),search:w.antonyms.join(' ')+' '+w.note+' '+learningCopy[l].title,aliases:synonymAliases[l]?.[w.word]||languageLearningAliases[l]?.[w.word]}));
 const guideSearch=l=>guideByLang[l].map(g=>({term:g.title,full:g.market?marketCopy[l].heading:locales[l].guides,meaning:g.desc,path:p(l,guideSlug(g)),search:g.market?g.sections.map(x=>x.join(' ')).join(' '):[...g.sections.map(([h])=>h),...g.terms].join(' '),aliases:g.aliases|| (g.idiomLesson?[...gameAliases[l][3],...gameAliases.en[3]]:usageAliases[l]?.[g.slug]||expressionAliases[l]?.[g.slug]||conversationAliases[l]?.[g.slug]||comparisonAliases[l]?.[g.slug]||languageLearningAliases[l]?.[g.slug])}));
-const entryEnhancement=(l,e)=>localeEntryEnhancements[l]?.[e.term]||(l==='en'?(followupEnglish[e.term]||publicRecoveryEnglish[e.term]||aiExtraEnglish[e.term]):null)||{};
+const entryEnhancement=(l,e)=>e.native&&e.sections?{sections:e.sections,title:e.title}:localeEntryEnhancements[l]?.[e.term]||(l==='en'?(followupEnglish[e.term]||publicRecoveryEnglish[e.term]||aiExtraEnglish[e.term]):null)||{};
 const entryTitle=(l,e,enh=entryEnhancement(l,e))=>enh.title||workplaceCopy[l]?.[e.term]?.title||phraseCopy[l]?.[e.term]?.title||e.title||regionalTitles[l]?.[e.term]||qTitle(l,e.term,e.category);
-const pageData=(l,safe=false)=>({entries:entriesByLang[l].filter(e=>!safe||!e.reviewRequired).map(e=>{
+const pageData=(l,safe=false)=>({entries:entriesByLang[l].filter(e=>!safe||(!e.reviewRequired&&!reviewTerms.has(e.term))).map(e=>{
  const {term,full,meaning,path,title}=e;
+ if(e.native&&e.sources)return {term,full,meaning,path,aliases:[...new Set([...(e.aliases||[]),entryTitle(l,e)])]};
  const previous=publicRecoveryAliases[term]?[...publicRecoveryAliases[term],...(title?[title]:[])]:term==="Hmm"&&l==="en"?["hm","hm meaning in text","hmm meaning in chat","hm vs hmm","hmm meaning in text"]:citationPriorityAliases[term]?[...citationPriorityAliases[term],...(title?[title]:[]),...(languageLearningAliases[l]?.[term]||[])]:languageLearningAliases[l]?.[term]||[];
  return {term,full,meaning,path,aliases:[...new Set([...previous,...(gscRecoveryAliases[term]||[]),...(legacyRecoveryAliases[term]||[]),...(contextRecoveryAliases[term]||[]),...(ctrContextAliases[l]?.[term]||[]),...(historicalIntentAliases[l]?.[term]||[]),...(searchIntentLessons[l]?.[term]?.title?[searchIntentLessons[l][term].title]:[]),...(historicalChatSearchAliases[l]?.[term]||[]),entryTitle(l,e)])]};
 })});
@@ -341,19 +342,19 @@ function gscNewFragmentSections(e){
 function entry(r){
  const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),enh=entryEnhancement(l,e),title=entryTitle(l,e,enh),links=relatedTerms(list,e);
  const generalTerms=new Set(['BW','FTF','TTYL','TLDR','WBU','BRB','LOL','AFK','FYI','TBT','TBH','WYD','LMK','IDK','OP','AMA','ILY','NVM','OFC','HMU','PPL','ETA','IRL','DM']);
- const nativeSource=e.native&&regionalNativeRows[l]?.some(x=>x[0]===e.term)?regionalNativeRefs[l]?.[e.term]||[]:null;
+ const nativeSource=e.native?(e.sources||(regionalNativeRows[l]?.some(x=>x[0]===e.term)?regionalNativeRefs[l]?.[e.term]||[]:null)):null;
  const baseRefs=nativeSource || localeResearchReferences[l]?.[e.term] || publicRecoveryRefs[e.term] || researchReferences[e.term] || aiReferences[e.term] || priorityRefs[e.term] || regionalGlobalRefs[e.term] || workplaceRefs[e.term] || phraseRefs[e.term] || learningEntryRefs[e.term] || (e.native?guideByLang[l].find(g=>g.market)?.sources:null) || recoveryReferences3[e.term] || contextualReferences[e.term] || entryReferences[e.term] || (generalTerms.has(e.term)?[['Webopedia — texting abbreviation reference','https://www.webopedia.com/reference/text-abbreviations/']]:[]);
  const evidence=e.native?null:authorityEvidence[e.term];
- const refs=[...new Map([...(baseRefs||[]),...(citationPriority[e.term]?.refs||[]),...(qualityContext[e.term]?.refs||[]),...(evidence?.refs||[]),...(historicalIntentRefs[e.term]||[])].map(ref=>[ref[1],ref])).values()];
+ const refs=e.native&&e.sources?e.sources:[...new Map([...(baseRefs||[]),...(citationPriority[e.term]?.refs||[]),...(qualityContext[e.term]?.refs||[]),...(evidence?.refs||[]),...(historicalIntentRefs[e.term]||[])].map(ref=>[ref[1],ref])).values()];
  const evidenceNote=evidence&&l==='en'&&evidence.note?'<section class="entry-reading authority-context" data-evidence="'+evidence.status+'"><h2>'+esc(evidence.status==='unresolved'?'Unresolved meaning':evidence.status==='limited'?'Evidence and context':'Usage detail')+'</h2><p>'+esc(evidence.note)+'</p></section>':evidence&&l!=='en'&&evidence.status==='limited'&&evidenceScope[l]?'<p class="authority-context" data-evidence="limited">'+esc(evidenceScope[l])+'</p>':'';
  const sources=(l==='en'?'<div class="sources"><p>Lexraa’s examples are original illustrations. Meanings can vary across communities. '+link('/editorial-policy/','How we write entries')+'.</p></div>':'')+sourceBlock(refs,l);
- const nav=contextNavigation[e.term],availableGuides=guideByLang[l]||[];
+ const nav=e.native&&e.sources?null:contextNavigation[e.term],availableGuides=guideByLang[l]||[];
  const suggested=(nav?.guides||[]).map(slug=>availableGuides.find(g=>g.slug===slug)).filter(Boolean);
  const existing=availableGuides.filter(g=>g.terms.includes(e.term)||(e.native&&g.market)).sort((a,b)=>Number(!!b.market)-Number(!!a.market)||Number(b.slug==='phrasal-verbs-with-examples')-Number(a.slug==='phrasal-verbs-with-examples'));
  const usefulGuides=[...new Map([...suggested,...existing].map(g=>[g.slug,g])).values()].slice(0,2);
  const moreReading=usefulGuides.length?'<section class="entry-reading entry-guides"><h2>'+esc(t.guides)+'</h2><ul>'+usefulGuides.map(g=>'<li>'+link(p(l,guideSlug(g)),g.title)+'</li>').join('')+'</ul></section>':'';
  // In-article comparisons use only curated, existing same-locale destinations.
- const contextualTerms=(nav?.terms||[]).map(term=>list.find(x=>x.term===term)).filter(x=>x&&x.term!==e.term&&(e.reviewRequired||!x.reviewRequired));
+ const contextualTerms=(nav?.terms||[]).map(term=>list.find(x=>x.term===term&&!(x.native&&x.sources))).filter(x=>x&&x.term!==e.term&&(e.reviewRequired||!x.reviewRequired));
  const contextualReading=contextualTerms.length?'<section class="entry-reading contextual-links"><h2>'+esc(l==='en'?'Compare related terms':t.related)+'</h2><ul>'+contextualTerms.map(x=>'<li>'+link(x.path,x.term)+' <span lang="'+esc(x.fullLang||(x.native?l:'en'))+'" dir="'+((x.fullLang==='ar'||(x.native&&l==='ar'))?'rtl':'ltr')+'">— '+esc(x.full)+'</span></li>').join('')+'</ul></section>':'';
  const improved=l==='en'?qualityContext[e.term]:null;
  const qualityBody=improved?'<section class="entry-reading usage-examples"><h2>More examples in context</h2>'+improved.examples.map(([example,meaning])=>'<div class="context-box"><blockquote lang="en" dir="ltr">“'+esc(example)+'”</blockquote><p>'+esc(meaning)+'</p></div>').join('')+'<h2>'+esc(improved.answer[0])+'</h2><p>'+esc(improved.answer[1])+'</p></section>':'';
@@ -368,9 +369,9 @@ function entry(r){
  if(idiomGuide(l).terms.includes(e.term))existingLearningPaths.add('guides/'+idiomGuideSlug);
  const learningPath=entryLearningPath(l,e,existingLearningPaths);
  const baseSeoTitle=enh.title|| (l==='en' && e.category==='text'?e.term+' meaning in text — '+e.full : l==='en' && (e.category==='slang'||e.category==='social'||e.category==='gaming')?e.term+' meaning — '+e.full:title);
- const snippet=glossarySearchSnippets[l]?.[e.term];
+ const snippet=e.native&&e.sources?null:glossarySearchSnippets[l]?.[e.term];
  const bwExample=e.term==='BW'?bwLocaleExamples[l]:null;
- const lesson=searchIntentLessons[l]?.[e.term];
+ const lesson=e.native&&e.sources?null:searchIntentLessons[l]?.[e.term];
  const seoTitle=lesson?.title||snippet?.[0]||bwExample?.[0]||baseSeoTitle;
  const seoDescription=lesson?.description||snippet?.[1]||e.meaning;
  const intentExamples=lesson?'<section class="entry-reading search-intent-examples"><h2>'+esc(lesson.heading)+'</h2>'+lesson.examples.map(([example,explanation])=>'<div class="context-box"><blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote><p>'+esc(explanation)+'</p></div>').join('')+'</section>':'';
