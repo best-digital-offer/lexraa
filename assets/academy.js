@@ -40,6 +40,16 @@ if(kind===3){
  $('key').addEventListener('change',draw);on('print',()=>window.print());
  window.addEventListener?.('hashchange',()=>readHash(true));if(!readHash())draw();return;
 }
+if(kind===2&&d.verbTable?.length){
+ show('verb-filter');
+ const fold=value=>value.normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').toLowerCase().trim();
+ const filter=()=>{
+  const query=fold($('verb-search').value);let count=0;
+  d.verbTable.forEach((cells,i)=>{const match=fold(cells.join(' ')).includes(query);show('verb-row-'+i,match);if(match)count++;});
+  $('verb-count').textContent=t.results+' '+count+' / '+d.verbTable.length;
+ };
+ $('verb-search').addEventListener('input',filter);
+}
 let round=[],index=0,score=0,missed=[],locked=false,mode=0,dailyDate='';
 function dailySet(){
  const date=new Date(),day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);

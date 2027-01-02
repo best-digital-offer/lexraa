@@ -1,5 +1,6 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-import {locales} from '../content/locales.mjs';import {studySlugs,studyData} from '../content/study-tools.mjs';import {studyCopy} from '../content/study-local.mjs';
+import {locales} from '../content/locales.mjs';import {studySlugs,studyData} from '../content/study-tools.mjs';import {vocabulary} from '../content/academy-data.mjs';import {studyIntent} from '../content/study-discovery.mjs';
+import {studyCopy} from '../content/study-local.mjs';
 const code=fs.readFileSync('assets/study.js','utf8'),langs=Object.keys(locales);
 const read=(l,s)=>fs.readFileSync('dist/'+(l==='en'?'':l+'/')+(s?s+'/':'')+'index.html','utf8');
 const data=html=>JSON.parse(html.match(/id="page-data" type="application\/json">(.*?)<\/script>/s)[1]);
@@ -18,7 +19,7 @@ for(const l of langs){
  const search=data(read(l,'search')).entries,pre=l==='en'?'':'/'+l;
  for(const [i,slug] of studySlugs.entries()){
   const html=read(l,'tools/'+slug),url=pre+'/tools/'+slug+'/',d=data(html);
-  assert.equal(d.study.kind,i);assert.equal(d.study.items.length,18);
+  assert.equal(d.study.kind,i);assert.equal(d.study.items.length,i===1?30:18);
   assert(html.includes('rel="canonical" href="https://www.lexraa.com'+url+'"'));
   for(const alt of langs)assert(html.includes('hreflang="'+alt+'" href="https://www.lexraa.com'+(alt==='en'?'':'/'+alt)+'/tools/'+slug+'/"'));
   assert(html.includes('/assets/study.')&&html.includes('WebApplication'));
@@ -30,6 +31,16 @@ for(const l of langs){
    click('hint');assert(!$('feedback').hidden);$('answer').value=w.word;submit();assert($('feedback').children[0].textContent.includes(d.ui.correct));assert(!$('next').hidden);click('next');
   }else if(i===1){
    const w=$('prompt').textContent;click('reveal');assert(!$('known').hidden);assert($('feedback').children.length>=3);click('known');assert.notEqual($('prompt').textContent,w);click('reveal');click('review');
+   assert.equal(d.study.items.length,30);assert.deepEqual(d.study.items.map(w=>w.word),vocabulary(l).map(w=>w.word));assert(html.includes('id="study-deck"'));
+   for(const alias of studyIntent[l][0].split(';'))assert(search.some(e=>e.path===url&&e.aliases.includes(alias)));
+   for(const [k,key] of ['starter','developing','challenge'].entries()){
+    $('deck').value=String(k);$('deck').listeners.change();assert.equal($('progress-label').textContent,'1 / 10');
+    const seen=new Set();
+    for(let n=0;n<10;n++){const word=$('prompt').textContent,card=d.study.items.find(w=>w.word===word);assert.equal(card.level,k);seen.add(word);click('reveal');assert.equal($('feedback').children[2].textContent,card.example);click(n===0?'review':'known');}
+    assert.equal(seen.size,10);assert.equal($('prompt').textContent,'9 / 10');click('missed');assert.equal($('progress-label').textContent,'1 / 1');click('reveal');click('known');click('restart');assert.equal($('progress-label').textContent,'1 / 10');
+    assert(html.includes('href="'+pre+'/tools/printable-english-worksheets/#worksheet-vocabulary-'+key+'"'));
+   }
+   $('deck').value='all';$('deck').listeners.change();assert.equal($('progress-label').textContent,'1 / 30');
   }else if(i===2||i===3){
    for(let j=0;j<18;j++){
     const w=i===2?d.study.items.find(w=>w.word===$('prompt').textContent):d.study.items.find(w=>w.meaning===$('prompt').textContent);
