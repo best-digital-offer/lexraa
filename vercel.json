@@ -720,6 +720,41 @@
       "source": "/smh-meaning-in-tex/",
       "destination": "/smh-meaning-in-text/",
       "permanent": true
+    },
+    {
+      "source": "/lfg-text-meaning/",
+      "destination": "/lfg-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/lfg-meaning/",
+      "destination": "/lfg-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/lfg-mean-in-text/",
+      "destination": "/lfg-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/im-meaning/",
+      "destination": "/im-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/im-meaning-in-slang/",
+      "destination": "/im-meaning-in-text/",
+      "permanent": true
+    },
+    {
+      "source": "/doxxed-meaning-slang/",
+      "destination": "/doxxed-meaning-in-slang/",
+      "permanent": true
+    },
+    {
+      "source": "/xo-meaning-in-chat/",
+      "destination": "/xo-mean-in-chat/",
+      "permanent": true
     }
   ]
 }
