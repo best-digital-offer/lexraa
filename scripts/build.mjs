@@ -11,6 +11,7 @@ import {hubMetadata,glossarySearchSnippets,bwLocaleExamples} from "../content/se
 import {bwLegacySections} from "../content/ctr-priority-lessons.mjs";
 import {searchIntentLessons} from "../content/search-intent-lessons.mjs";
 import {historicalChatSearchAliases} from "../content/historical-chat-search.mjs";
+import {learningPaths,learningPathHeading} from "../content/learning-paths.mjs";
 import {citationInventory} from "./citation-audit.mjs";
 import {followupPriority,followupEnglish,followupAliases} from "../content/citation-followup.mjs";
 import {workplaceTopics,workplaceByTerm,workplaceRefs} from "../content/workplace-topics.mjs";
@@ -284,6 +285,21 @@ function sourceBlock(sources,locale='en'){
  return '<div class="sources"><p><strong>'+esc(marketCopy[locale].refs)+'</strong></p><ul>'+sources.map(([name,url])=>'<li>'+link(url,name)+'</li>').join('')+'</ul></div>';
 }
 function idiomEntryLink(l,slug){return idiomGuide(l).terms.some(term=>entriesByLang[l].some(e=>e.slug===slug&&e.term===term))?'<p>'+link(p(l,'guides/'+idiomGuideSlug),gameCopy[l].idiomTitle,'side-cta')+'</p>':'';}
+// Use only published same-language destination titles. Skip links already
+// in the article's curated related-guide list or its phrase-practice CTA.
+function entryLearningPath(l,e,alreadyLinked){
+ if(e.reviewRequired||!learningPaths[e.term])return '';
+ const targets=learningPaths[e.term].filter(slug=>!alreadyLinked.has(slug));
+ const items=targets.map(slug=>{
+  const guide=guideByLang[l].find(g=>guideSlug(g)===slug);
+  const practice=practiceCopy[l].topics.find(t=>'tools/'+t.slug===slug);
+  const academyIndex=academyPaths.indexOf(slug);
+  const title=guide?.title||practice?.title||(academyIndex>=0?academyMetadata(l)[academyIndex][0]:null);
+  if(!title||!available(l,slug))throw Error('Invalid learning path: '+l+' '+e.term+' '+slug);
+  return '<li>'+link(p(l,slug),title)+'</li>';
+ });
+ return items.length?'<section class="entry-reading learning-path"><h2>'+esc(learningPathHeading[l])+'</h2><ul>'+items.join('')+'</ul></section>':'';
+}
 function entry(r){
  const {l,key}=r,t=locales[l],list=entriesByLang[l], e=list.find(x=>x.term===key),enh=entryEnhancement(l,e),title=entryTitle(l,e,enh),links=relatedTerms(list,e);
  const generalTerms=new Set(['BW','FTF','TTYL','TLDR','WBU','BRB','LOL','AFK','FYI','TBT','TBH','WYD','LMK','IDK','OP','AMA','ILY','NVM','OFC','HMU','PPL','ETA','IRL','DM']);
@@ -309,6 +325,10 @@ function entry(r){
  const extraSections=(enh.sections||[]).map(([heading,copy])=>'<h2>'+esc(heading)+'</h2><p>'+esc(copy)+'</p>').join('');
  const phrase=workplaceByTerm[e.term]||phraseByTerm[e.term],copy=workplaceCopy[l]?.[e.term]||phraseCopy[l]?.[e.term],pc=phraseLabels[l],practiceSlug=phrase?.kind==='idiom'?'english-idioms-quiz':'phrasal-verbs-quiz';
  const phraseLesson=phrase&&copy?'<section class="entry-reading phrase-lesson"><h2>'+esc(pc.extra)+'</h2><div class="context-box"><blockquote lang="en" dir="ltr">'+esc(phrase.extra)+'</blockquote><p>'+esc(copy.extraGloss)+'</p></div><h2>'+esc(pc.check)+'</h2><p lang="en" dir="ltr">'+esc(phrase.question)+'</p><ol lang="en" dir="ltr">'+phrase.options.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ol><details class="comparison-answer"><summary>'+esc(pc.reveal)+'</summary><p lang="en" dir="ltr"><strong>'+esc(phrase.options[phrase.answer])+'</strong></p><p>'+esc(copy.feedback)+'</p></details><p>'+(phrase.kind==='workplace'?link(p(l,'guides/professional-email-phrases'),guideByLang[l].find(g=>g.slug==='professional-email-phrases').title,'side-cta'):link(p(l,'tools/'+practiceSlug),phrase.kind==='idiom'?gameCopy[l].idiomQuiz:practiceCopy[l].topics.find(x=>x.slug===practiceSlug).title,'side-cta'))+'</p></section>':'';
+ const existingLearningPaths=new Set(usefulGuides.map(guideSlug));
+ if(phrase&&copy)existingLearningPaths.add(phrase.kind==='workplace'?'guides/professional-email-phrases':'tools/'+practiceSlug);
+ if(idiomGuide(l).terms.includes(e.term))existingLearningPaths.add('guides/'+idiomGuideSlug);
+ const learningPath=entryLearningPath(l,e,existingLearningPaths);
  const baseSeoTitle=enh.title|| (l==='en' && e.category==='text'?e.term+' meaning in text — '+e.full : l==='en' && (e.category==='slang'||e.category==='social'||e.category==='gaming')?e.term+' meaning — '+e.full:title);
  const snippet=glossarySearchSnippets[l]?.[e.term];
  const bwExample=e.term==='BW'?bwLocaleExamples[l]:null;
@@ -318,7 +338,7 @@ function entry(r){
  const intentExamples=lesson?'<section class="entry-reading search-intent-examples"><h2>'+esc(lesson.heading)+'</h2>'+lesson.examples.map(([example,explanation])=>'<div class="context-box"><blockquote lang="en" dir="ltr">'+esc(example)+'</blockquote><p>'+esc(explanation)+'</p></div>').join('')+'</section>':'';
  const bwRecoveredSections=l==='en'&&e.term==='BW'?'<section class="entry-reading bw-context-sections">'+bwLegacySections.map(([id,heading,copy])=>'<h2 id="'+esc(id)+'">'+esc(heading)+'</h2><p>'+esc(copy)+'</p>').join('')+'</section>':'';
  const variantExample=bwExample?'<section class="entry-reading"><h2>BW / B/W</h2><p>'+esc(bwExample[1])+'</p></section>':'';
- const body='<div class="wrap layout"><article class="article">'+crumbs(l,[[t.dictionary,p(l,'dictionary')],[catName(l,e.category),p(l,'dictionary/'+e.category)],[e.term,null]])+'<h1>'+esc(title)+'</h1><div class="metadata">'+link(p(l,'dictionary/'+e.category),catName(l,e.category))+'<span>•</span><span>'+esc(phrase?(phrase.kind==='workplace'?workplaceLabels[l]:pc[phrase.kind]):'Lexraa')+'</span></div>'+(e.reviewRequired?'<p class="usage-notice">'+esc(reviewLabels[l])+'</p>':'')+'<div class="definition"><strong lang="'+(e.fullLang||(e.native?l:'en'))+'" dir="'+((e.fullLang==='ar'||(e.native&&l==='ar'))?'rtl':'ltr')+'">'+esc(e.full)+'</strong><p>'+esc(e.meaning)+'</p></div><h2>'+esc(t.example)+'</h2><div class="context-box"><blockquote lang="'+(e.native||enh.example?l:'en')+'" dir="'+((e.native||enh.example)&&l==='ar'?'rtl':'ltr')+'">“'+esc(enh.example||e.example)+'”</blockquote><p>'+esc(enh.interpretation||e.interpretation)+'</p></div><h2>'+esc(t.usage)+'</h2><p>'+esc(e.note)+'</p>'+extraSections+variantExample+intentExamples+priorityContent+bwRecoveredSections+qualityBody+evidenceNote+contextualReading+phraseLesson+'<h2>'+esc(t.language)+'</h2>'+localeLinks(l,e.slug)+moreReading+(usefulGuides.some(g=>g.idiomLesson)?'':idiomEntryLink(l,e.slug))+sources+'</article>'+relatedSide(l,links)+'</div>';
+ const body='<div class="wrap layout"><article class="article">'+crumbs(l,[[t.dictionary,p(l,'dictionary')],[catName(l,e.category),p(l,'dictionary/'+e.category)],[e.term,null]])+'<h1>'+esc(title)+'</h1><div class="metadata">'+link(p(l,'dictionary/'+e.category),catName(l,e.category))+'<span>•</span><span>'+esc(phrase?(phrase.kind==='workplace'?workplaceLabels[l]:pc[phrase.kind]):'Lexraa')+'</span></div>'+(e.reviewRequired?'<p class="usage-notice">'+esc(reviewLabels[l])+'</p>':'')+'<div class="definition"><strong lang="'+(e.fullLang||(e.native?l:'en'))+'" dir="'+((e.fullLang==='ar'||(e.native&&l==='ar'))?'rtl':'ltr')+'">'+esc(e.full)+'</strong><p>'+esc(e.meaning)+'</p></div><h2>'+esc(t.example)+'</h2><div class="context-box"><blockquote lang="'+(e.native||enh.example?l:'en')+'" dir="'+((e.native||enh.example)&&l==='ar'?'rtl':'ltr')+'">“'+esc(enh.example||e.example)+'”</blockquote><p>'+esc(enh.interpretation||e.interpretation)+'</p></div><h2>'+esc(t.usage)+'</h2><p>'+esc(e.note)+'</p>'+extraSections+variantExample+intentExamples+priorityContent+bwRecoveredSections+qualityBody+evidenceNote+contextualReading+phraseLesson+learningPath+'<h2>'+esc(t.language)+'</h2>'+localeLinks(l,e.slug)+moreReading+(usefulGuides.some(g=>g.idiomLesson)?'':idiomEntryLink(l,e.slug))+sources+'</article>'+relatedSide(l,links)+'</div>';
  return shell(r,seoTitle,seoDescription,body,[{"@context":"https://schema.org","@type":"DefinedTerm",name:e.term,description:e.meaning,inDefinedTermSet:base+p(l,'dictionary'),url:canonical(l,e.slug),inLanguage:l}]);
 }
 function search(r){const {l}=r,t=locales[l];return shell(r,t.search,t.intro,headerPage(l,t.search,t.intro,[[t.dictionary,p(l,'dictionary')],[t.search,null]])+'<section class="section"><div class="wrap narrow"><div class="tool-panel"><label for="dictionary-query">'+esc(t.search)+'</label><input id="dictionary-query" type="search" placeholder="'+esc(t.placeholder)+'"><ul id="query-results" class="search-results" aria-live="polite"></ul><noscript>'+link(p(l,'dictionary'),t.browse)+'</noscript></div></div></section>',[],{entries:[...pageData(l).entries,...wordSearch(l),...guideSearch(l),...practiceAliases(l),...gameSearch(l),...studySearch(l,p),...academySearch(l,p)]})}
